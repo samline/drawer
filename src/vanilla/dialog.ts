@@ -150,6 +150,24 @@ const cancelCloseRemoval = (state: DialogMountState) => {
   }
 }
 
+/**
+ * Put a drawer that is opening above the ones already open. Hosts are
+ * appended when a drawer is created, so with equal z-index an older open
+ * drawer could cover a newer modal one that had made it inert. A host
+ * that holds the built-in trigger stays put: the button is page content.
+ */
+const raiseHost = (host: HTMLElement, state: DialogMountState) => {
+  if (state.trigger || !host.parentElement) return
+  let next = host.nextElementSibling
+  while (next) {
+    if (next.querySelector(':scope > [data-drawer]')) {
+      host.parentElement.append(host)
+      return
+    }
+    next = next.nextElementSibling
+  }
+}
+
 const attachBuiltInTrigger = (
   state: DialogMountState,
   host: HTMLElement,
@@ -570,6 +588,12 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
   // announce it and the page may scroll to it).
   const carriedFocusReturn = hadOpenMount && open ? state.previouslyFocused : null
   if (carriedFocusReturn) state.previouslyFocused = null
+  // Element content is reused by the rebuild, so a control the visitor is
+  // on can keep the focus.
+  const focusedControl =
+    hadOpenMount && open && state.content?.contains(document.activeElement)
+      ? (document.activeElement as HTMLElement)
+      : null
 
   // Tear down any prior mount before building the new one. The
   // built-in trigger persists across renders so it keeps focus and can
@@ -586,6 +610,8 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
     state.mountedOptions = options
     return
   }
+
+  if (!hadOpenMount) raiseHost(host, state)
 
   // Track when the drawer became open so the drag policy can enforce
   // the 500 ms grace period (the open animation is still running).
@@ -1065,6 +1091,10 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
       if (options.autoFocus === true) focusFirstElement(state.content)
       else state.content.focus({ preventScroll: true })
     }
+  }
+
+  if (focusedControl && state.content?.contains(focusedControl)) {
+    focusedControl.focus({ preventScroll: true })
   }
 
   const mountedContent = state.content

@@ -102,3 +102,92 @@ test('reduced motion keeps only a short overlay fade and still closes', async ({
   await expect(dialog).toBeHidden()
   await expect(page.locator('[data-drawer-overlay]')).toHaveCount(0)
 })
+
+for (const direction of ['left', 'right'] as const) {
+  test(`a ${direction} drawer keeps its handle on the inner edge and out of the layout`, async ({
+    load,
+  }) => {
+    const page = await load(
+      `<style>
+        .side { position: fixed; inset-block: 0; ${direction}: 0; width: 20rem; box-sizing: border-box; display: flex; flex-direction: column; padding: 1.5rem; background: white; }
+      </style>`,
+      bundle
+    )
+    await page.addStyleTag({ path: styles })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.evaluate(direction => {
+      ;(window as any).Drawer.createDrawer({
+        direction,
+        title: 'Menu',
+        content: 'Short content',
+        contentClassName: 'side',
+        showHandle: true,
+      }).setOpen(true)
+    }, direction)
+
+    const panel = (await page.locator('[data-drawer]').boundingBox())!
+    const handle = (await page.locator('[data-drawer-handle]').boundingBox())!
+    const body = (await page.locator('[data-drawer-body]').boundingBox())!
+    expect(handle.height).toBeGreaterThan(handle.width)
+    expect(handle.y + handle.height / 2).toBeCloseTo(panel.y + panel.height / 2, 0)
+    const gap =
+      direction === 'left' ? panel.x + panel.width - (handle.x + handle.width) : handle.x - panel.x
+    expect(gap).toBeGreaterThanOrEqual(0)
+    expect(gap).toBeLessThanOrEqual(16)
+    // The content starts at the panel's padding, not below the handle.
+    expect(body.y - panel.y).toBeCloseTo(24, 0)
+  })
+}
+
+test('the drawer opened last covers the ones already open, whatever the creation order', async ({
+  load,
+}) => {
+  const page = await load(markup, bundle)
+  await page.addStyleTag({ path: styles })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.evaluate(() => {
+    const create = (title: string, modal: boolean) =>
+      (window as any).Drawer.createDrawer({
+        title,
+        modal,
+        contentClassName: 'drawer-panel',
+        overlayClassName: 'drawer-overlay',
+        closeButton: true,
+      })
+    const rules = create('Rules', true)
+    const inspector = create('Inspector', false)
+    inspector.setOpen(true)
+    rules.setOpen(true)
+  })
+  const rules = page.getByRole('dialog', { name: 'Rules' })
+  const inspector = page.getByRole('dialog', { name: 'Inspector' })
+  // Both panels share the same place: a click reaches the top one.
+  await rules.getByRole('button', { name: 'Close' }).click()
+  await expect(rules).toHaveCount(0)
+  await inspector.getByRole('button', { name: 'Close' }).click()
+  await expect(inspector).toHaveCount(0)
+})
+
+for (const modal of [true, false]) {
+  test(`changing an option while open keeps the focus (modal: ${modal})`, async ({ load }) => {
+    const page = await load(markup, bundle)
+    await page.addStyleTag({ path: styles })
+    await page.evaluate(modal => {
+      const toggle = document.createElement('input')
+      toggle.type = 'checkbox'
+      const drawer = (window as any).Drawer.createDrawer({
+        modal,
+        title: 'Options',
+        content: toggle,
+        contentClassName: 'drawer-panel',
+      })
+      toggle.addEventListener('change', () => drawer.update({ showHandle: toggle.checked }))
+      drawer.setOpen(true)
+    }, modal)
+    const toggle = page.getByRole('checkbox')
+    await toggle.focus()
+    await page.keyboard.press('Space')
+    await expect(page.locator('[data-drawer-handle]')).toHaveCount(1)
+    await expect(toggle).toBeFocused()
+  })
+}

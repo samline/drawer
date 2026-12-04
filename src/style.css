@@ -211,13 +211,28 @@
   cursor: pointer;
 }
 
+/* Side drawers are dragged by their inner edge, so the handle sits there,
+   centered, without taking part in the panel's own layout. In the flow it
+   would only work in a row: a column panel (title above content) turned
+   its auto margins into blank space above the content. */
 [data-drawer][data-drawer-direction='left'] > [data-drawer-handle],
 [data-drawer][data-drawer-direction='right'] > [data-drawer-handle] {
+  position: absolute;
+  inset-block: 0;
   width: 0.3125rem;
   height: 2rem;
-  flex-shrink: 0;
   margin-block: auto;
   margin-inline: 0;
+}
+
+[data-drawer][data-drawer-direction='left'] > [data-drawer-handle] {
+  left: auto;
+  right: 0.75rem;
+}
+
+[data-drawer][data-drawer-direction='right'] > [data-drawer-handle] {
+  left: 0.75rem;
+  right: auto;
 }
 
 [data-drawer-handle-hitarea] {
@@ -228,6 +243,15 @@
   width: max(100%, 2.75rem); /* 44px */
   height: max(100%, 2.75rem); /* 44px */
   touch-action: inherit;
+}
+
+/* Narrower across a side panel, so a touch on the content beside the
+   handle still reaches that content. */
+@media not all and (pointer: fine) {
+  [data-drawer][data-drawer-direction='left'] [data-drawer-handle-hitarea],
+  [data-drawer][data-drawer-direction='right'] [data-drawer-handle-hitarea] {
+    width: 1.5rem;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
