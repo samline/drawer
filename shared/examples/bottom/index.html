@@ -1,0 +1,73 @@
+<div class="demo-stack">
+  <div class="demo-row">
+    <p class="demo-title">Studio shop</p>
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">
+      <span>View bag (<span data-count>0</span>)</span>
+    </button>
+  </div>
+  <ul class="shop">
+    <li class="demo-card demo-stack">
+      <div>
+        <strong>Canvas tote</strong>
+        <p class="demo-muted">$32</p>
+      </div>
+      <button
+        type="button"
+        class="demo-button demo-button-quiet"
+        data-add="Canvas tote"
+        aria-label="Add Canvas tote"
+      >
+        Add
+      </button>
+    </li>
+    <li class="demo-card demo-stack">
+      <div>
+        <strong>Notebook</strong>
+        <p class="demo-muted">$18</p>
+      </div>
+      <button
+        type="button"
+        class="demo-button demo-button-quiet"
+        data-add="Notebook"
+        aria-label="Add Notebook"
+      >
+        Add
+      </button>
+    </li>
+    <li class="demo-card demo-stack">
+      <div>
+        <strong>Pencil set</strong>
+        <p class="demo-muted">$9</p>
+      </div>
+      <button
+        type="button"
+        class="demo-button demo-button-quiet"
+        data-add="Pencil set"
+        aria-label="Add Pencil set"
+      >
+        Add
+      </button>
+    </li>
+  </ul>
+</div>
+
+<template>
+  <div class="demo-stack">
+    <p data-empty>Your bag is empty. Add something from the shop.</p>
+    <ul class="bag">
+      <li class="demo-row" data-line="Canvas tote" data-price="32">
+        <span>Canvas tote, $32</span>
+        <label class="demo-row"> Quantity <input type="number" min="0" max="9" value="1" /> </label>
+      </li>
+      <li class="demo-row" data-line="Notebook" data-price="18">
+        <span>Notebook, $18</span>
+        <label class="demo-row"> Quantity <input type="number" min="0" max="9" value="0" /> </label>
+      </li>
+      <li class="demo-row" data-line="Pencil set" data-price="9">
+        <span>Pencil set, $9</span>
+        <label class="demo-row"> Quantity <input type="number" min="0" max="9" value="0" /> </label>
+      </li>
+    </ul>
+    <p class="demo-row bag-total">Subtotal <strong data-total>$0</strong></p>
+  </div>
+</template>

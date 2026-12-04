@@ -1,0 +1,24 @@
+<div class="demo-card demo-stack">
+  <p>The handle is the small bar that says “you can drag this”.</p>
+  <div class="demo-row grip-openers">
+    <button type="button" class="demo-button" data-open data-from="bottom" aria-haspopup="dialog">
+      Open from the bottom
+    </button>
+    <button
+      type="button"
+      class="demo-button demo-button-quiet"
+      data-from="left"
+      aria-haspopup="dialog"
+    >
+      Open from the side
+    </button>
+  </div>
+  <p class="demo-muted" data-status>Handle: shown</p>
+</div>
+
+<template>
+  <div class="demo-stack">
+    <label class="grip-switch"><input type="checkbox" checked /> Show the handle</label>
+    <p data-note></p>
+  </div>
+</template>

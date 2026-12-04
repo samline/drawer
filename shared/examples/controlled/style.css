@@ -1,0 +1,26 @@
+.episodes button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  width: 100%;
+  padding: 0.875rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 0.0625rem solid var(--demo-border);
+  cursor: pointer;
+}
+
+.episodes button[aria-current] {
+  font-weight: 600;
+  color: var(--demo-accent);
+}
+
+.demo-drawer.player {
+  height: 100dvh;
+  max-height: none;
+  box-shadow: 0 -0.5rem 2rem rgb(0 0 0 / 15%);
+}

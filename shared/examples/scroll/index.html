@@ -1,0 +1,55 @@
+<div class="demo-card demo-stack">
+  <p class="demo-title">Rent the studio</p>
+  <p>Read the house rules to the end before you book.</p>
+  <div class="demo-row">
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">
+      Read the rules
+    </button>
+    <button type="button" class="demo-button" data-book disabled>Book the studio</button>
+  </div>
+  <p class="demo-muted" role="status" data-status>Rules not accepted</p>
+</div>
+
+<template>
+  <div class="rules">
+    <progress max="1" value="0" aria-label="Reading progress"></progress>
+    <div class="rules-text" tabindex="0" role="region" aria-label="House rules">
+      <h4>Arrival</h4>
+      <p>
+        The studio opens at eight. Ring the bell marked Studio 3 and someone will let you in. Please
+        arrive on time: the next group may be waiting for the freight lift.
+      </p>
+      <h4>Equipment</h4>
+      <p>
+        Lights, stands and backdrops are included. Check each item against the list by the door
+        before you start. Tell us about anything broken, so the next person does not find it.
+      </p>
+      <h4>Food and drink</h4>
+      <p>
+        Use the kitchen for meals. Water is fine on set, but keep open cups away from the power
+        strips and the paper backdrops.
+      </p>
+      <h4>Noise</h4>
+      <p>
+        Music is welcome until six. After that, keep the windows closed and the volume at
+        conversation level. There are homes on the floor above.
+      </p>
+      <h4>Guests</h4>
+      <p>
+        Up to twelve people fit safely. For a larger group, ask for the main hall at least two days
+        before your booking.
+      </p>
+      <h4>Leaving</h4>
+      <p>
+        Roll up the backdrops, switch off the lights and take your rubbish with you. Leave the key
+        in the box at the entrance.
+      </p>
+      <h4>Cancelling</h4>
+      <p>
+        Cancel up to one day before for a full refund. After that we keep half, unless someone else
+        takes your place.
+      </p>
+    </div>
+    <button type="button" class="demo-button" disabled>Accept the rules</button>
+  </div>
+</template>

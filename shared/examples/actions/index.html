@@ -1,0 +1,51 @@
+<div class="demo-stack">
+  <p class="demo-title">Files</p>
+  <ul class="files">
+    <li data-file="Brief.pdf">
+      <span>Brief.pdf</span>
+      <button
+        type="button"
+        class="demo-button demo-button-quiet"
+        data-open
+        aria-label="Actions for Brief.pdf"
+        aria-haspopup="dialog"
+      >
+        Actions
+      </button>
+    </li>
+    <li data-file="Budget.xlsx">
+      <span>Budget.xlsx</span>
+      <button
+        type="button"
+        class="demo-button demo-button-quiet"
+        aria-label="Actions for Budget.xlsx"
+        aria-haspopup="dialog"
+      >
+        Actions
+      </button>
+    </li>
+    <li data-file="Photos.zip">
+      <span>Photos.zip</span>
+      <button
+        type="button"
+        class="demo-button demo-button-quiet"
+        aria-label="Actions for Photos.zip"
+        aria-haspopup="dialog"
+      >
+        Actions
+      </button>
+    </li>
+  </ul>
+  <div class="demo-row files-status">
+    <p role="status" class="demo-muted" data-status></p>
+    <button type="button" class="demo-button demo-button-quiet" data-undo hidden>Undo</button>
+  </div>
+</div>
+
+<template>
+  <div class="file-actions">
+    <button type="button" data-action="star">Star or unstar</button>
+    <button type="button" data-action="top">Move to the top</button>
+    <button type="button" data-action="delete">Delete</button>
+  </div>
+</template>

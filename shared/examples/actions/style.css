@@ -1,0 +1,41 @@
+.files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 0.0625rem solid var(--demo-border);
+}
+
+.files li[data-starred] span {
+  font-weight: 600;
+  color: var(--demo-accent);
+}
+
+.files li[data-starred] span::after {
+  content: ' (starred)';
+  font-weight: 400;
+}
+
+.files-status {
+  min-height: 2.75rem;
+}
+
+.file-actions {
+  display: grid;
+}
+
+.file-actions button {
+  padding: 1rem 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-top: 0.0625rem solid var(--demo-border);
+  cursor: pointer;
+}
+
+.file-actions button:hover {
+  color: var(--demo-accent);
+}

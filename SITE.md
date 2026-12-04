@@ -1,6 +1,6 @@
 # Drawer website
 
-Landing, Examples and Docs for `@samline/drawer` 5.1.2. The package’s runtime, exports, Node 20+ requirement, README, license and release history remain the package contract. Website tooling requires Node **22.12+**.
+Landing, Examples and Docs for `@samline/drawer` 6.1.1. The package’s runtime, exports, Node 20+ requirement, README, license and release history remain the package contract. Website tooling requires Node **22.12+**.
 
 ## Run locally
 
@@ -25,10 +25,10 @@ The combined Pages artifact is `landing/dist/`, including Pagefind search, asset
 
 ## Maintain
 
-- `project.config.json` owns site identity, public URL, namespace, accent palette, CDN assets and package version. Keep it aligned with `package.json`. CDN paths are pinned to 5.1.2 and correspond to the package’s real distribution outputs.
+- `project.config.json` owns site identity, public URL, namespace, accent palette, CDN assets and package version. Keep it aligned with `package.json`. CDN paths are pinned to 6.1.1 and correspond to the package’s real distribution outputs.
 - `landing/src/i18n/translations/en/` owns landing copy. Article prose lives in `docs/src/content/docs/`. Shared UI copy lives in `shared/i18n/`.
 - `shared/components/Playground.astro` supplies Home, Examples and Docs previews. `shared/i18n/translations/en/demo.ts` owns editable scenario copy, while `shared/lib/demo-source.ts` and `demo-files.ts` generate/format complete and split files for both loading modes. Previews import public APIs, resolved by each app’s Vite aliases to this checkout; never duplicate runtime gestures, focus, animation or locks.
-- Examples cover eighteen useful scenarios; the reset/usefulness audit below defines their content and behavior. Copied browser files require network access for jsDelivr. Browser tests intercept those exact URLs with the locally built distribution to test reproducibly; they do not establish CDN availability or npm publication.
+- Examples cover nineteen scenarios, described below. Copied browser files require network access for jsDelivr. Browser tests intercept those exact URLs with the locally built distribution to test reproducibly; they do not establish CDN availability or npm publication.
 - `content-audit.json` maps the source documentation, public exports, every option/default/callback, controller members and browser additions to reviewed destinations. `site-tools/doc-migration.json` records corrections and route mappings. Keep both current when APIs change.
 - `CHANGELOG.md` remains the single release history, loaded through the docs collection. Preserve breaking-change labels and historical publication distinctions.
 - `skills/drawer/SKILL.md` is the single package-integration skill source. Its generated download is linked from the Examples closing resources, the shared Landing footer and the package README. Keep these package-specific labels and base-aware download links distinct from the template's website-adaptation skill.
@@ -64,75 +64,21 @@ The template’s instructional noindex is removed after content review. Compatib
 
 ## Source boundaries and intentional corrections
 
-The single maintained article tree is docs/src/content/docs. landing/src/sections owns full page blocks; shared/components owns controls and reusable presentation. shared/styles/theme.css supplies tokens; shared/lib/code-theme.mjs owns Shiki; shared/lib/mount-elements.ts owns mount cleanup. Shared DemoStyles adapts application geometry, not native gestures/animation. DemoOptions/DemoContent/DemoActions and the flow helpers keep options, markup and behavior separate. shared/lib/demo-files.ts formats files once.
+The single maintained article tree is docs/src/content/docs. landing/src/sections owns full page blocks; shared/components owns controls and reusable presentation. shared/styles/theme.css supplies tokens; shared/lib/code-theme.mjs owns Shiki; shared/lib/mount-elements.ts owns mount cleanup. Shared DemoStyles adapts application geometry, not native gestures/animation. shared/lib/demo-files.ts formats files once.
 
 Intentional accessibility corrections preserve the visual source: named focusable code groups, wrapping title tracks/breadcrumbs, text-relative footer columns and contextual Header/Button/ThemeToggle selectors for mobile visibility/icon geometry. Magenta was explicitly selected by the maintainer (#a32379 light, #ee9bd2 dark). Fingerprints do not prove useful content or semantic coverage. Font notices and TTF/WOFF2 source provenance remain under shared/assets/fonts; LICENSE.md covers the package and the theme.
 
 For full framework coverage set DRAWER_FRAMEWORK_NODE_MODULES to an external installation containing the versions pinned in .github/workflows. CI installs them outside this package. React/Vue/Svelte components are compiled and exercised; Shopify Liquid and WordPress PHP fixtures test asset order, independent widgets and cleanup, not hosted deployments.
 
-## Example reset and usefulness audit
+## Examples
 
-| Preset      | Retained state / observation                                      | Playground policy                      |
-| ----------- | ----------------------------------------------------------------- | -------------------------------------- |
-| bottom      | Checkout selection message outside the panel                      | Optional feedback reset                |
-| top         | Selected command message; query itself recreates                  | Optional feedback reset                |
-| left        | Selected workspace destination message                            | Optional feedback reset                |
-| right       | Shortlist action result                                           | Optional feedback reset                |
-| snaps       | Native close timer resets the first snap                          | No checkbox                            |
-| nested      | Child closes; parent/child content is recreated on reopen         | No checkbox                            |
-| form        | Applied category/sort message; fields themselves recreate         | Optional feedback reset                |
-| scroll      | Reading body starts at the top on reopening                       | No checkbox                            |
-| nonmodal    | Canvas grid and page-action result                                | Optional feedback reset, also on close |
-| handle      | Temporary textarea already recreates empty                        | No checkbox                            |
-| update      | Updated options retain title/body and replace the original action | Optional original-content reset        |
-| controlled  | Native close timer also resets programmatic snaps                 | No checkbox                            |
-| account     | Selected account/workspace action message                         | Optional feedback reset                |
-| actions     | Selected file-action message                                      | Optional feedback reset                |
-| confirm     | Selected explicit draft action message                            | Optional feedback reset                |
-| wizard      | Configuration result; Back/Continue retain inputs only while open | Optional feedback reset                |
-| independent | Two independent non-modal panels; notes recreate on reopen        | No checkbox                            |
-| styled      | Sample invitation selection outside the custom card               | Optional feedback reset                |
+The gallery has nineteen presets plus `starter`, the minimal one used by Get started. Each is three files in `shared/examples/<key>/`. `Playground.astro` mounts `setup(root)`; Reset and unmounting run its cleanup and restore the authored markup. Keep `data-open` on the first control that opens the drawer, and add the example's real interaction to `site-e2e/example-steps.ts`.
 
-All twelve options default to checked. Completed choice receipts stay visible after closing so the user can read their result; the next opening clears them. The non-modal page action is visible while the inspector remains open, so its feedback can also clear on close. Turning reset off retains application feedback and updated content options and the inspector grid, while ordinary input/search DOM still recreates. Do not confuse input recreation with the absence of external state. Helpers are gallery behavior, not a package API or copied integration requirement.
-
-## Example usefulness audit — 2026-10-21
-
-| Preset      | User task and useful content                                      | Distinct interaction                                                    |
-| ----------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| bottom      | Review two bag items, quantities, prices and the $50 subtotal     | Return a checkout selection to the host                                 |
-| top         | Find a workspace command by name                                  | Live filtering and an explicit empty state                              |
-| left        | Browse project, team and settings destinations                    | Return a navigation intent without leaving context                      |
-| right       | Inspect product price, materials, dimensions and capacity         | Return a shortlist selection                                            |
-| snaps       | Read the timed stops of a sample day itinerary                    | Reveal more of the itinerary with native snap gestures                  |
-| nested      | Compare delivery cost and arrival time without losing the order   | Select in a child, update the parent summary, close only the child      |
-| form        | Choose category and sorting criteria                              | Submit real FormData to the host result                                 |
-| scroll      | Read an eight-section project hand-off guide                      | Independent reading scroll with reachable close control                 |
-| nonmodal    | Inspect a canvas while continuing to use it                       | Toggle a real grid and use the background page action                   |
-| handle      | Write a launch-review note beside a concrete checklist            | Edit/select text without content dragging the panel                     |
-| update      | Advance a sample order from confirmed to packed                   | Replace title and order information on the same controller              |
-| controlled  | Read a fictional boarding pass, boarding time and baggage details | Use visible Compact/Expanded controls, distinct from itinerary gestures |
-| account     | Choose personal/team workspace or profile settings                | Return an account/workspace intent                                      |
-| actions     | Choose a contextual operation for a named PDF                     | Return a file-action intent                                             |
-| confirm     | Decide what to do with an actual sample unsaved launch note       | Explicit save/discard/continue decision; implicit dismissal disabled    |
-| wizard      | Choose finish and initials, then review the tote                  | Back/Continue retain values; confirmation returns a local selection     |
-| independent | Write project notes alongside an activity log                     | Open/close two unrelated controllers separately                         |
-| styled      | Review a fictional team invitation                                | Custom floating geometry, corners and gradient with native behavior     |
-
-Menu, shortlist, checkout and draft choices intentionally return local intents; they do not provision accounts, mutate real files, process payment or save a real draft. The nested delivery selection and canvas grid are actual local UI changes. Keep those distinctions explicit in the guide rather than presenting a receipt as a connected service. Package explanations belong beside the preview or in Docs; panel content should supply the information needed for its task. Do not pad reading examples with repeated paragraphs or reuse the same itinerary for gesture and button demonstrations.
-
-The translated preset separates feature title/description beside the preview from panelTitle/panelDescription inside it. The live controller, reset restoration and copied files consume those same task-specific fields. Delivery choices show both price and arrival estimate before selection.
-
-DemoChoices composes shared Button once for menus and delivery choices. Refresh the child content factory against the current parent body on each open so a reused child cannot update detached content from a previous trial. Inspector state belongs to its own preview root, synchronizes its checkbox on reopen, and follows the existing reset opt-out. Native Drawer still owns snapping, focus, nesting, dismissal and scroll.
-
-## Composed flows and visual freedom — 2026-10-21
-
-The gallery has eighteen presets. Keep the original fifteen keys/order and append wizard, independent and styled. DemoFlowContent composes the same shared Buttons/fields; demo-flow wires the small step flow, while demo-flow-source supplies focused standalone files. The wizard retains input DOM while moving between steps, focuses the new heading and starts fresh after close. Its optional reset controls the external receipt only. Independent panels have no parentId: each owns its controller and survives the other's close; the site cleanup explicitly destroys both and resets both trigger ARIA states. At narrow widths they occupy separate upper/lower regions. Portable CSS must explicitly clear the opposite inset (left:auto for the right panel, right:auto for the left); a base geometry chosen for the first panel must not position the second. Copied-file tests check actual separation as well as independent close/cleanup.
-
-The custom-design example is deliberately an application variant, not a new site design system. It preserves the shared fonts/palette/buttons and native animations while changing geometry, corners and background. A transparent outer floating panel paints its own opaque ::before layer so native inherited ::after extensions remain transparent. Keep native body scrolling and runtime pseudo-elements; do not clip the panel to conceal overflow. Non-snap floating geometry uses a scoped CSS --initial-transform endpoint to carry the native exit fully out of the viewport; never apply that offset override to snap examples. Validate movement as well as reduced-motion layout. The Easytrip registration notice inspired the detached card/composition, not copied markup or another dependency.
+Floating cards paint their own `::before` layer over a transparent panel, so the runtime's `::after` extension stays transparent. Non-snap floating geometry sets `--initial-transform` so the exit leaves the viewport; never apply it to snap examples.
 
 The browser suite serves the production preview on port 4348; set `PACKAGE_SITE_TEST_PORT` (1024–65535) when another site's suite already listens there. Note that `reuseExistingServer` stays enabled outside CI.
 
-For a bounded recipe follow-up, `DRAWER_RECIPE_PRESETS=wizard,independent,styled npm run site:test:browser -- site-e2e/site.spec.ts --grep "all rendered recipes"` executes all twelve loading/file variants of those three recipes and still verifies the full gallery inventory. Unknown preset names fail. CI and the default suite omit that filter and execute all seventy-two variants. Do not describe a filtered run as full-gallery execution.
+For a bounded recipe follow-up, `DRAWER_RECIPE_PRESETS=wizard,independent,styled npm run site:test:browser -- site-e2e/site.spec.ts --grep "all rendered recipes"` executes all twelve loading/file variants of those three recipes and still verifies the full gallery inventory. Unknown preset names fail. CI and the default suite omit that filter and execute all seventy-six variants. Do not describe a filtered run as full-gallery execution.
 
 ## Cleanup and release validation — 2026-10-21
 

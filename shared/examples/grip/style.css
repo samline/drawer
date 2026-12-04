@@ -1,0 +1,20 @@
+.grip-openers {
+  justify-content: flex-start;
+}
+
+.grip-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  font-weight: 600;
+  background: var(--demo-soft);
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 0.875rem;
+  cursor: pointer;
+}
+
+.grip-switch input {
+  width: 1.25rem;
+  height: 1.25rem;
+}

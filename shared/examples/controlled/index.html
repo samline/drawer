@@ -1,0 +1,37 @@
+<div class="demo-stack">
+  <p class="demo-title">Studio radio</p>
+  <ul class="episodes">
+    <li>
+      <button type="button" data-episode="A quieter desk" data-minutes="24" data-open>
+        A quieter desk <span class="demo-muted">24 min</span>
+      </button>
+    </li>
+    <li>
+      <button type="button" data-episode="Paper, ink, patience" data-minutes="31">
+        Paper, ink, patience <span class="demo-muted">31 min</span>
+      </button>
+    </li>
+    <li>
+      <button type="button" data-episode="Working with the door open" data-minutes="18">
+        Working with the door open <span class="demo-muted">18 min</span>
+      </button>
+    </li>
+  </ul>
+</div>
+
+<template>
+  <div class="demo-stack">
+    <div class="demo-row">
+      <button type="button" class="demo-button" data-play>Pause</button>
+      <button type="button" class="demo-button demo-button-quiet" data-size>Expand</button>
+    </div>
+    <label class="demo-field" data-drawer-no-drag>
+      <span><output>0:00</output> of <span data-length></span></span>
+      <input type="range" min="0" value="0" />
+    </label>
+    <h4>In this episode</h4>
+    <p>
+      Three people who share one studio explain how they keep it calm, and what they argue about.
+    </p>
+  </div>
+</template>

@@ -1,0 +1,25 @@
+.receipt {
+  border-bottom: 0.0625rem solid var(--demo-muted);
+}
+
+.receipt svg {
+  display: block;
+  height: 5rem;
+}
+
+.pad {
+  width: 100%;
+  background: var(--demo-soft);
+  border: 0.0625rem dashed var(--demo-muted);
+  border-radius: 0.875rem;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+:is(.pad, .receipt) path {
+  fill: none;
+  stroke: var(--demo-text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

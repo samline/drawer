@@ -1,0 +1,25 @@
+<div class="demo-stack">
+  <p>Open both panels. What you write in one appears in the other.</p>
+  <div class="demo-row two-panels">
+    <button type="button" class="demo-button" data-open>Write a note</button>
+    <button type="button" class="demo-button demo-button-quiet" data-open-log>
+      <span>Activity (<span data-count>1</span>)</span>
+    </button>
+  </div>
+</div>
+
+<template data-note>
+  <form class="demo-stack">
+    <label class="demo-field">
+      Note
+      <textarea name="note" rows="3" required></textarea>
+    </label>
+    <button class="demo-button">Add to activity</button>
+  </form>
+</template>
+
+<template data-log>
+  <ul class="activity" aria-live="polite">
+    <li>Maya added the product photos.</li>
+  </ul>
+</template>

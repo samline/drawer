@@ -150,7 +150,8 @@ test('scopes reconnect once and an open drawer releases its lock on same-batch r
   await page.goto('./')
   const demo = page.locator('package-site-demo').first()
   await expect(demo).toHaveAttribute('data-mounted', 'true')
-  await demo.getByRole('button', { name: 'Open drawer', exact: true }).click()
+  await demo.locator('[data-open]').click()
+  await expect(page.getByRole('dialog')).toBeVisible()
   await page.evaluate(() => {
     const root = document.querySelector('package-site-demo')!
     const parent = root.parentNode!
@@ -158,9 +159,9 @@ test('scopes reconnect once and an open drawer releases its lock on same-batch r
     root.remove()
     parent.insertBefore(root, next)
   })
-  await expect(demo.locator('output')).toHaveText('Closed')
-  await demo.getByRole('button', { name: 'Open drawer', exact: true }).click()
-  await expect(demo.locator('output')).toHaveText('Open')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await demo.locator('[data-open]').click()
+  await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).not.toBeVisible()
   const trigger = page.locator('[data-menu-trigger]')

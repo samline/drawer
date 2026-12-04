@@ -1,12 +1,11 @@
-import { stylesFor } from './demo-source'
+import { baseStyles } from './demo-source'
 import { format, resolveConfig } from 'prettier'
 const options = await resolveConfig(process.cwd())
-const stylesheet = await format(
-  stylesFor('bottom')
-    .replace(/body \{[^}]*\}\n/, '')
-    .replace('button {', '.demo-drawer button {'),
-  { ...options, parser: 'css' }
-)
+// The host application already styles its own body.
+const stylesheet = await format(baseStyles.replace(/body \{[^}]*\}\n/, ''), {
+  ...options,
+  parser: 'css',
+})
 export const frameworkFiles = await Promise.all(
   (
     [

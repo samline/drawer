@@ -1,0 +1,35 @@
+<div class="demo-card tote-shop">
+  <div class="tote" data-tote><span></span></div>
+  <div class="demo-stack">
+    <p class="demo-title">Canvas tote</p>
+    <p class="demo-muted" role="status" data-status>Natural canvas, no initials</p>
+    <div>
+      <button type="button" class="demo-button" data-open aria-haspopup="dialog">
+        Make it yours
+      </button>
+    </div>
+  </div>
+</div>
+
+<template>
+  <form class="demo-stack">
+    <div class="tote" data-tote><span></span></div>
+    <fieldset class="demo-stack" data-step>
+      <legend tabindex="-1">Step 1 of 2: color</legend>
+      <label><input type="radio" name="color" value="Natural" checked /> Natural</label>
+      <label><input type="radio" name="color" value="Midnight" /> Midnight</label>
+      <label><input type="radio" name="color" value="Brick" /> Brick</label>
+    </fieldset>
+    <fieldset class="demo-stack" data-step hidden>
+      <legend tabindex="-1">Step 2 of 2: initials</legend>
+      <label class="demo-field">
+        Up to three letters
+        <input name="initials" maxlength="3" autocomplete="off" />
+      </label>
+    </fieldset>
+    <div class="demo-row">
+      <button type="button" class="demo-button demo-button-quiet" data-back disabled>Back</button>
+      <button class="demo-button">Continue</button>
+    </div>
+  </form>
+</template>

@@ -1,0 +1,74 @@
+.app {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-height: 13rem;
+}
+
+.app-bar {
+  justify-content: flex-start;
+}
+
+.app ul li {
+  padding-block: 0.5rem;
+  border-bottom: 0.0625rem solid var(--demo-border);
+}
+
+.app-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.app-stats dd {
+  font-size: 2rem;
+}
+
+.app-nav {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.app-nav button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--demo-soft);
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 0.875rem;
+  cursor: pointer;
+}
+
+.app-nav button:hover,
+.app-nav button[aria-current] {
+  border-color: var(--demo-accent);
+}
+
+.app-nav button > span {
+  display: grid;
+  min-width: 0;
+}
+
+.app-nav svg {
+  flex: none;
+  width: 2.75rem;
+  padding: 0.75rem;
+  color: var(--demo-accent);
+  background: var(--demo-bg);
+  border-radius: 0.625rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-nav button[aria-current] svg {
+  color: var(--demo-on-accent);
+  background: var(--demo-accent);
+}

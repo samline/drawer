@@ -1,0 +1,19 @@
+.placeholder {
+  height: 3rem;
+  background: var(--demo-soft);
+  border-radius: 0.625rem;
+}
+
+.tracking {
+  display: grid;
+  gap: 1rem;
+}
+
+.tracking li {
+  padding-left: 1rem;
+  border-left: 0.1875rem solid var(--demo-accent);
+}
+
+.tracking li:last-child {
+  border-left-style: dashed;
+}

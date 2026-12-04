@@ -1,0 +1,27 @@
+<div class="demo-stack">
+  <div class="demo-row">
+    <p class="demo-title">Launch notes</p>
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">Commands</button>
+  </div>
+  <article class="demo-card page" data-page>
+    <p class="demo-title">We launch on Friday</p>
+    <p>The new collection goes live at nine. Photos are ready and the shop is tested.</p>
+    <p class="page-comment">Maya: can we add the opening hours?</p>
+  </article>
+</div>
+
+<template>
+  <div class="demo-stack">
+    <label class="demo-field">
+      Search commands
+      <input type="search" placeholder="Try “text”" autocomplete="off" />
+    </label>
+    <ul class="commands">
+      <li><button type="button" data-command="large">Larger text</button></li>
+      <li><button type="button" data-command="centered">Center the text</button></li>
+      <li><button type="button" data-command="inverted">Invert the colors</button></li>
+      <li><button type="button" data-command="clean">Hide comments</button></li>
+    </ul>
+    <p class="demo-muted" role="status"></p>
+  </div>
+</template>

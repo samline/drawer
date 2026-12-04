@@ -1,0 +1,37 @@
+<div class="demo-card demo-stack">
+  <p class="demo-title">Order 1042</p>
+  <p>Canvas tote and notebook, $50</p>
+  <p class="demo-muted" role="status" data-status>Not placed yet</p>
+  <div>
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">Check out</button>
+  </div>
+</div>
+
+<template data-checkout>
+  <div class="demo-stack">
+    <p class="demo-row">Canvas tote <span>$32</span></p>
+    <p class="demo-row">Notebook <span>$18</span></p>
+    <div class="demo-row">
+      <span data-delivery>Standard delivery, free</span>
+      <button
+        type="button"
+        class="demo-button demo-button-quiet"
+        data-change
+        aria-haspopup="dialog"
+      >
+        Change delivery
+      </button>
+    </div>
+    <p class="demo-row order-total">Total <strong data-total>$50</strong></p>
+    <button type="button" class="demo-button" data-place>Place order</button>
+  </div>
+</template>
+
+<template data-options>
+  <fieldset class="demo-stack">
+    <legend class="demo-muted">Your order stays open underneath.</legend>
+    <label><input type="radio" name="delivery" value="0" checked /> Standard delivery, free</label>
+    <label><input type="radio" name="delivery" value="8" /> Express delivery, $8</label>
+    <label><input type="radio" name="delivery" value="15" /> Same-day delivery, $15</label>
+  </fieldset>
+</template>

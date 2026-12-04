@@ -63,10 +63,10 @@ export default {
     title: `${project.name} examples.`,
     seoTitle: 'Examples',
     seoDescription:
-      'Try eighteen Drawer examples: filters, nested flows, snap points and non-modal inspectors, with runnable HTML / CDN and Package / ESM files.',
+      'Try nineteen Drawer examples: filters, nested flows, snap points and non-modal inspectors, with runnable HTML / CDN and Package / ESM files.',
     accent: 'examples.',
     description:
-      'Try eighteen Drawer examples: filters, nested flows, snap points, non-modal inspectors and more. Copy runnable HTML/CDN or ESM files.',
+      'Try nineteen Drawer examples: filters, nested flows, snap points, non-modal inspectors and more. Copy runnable HTML/CDN or ESM files.',
     possibilities:
       'These examples show a few possibilities. The next ideas are yours: combine the package’s capabilities with your own content, design and interactions to create the experience your project needs.',
     guide: 'Read the example guide',

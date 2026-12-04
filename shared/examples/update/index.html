@@ -1,0 +1,39 @@
+<div class="demo-card demo-stack">
+  <p class="demo-title">Order 1042</p>
+  <p>The first request fails on purpose, so you can see the error and try again.</p>
+  <div>
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">Track order</button>
+  </div>
+</div>
+
+<template data-loading>
+  <div class="demo-stack" role="status">
+    <p>Asking the courier…</p>
+    <div class="placeholder"></div>
+    <div class="placeholder"></div>
+  </div>
+</template>
+
+<template data-error>
+  <div class="demo-stack">
+    <p role="alert">The courier did not answer.</p>
+    <div><button type="button" class="demo-button" data-retry>Try again</button></div>
+  </div>
+</template>
+
+<template data-result>
+  <ol class="tracking">
+    <li>
+      <strong>Packed</strong>
+      <p class="demo-muted">Monday, 16:20</p>
+    </li>
+    <li>
+      <strong>On its way</strong>
+      <p class="demo-muted">Tuesday, 08:05</p>
+    </li>
+    <li>
+      <strong>Arrives tomorrow</strong>
+      <p class="demo-muted">Between 10:00 and 13:00</p>
+    </li>
+  </ol>
+</template>

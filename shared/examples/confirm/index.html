@@ -1,0 +1,25 @@
+<div class="demo-stack">
+  <label class="demo-field">
+    Launch note
+    <textarea rows="4">The new collection goes live on Friday.</textarea>
+  </label>
+  <div class="demo-row">
+    <button type="button" class="demo-button" data-open>Close note</button>
+    <p role="status" class="demo-muted" data-status>Change the text, then close the note.</p>
+  </div>
+</div>
+
+<template>
+  <div class="demo-stack">
+    <p>If you discard them, your changes are lost.</p>
+    <div class="demo-row">
+      <button type="button" class="demo-button" data-answer="save">Save</button>
+      <button type="button" class="demo-button demo-button-quiet" data-answer="discard">
+        Discard
+      </button>
+      <button type="button" class="demo-button demo-button-quiet" data-answer="stay">
+        Keep editing
+      </button>
+    </div>
+  </div>
+</template>

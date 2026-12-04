@@ -1,0 +1,80 @@
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.75rem;
+}
+
+.catalog button {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.catalog button:hover {
+  border-color: var(--demo-accent);
+}
+
+.catalog svg,
+.product-photo svg {
+  width: 6rem;
+  color: var(--color, #a8552f);
+  fill: currentColor;
+}
+
+.product-photo {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--demo-soft);
+  border-radius: 1rem;
+}
+
+.product-photo svg {
+  width: 10rem;
+}
+
+.product strong {
+  font-size: 1.5rem;
+}
+
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.colors label {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 0.875rem;
+  cursor: pointer;
+}
+
+.colors label:has(:checked) {
+  border-color: var(--demo-accent);
+}
+
+.colors span {
+  width: 100%;
+  height: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.colors label:nth-child(1) span {
+  background: #a8552f;
+}
+
+.colors label:nth-child(2) span {
+  background: #3f7058;
+}
+
+.colors label:nth-child(3) span {
+  background: #4a6796;
+}

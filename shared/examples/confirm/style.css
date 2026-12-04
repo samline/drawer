@@ -1,0 +1,12 @@
+.demo-drawer.question {
+  border-top: 0.25rem solid var(--demo-accent);
+}
+
+/* No close button here: the two answers are the only way out. */
+.question > [data-drawer-body] {
+  padding-top: 1rem;
+}
+
+.question .demo-row > button {
+  flex: 1 1 8rem;
+}

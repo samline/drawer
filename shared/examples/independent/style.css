@@ -1,0 +1,38 @@
+.two-panels {
+  justify-content: flex-start;
+}
+
+.demo-drawer.floating {
+  top: auto;
+  bottom: 1rem;
+  width: min(22rem, 100vw - 2rem);
+  max-height: 45dvh;
+}
+
+.demo-drawer.floating[data-drawer-direction='left'] {
+  left: 1rem;
+}
+
+.demo-drawer.floating[data-drawer-direction='right'] {
+  right: 1rem;
+}
+
+/* On a phone there is no room side by side: the activity goes to the top. */
+@media (width < 42rem) {
+  .demo-drawer.floating {
+    width: auto;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .demo-drawer.floating[data-drawer-direction='right'] {
+    top: 1rem;
+    bottom: auto;
+  }
+}
+
+.activity li {
+  padding-block: 0.625rem;
+  overflow-wrap: anywhere;
+  border-bottom: 0.0625rem solid var(--demo-border);
+}

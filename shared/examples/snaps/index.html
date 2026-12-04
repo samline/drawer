@@ -1,0 +1,33 @@
+<div class="demo-stack">
+  <div class="demo-row">
+    <p class="demo-title">Saturday in Mexico City</p>
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">Open route</button>
+  </div>
+  <ol class="stops" aria-label="Sheet size">
+    <li data-size="0.3">Next stop</li>
+    <li data-size="0.6">Whole day</li>
+    <li data-size="1">With notes</li>
+  </ol>
+  <p class="demo-muted">Drag the sheet, or press its handle, and watch it stop at each size.</p>
+</div>
+
+<template>
+  <ol class="route">
+    <li>
+      <strong>09:00 Coffee in Roma Norte</strong>
+      <p data-notes>Panadería Rosetta opens at seven. The terrace fills up by ten.</p>
+    </li>
+    <li>
+      <strong>11:30 Chapultepec park</strong>
+      <p data-notes>Enter by the Lions Gate. The castle closes at five.</p>
+    </li>
+    <li>
+      <strong>15:00 Lunch in Coyoacán</strong>
+      <p data-notes>Cash only at the market. Try the tostadas.</p>
+    </li>
+    <li>
+      <strong>19:00 Dinner with friends</strong>
+      <p data-notes>Table for six under Alex.</p>
+    </li>
+  </ol>
+</template>

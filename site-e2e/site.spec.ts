@@ -1,4 +1,5 @@
 import { presets as demoPresets } from '../shared/i18n/translations/en/demo'
+import { exampleSteps } from './example-steps'
 import { test, expect } from '@playwright/test'
 import { readFile, readdir, mkdtemp, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -114,11 +115,10 @@ test('Home, Examples and Docs share the title font pairing and actual preview', 
   for (const path of ['', 'examples/', 'docs/guides/examples/']) {
     await page.goto(path || './')
     const demo = page.locator('package-site-demo').first()
-    await demo.getByRole('button', { name: 'Open drawer', exact: true }).click()
-    await expect(demo.locator('output')).toHaveText('Open')
+    await demo.locator('[data-open]').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.getByRole('dialog')).not.toBeVisible()
-    await expect(demo.locator('output')).toHaveText('Closed')
   }
 })
 test('file tabs copy exact highlighted source and feedback resets independently', async ({
@@ -239,182 +239,9 @@ test('all rendered recipes execute in both modes as separate and complete files'
               contentType: css ? 'text/css' : javascript ? 'text/javascript' : 'text/html',
             })
           })
+          await example.emulateMedia({ reducedMotion: 'reduce' })
           await example.goto('https://example.test/index.html')
-          const trigger = example.getByRole('button', { name: 'Open drawer', exact: true })
-          await trigger.click()
-          const dialog = example.getByRole('dialog').first()
-          await expect(dialog).toBeVisible()
-          await expect(dialog).toHaveAccessibleName(demoPresets[preset].panelTitle)
-          await expect(dialog).toHaveAttribute(
-            'data-drawer-direction',
-            demoPresets[preset].direction
-          )
-          if (preset === 'wizard') {
-            await dialog
-              .getByLabel('Canvas finish', { exact: true })
-              .selectOption('Midnight canvas')
-            await dialog.getByRole('button', { name: 'Continue', exact: true }).click()
-            await dialog.getByLabel('Initials (optional)', { exact: true }).fill('AM')
-            await dialog.getByRole('button', { name: 'Back', exact: true }).click()
-            await expect(dialog.getByLabel('Canvas finish', { exact: true })).toHaveValue(
-              'Midnight canvas'
-            )
-            await dialog.getByRole('button', { name: 'Continue', exact: true }).click()
-            await expect(dialog.getByLabel('Initials (optional)', { exact: true })).toHaveValue(
-              'AM'
-            )
-            await dialog.getByRole('button', { name: 'Continue', exact: true }).click()
-            await expect(dialog.locator('[data-flow-summary]')).toHaveText('Midnight canvas · AM')
-            await dialog
-              .getByRole('button', { name: 'Confirm sample selection', exact: true })
-              .click()
-            await expect(example.locator('#demo-result')).toHaveText(
-              'Configured: Midnight canvas · AM'
-            )
-            await trigger.click()
-          }
-          if (preset === 'independent') {
-            await dialog.getByRole('button', { name: 'Open activity', exact: true }).click()
-            const activity = example.getByRole('dialog', { name: 'Project activity', exact: true })
-            await expect(activity).toBeVisible()
-            await activity.evaluate(async el => {
-              await Promise.all(el.getAnimations().map(animation => animation.finished))
-            })
-            const notesBounds = (await dialog.boundingBox())!
-            const activityBounds = (await activity.boundingBox())!
-            expect(notesBounds.x + notesBounds.width).toBeLessThanOrEqual(activityBounds.x)
-            await dialog.getByRole('button', { name: 'Close drawer', exact: true }).click()
-            await expect(activity).toBeVisible()
-            await activity.getByRole('button', { name: 'Close activity', exact: true }).click()
-            await trigger.click()
-          }
-          if (preset === 'styled') {
-            await expect(dialog).toHaveClass(/demo-invitation/)
-            await dialog
-              .getByRole('button', { name: 'Accept sample invitation', exact: true })
-              .click()
-            await expect(example.locator('#demo-result')).toHaveText(
-              'Selected: Accept sample invitation'
-            )
-            await trigger.click()
-          }
-          if (preset === 'snaps') {
-            const before = await dialog.evaluate(el => getComputedStyle(el).transform)
-            await dialog.locator('[data-drawer-handle]').click()
-            await expect
-              .poll(() => dialog.evaluate(el => getComputedStyle(el).transform))
-              .not.toBe(before)
-          }
-          if (preset === 'form') {
-            await dialog.getByLabel('Category', { exact: true }).selectOption({ label: 'Books' })
-            await dialog.getByRole('button', { name: 'Apply filters' }).click()
-            await expect(example.locator('#demo-result')).toHaveText(
-              'Selected category: Books · Recommended'
-            )
-            await expect(dialog).not.toBeVisible()
-            await trigger.click()
-          }
-          if (preset === 'nonmodal') {
-            await expect(dialog).not.toHaveAttribute('aria-modal', 'true')
-            await dialog.getByRole('checkbox', { name: 'Show canvas grid' }).check()
-            await expect(example.locator('#canvas')).toHaveAttribute('data-grid', '')
-            await example.getByRole('button', { name: 'Try a page action' }).click()
-            await expect(example.locator('#demo-result')).toHaveText(
-              'The page is still interactive.'
-            )
-            await expect(dialog).toBeVisible()
-          }
-          if (preset === 'update') {
-            await dialog.getByRole('button', { name: 'Show packing update' }).click()
-            await expect(dialog).toContainText('Order STUDIO-1042 is packed:')
-            await expect(dialog).toContainText('Packed and ready to go')
-          }
-          if (preset === 'controlled') {
-            await dialog.getByRole('button', { name: 'Expanded', exact: true }).click()
-            await expect
-              .poll(() => dialog.evaluate(el => getComputedStyle(el).transform))
-              .toBe('matrix(1, 0, 0, 1, 0, 0)')
-            await dialog.getByRole('button', { name: 'Compact', exact: true }).click()
-            await expect
-              .poll(() => dialog.evaluate(el => getComputedStyle(el).transform))
-              .not.toBe('matrix(1, 0, 0, 1, 0, 0)')
-          }
-          if (preset === 'scroll') {
-            const close = dialog.getByRole('button', { name: 'Close drawer', exact: true })
-            await dialog.getByRole('region', { name: 'Drawer reading area' }).focus()
-            await example.keyboard.press('PageDown')
-            await expect
-              .poll(() => dialog.locator('[data-drawer-body]').evaluate(el => el.scrollTop))
-              .toBeGreaterThan(0)
-            await dialog.locator('[data-drawer-body]').evaluate(el => {
-              el.scrollTop = el.scrollHeight
-            })
-            expect(
-              await dialog.locator('[data-drawer-body]').evaluate(el => el.scrollTop)
-            ).toBeGreaterThan(0)
-            const bounds = await close.boundingBox()
-            expect(bounds!.y).toBeGreaterThanOrEqual(0)
-            expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(900)
-          }
-          if (preset === 'handle') {
-            await dialog.getByLabel('Your notes').fill('Keep this gesture local')
-            await expect(dialog.getByLabel('Your notes')).toHaveValue('Keep this gesture local')
-          }
-          if (preset === 'nested') {
-            await example.getByRole('button', { name: 'Choose delivery' }).click()
-            await expect(example.locator('[data-drawer][data-state="open"]')).toHaveCount(2)
-            await example.getByRole('button', { name: /Express delivery/ }).click()
-            await expect(dialog.locator('[data-delivery-summary]')).toContainText(
-              'Express delivery · $8'
-            )
-            await expect(example.locator('[data-drawer][data-state="open"]')).toHaveCount(1)
-          }
-          if (
-            ['top', 'left', 'account', 'actions', 'confirm', 'bottom', 'right'].includes(preset)
-          ) {
-            if (preset === 'top') {
-              await dialog.getByRole('searchbox').fill('teammate')
-              await expect(dialog.locator('button[data-demo-choice]:visible')).toHaveCount(1)
-            }
-            if (preset === 'confirm') {
-              await example.keyboard.press('Escape')
-              await expect(dialog).toBeVisible()
-              await expect(dialog.locator('[data-drawer-close], [data-drawer-handle]')).toHaveCount(
-                0
-              )
-            }
-            const choice = dialog.locator('button[data-demo-choice]:visible').first()
-            const label = await choice.getAttribute('data-demo-choice')
-            await choice.click()
-            await expect(example.locator('#demo-result')).toHaveText(`Selected: ${label}`)
-            await expect(dialog).not.toBeVisible()
-          } else {
-            await example.getByRole('button', { name: 'Close drawer', exact: true }).click()
-          }
-          await expect(example.getByRole('dialog')).not.toBeVisible()
-          if (!['nonmodal', 'independent'].includes(preset)) await expect(trigger).toBeFocused()
-          await example.evaluate(() => {
-            window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))
-            window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
-          })
-          await trigger.click()
-          await expect(example.getByRole('dialog')).toBeVisible()
-          if (preset === 'nested') {
-            await expect(example.getByRole('dialog').locator('[data-delivery-summary]')).toHaveText(
-              'No delivery selected'
-            )
-            await example.getByRole('button', { name: 'Choose delivery' }).click()
-            await example.getByRole('button', { name: /Standard delivery/ }).click()
-            await expect(
-              example.getByRole('dialog').locator('[data-delivery-summary]')
-            ).toContainText('Standard delivery · $0')
-          }
-          if (preset === 'independent')
-            await dialog.getByRole('button', { name: 'Open activity', exact: true }).click()
-          await example.evaluate(() =>
-            window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false }))
-          )
-          await expect(example.locator('[data-drawer-vanilla-root]')).toHaveCount(0)
+          await exampleSteps[preset](example, example.locator('main.demo'))
           expect(errors, `${preset} ${mode} ${complete}`).toEqual([])
         } catch (error) {
           await test.info().attach(`copied-${preset}-${mode}-${complete ? 'complete' : 'split'}`, {

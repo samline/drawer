@@ -1,0 +1,22 @@
+<div class="demo-card demo-stack">
+  <p class="demo-title">Delivery receipt</p>
+  <p>One parcel for Alex Rivera.</p>
+  <div class="receipt">
+    <svg viewBox="0 0 400 160" role="img" aria-label="Signature"><path data-signed /></svg>
+    <span class="demo-muted" data-status>Waiting for a signature</span>
+  </div>
+  <div>
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">Sign</button>
+  </div>
+</div>
+
+<template>
+  <div class="demo-stack">
+    <p class="demo-muted">Draw in the box. Only the handle moves this sheet.</p>
+    <svg class="pad" viewBox="0 0 400 160" aria-label="Signature pad" role="img"><path /></svg>
+    <div class="demo-row">
+      <button type="button" class="demo-button demo-button-quiet" data-clear>Clear</button>
+      <button type="button" class="demo-button" data-save>Use signature</button>
+    </div>
+  </div>
+</template>

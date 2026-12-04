@@ -1,0 +1,59 @@
+.page {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 9rem;
+}
+
+.page .demo-title {
+  font-size: 1.25em;
+}
+
+.page-comment {
+  padding-left: 0.75rem;
+  color: var(--demo-muted);
+  border-left: 0.1875rem solid var(--demo-accent);
+}
+
+.page[data-large] {
+  font-size: 1.3rem;
+}
+
+.page[data-centered] {
+  text-align: center;
+}
+
+.page[data-inverted] {
+  color: var(--demo-bg);
+  background: var(--demo-text);
+}
+
+.page[data-inverted] .page-comment {
+  color: inherit;
+}
+
+.page[data-clean] .page-comment {
+  display: none;
+}
+
+.commands button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 0.625rem;
+  cursor: pointer;
+}
+
+.commands button:is(:hover, :focus-visible) {
+  background: var(--demo-soft);
+}
+
+.commands button[aria-pressed='true']::after {
+  content: 'On';
+  color: var(--demo-accent);
+}

@@ -2,9 +2,10 @@
 import Tabs from './Tabs.astro'
 import TabPanel from './TabPanel.astro'
 import CodeFiles from './CodeFiles.astro'
-import t, { type DemoPreset } from '../i18n/translations/en/demo'
+import t from '../i18n/translations/en/demo'
+import type { ExampleName } from '../lib/demo-source'
 import { createDemoFiles } from '../lib/demo-files'
-const { preset = 'bottom' } = Astro.props as { preset?: DemoPreset }
+const { preset = 'starter' } = Astro.props as { preset?: ExampleName }
 const id = `demo-code-${crypto.randomUUID()}`
 const modes = [
   { id: 'cdn', label: t.cdn, source: await createDemoFiles(preset, 'cdn') },

@@ -1,0 +1,45 @@
+/* Snap points need a panel as tall as the screen. The package offsets it. */
+.demo-drawer[data-drawer-snap-points='true'] {
+  height: 100dvh;
+  max-height: none;
+}
+
+.stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.stops li {
+  flex: 1 1 7rem;
+  padding: 0.75rem;
+  color: var(--demo-muted);
+  text-align: center;
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 0.625rem;
+}
+
+.stops li[aria-current] {
+  color: var(--demo-on-accent);
+  background: var(--demo-accent);
+}
+
+.route {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.route li {
+  padding-left: 1rem;
+  border-left: 0.1875rem solid var(--demo-accent);
+}
+
+.route p {
+  margin-top: 0.25rem;
+  color: var(--demo-muted);
+}
+
+.route:not([data-size='1']) [data-notes],
+.route[data-size='0.3'] li:not(:first-child) {
+  display: none;
+}

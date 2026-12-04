@@ -1,0 +1,19 @@
+<div class="demo-stack">
+  <p class="demo-muted">Pick a shape to edit it. Pick another one without closing the panel.</p>
+  <div class="canvas">
+    <button type="button" data-shape="Square" data-open aria-label="Square"></button>
+    <button type="button" data-shape="Circle" style="--round: 50" aria-label="Circle"></button>
+    <button type="button" data-shape="Diamond" style="--turn: 45" aria-label="Diamond"></button>
+  </div>
+</div>
+
+<template>
+  <div class="demo-stack" data-drawer-no-drag>
+    <label class="demo-field">Size <input type="range" name="--size" min="40" max="110" /></label>
+    <label class="demo-field"
+      >Roundness <input type="range" name="--round" min="0" max="50"
+    /></label>
+    <label class="demo-field">Rotation <input type="range" name="--turn" min="0" max="90" /></label>
+    <label class="demo-field">Color <input type="range" name="--hue" min="0" max="360" /></label>
+  </div>
+</template>

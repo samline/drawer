@@ -1,0 +1,27 @@
+<div class="demo-card profile">
+  <span class="profile-photo" aria-hidden="true" data-initial>A</span>
+  <div>
+    <p class="demo-title" data-name>Alex Rivera</p>
+    <p class="demo-muted" data-status>Available</p>
+  </div>
+  <button type="button" class="demo-button" data-open aria-haspopup="dialog">Edit profile</button>
+</div>
+
+<template>
+  <form class="demo-stack">
+    <label class="demo-field">
+      Name
+      <input name="name" value="Alex Rivera" maxlength="30" autocomplete="off" />
+    </label>
+    <label class="demo-field">
+      Status
+      <select name="status">
+        <option>Available</option>
+        <option>In a meeting</option>
+        <option>On holiday</option>
+      </select>
+    </label>
+    <p class="demo-muted">Your profile changes while you type.</p>
+    <button class="demo-button">Done</button>
+  </form>
+</template>

@@ -1,7 +1,7 @@
 ---
 locale: en
 title: Working examples
-description: Eighteen runnable Drawer integrations, with complete and separately copyable HTML, CSS and JavaScript.
+description: Nineteen runnable Drawer integrations, with complete and separately copyable HTML, CSS and JavaScript.
 sidebar:
   group: guides
   order: 1
@@ -9,25 +9,33 @@ sidebar:
 
 import Playground from '../../../../../shared/components/Playground.astro'
 
-The previews use the package’s public API from this checkout. Choose Package / ESM for a bundler or HTML / CDN for the pinned 5.1.2 standalone bundle and stylesheet. Save the split files together, or open a complete HTML file. Your application owns the geometry and colors; Drawer owns gestures and modal behavior.
+Every preview runs the same files you copy. Choose Package / ESM for a bundler or HTML / CDN for the pinned standalone bundle and stylesheet. Save the split files together, or open a complete HTML file. Your application owns the geometry and colors; Drawer owns gestures and modal behavior.
+
+**Reset** returns an example to its starting point. The data is fictional and nothing leaves the page.
 
 ## Bottom sheet
 
-<Playground showCode />
+<Playground preset="bottom" showCode />
+
+Add products on the page, then change quantities in the sheet. `triggerElement` connects the button and restores focus to it on close.
 
 ## Side panel
 
 <Playground preset="right" showCode />
 
-Change `direction` to `top` or `left` and supply matching positioning rules. See [all four directions](../../reference/css-styling/#position-all-four-directions).
+One drawer serves three products: `update()` replaces the title and the content before `setOpen(true)`. See [all four directions](../../reference/css-styling/#position-all-four-directions).
 
 ## Top panel
 
 <Playground preset="top" showCode />
 
+Search, move with the arrow keys and press Enter to change the document behind the panel.
+
 ## Left navigation
 
 <Playground preset="left" showCode />
+
+Choose a section and the app shows it. The panel closes with `setOpen(false)`.
 
 ## Snap points
 
@@ -39,86 +47,88 @@ The points are ordered visible sizes. Numeric `1` means zero offset; fractional 
 
 <Playground preset="nested" showCode />
 
-Choose Standard or Express delivery to update the order summary; only the child closes. The child is related with `parentId`. Closing it leaves its parent open; destroying the parent also destroys its child. Keep ids unique when using these examples together.
+Change the delivery and the total below updates. The second drawer is related with `parentId`: closing it leaves its parent open, and destroying the parent also destroys it.
 
 ## Apply filters
 
 <Playground preset="form" showCode />
 
-A native labeled form reads its selected category with `FormData`, reports the result outside the drawer and calls `setOpen(false)`. It does not submit a network request.
+A native form counts the results while you choose. Submitting it filters the list on the page and calls `setOpen(false)`.
 
 ## Scroll long content
 
 <Playground preset="scroll" showCode />
 
-The panel has its own scroll container and a sticky close button. Test wheel, keyboard and touch scrolling without moving the underlying page.
+The text scrolls inside the panel while the close button and the action stay in place. Reaching the end enables the button.
 
 ## Non-modal inspector
 
 <Playground preset="nonmodal" showCode />
 
-Toggle **Show canvas grid** to change the preview behind the panel, then try the page action while it remains open. `modal: false` and `overlay: false` leave the background interactive. This intentionally does not trap focus or isolate the page; choose it for an inspector, not a blocking confirmation.
+`modal: false` leaves the page interactive: move the sliders, then pick another shape without closing the panel. It does not trap focus, so use it for an inspector, not for a question that blocks.
+
+## With and without the handle
+
+<Playground preset="grip" showCode />
+
+The handle tells people that the panel can be dragged. `showHandle` turns it on and off, also while the panel is open. Without it the panel still closes by dragging.
 
 ## Handle-only dragging
 
 <Playground preset="handle" showCode />
 
-`handleOnly: true` restricts dragging to the native handle. The textarea is also marked `data-drawer-no-drag`. This is useful for text selection, sliders and other content gestures.
+`handleOnly: true` restricts dragging to the handle, so drawing a signature never moves the sheet.
 
 ## Update the same instance
 
 <Playground preset="update" showCode />
 
-The packing action advances order STUDIO-1042 from confirmation to a packed status, with items, delivery timing and the next step. It replaces title and body through `update()`. Uncheck **Reset between attempts** to keep the updated content when reopening. The checked playground option restores the initial example for another try; it is deliberately absent from copied integration code. For a form or editor, keep application data outside disposable dialog DOM.
+The drawer opens at once and `update()` replaces its content while the answer loads, fails and is retried.
 
 ## Controlled snap size
 
 <Playground preset="controlled" showCode />
 
-The sample boarding pass keeps flight and baggage details in one panel. Compact and Expanded call `setActiveSnapPoint()` with exact members of the configured array. Direct calls update the snapshot; they do not echo `onActiveSnapPointChange`.
-
-## Repeat a trial
-
-Stateful previews offer **Reset between attempts**, enabled by default. Its explanation states what resets: a result message, inspector grid setting or updated content. Completed selections stay readable after closing and clear on the next opening; the non-modal result and canvas grid also clear when its inspector closes. Turn it off to inspect retained state. The inspector checkbox reflects its retained canvas state. Other form fields, command searches, notes and reading position recreate normally; this option does not add persistence to them. Reading, notes, nested navigation and both snap examples need no reset control. Drawer itself returns snaps to the first point after the close animation finishes. These helpers belong to the playground and are omitted from copied consumer code.
-
-The sample data is fictional. Menu, checkout, shortlist, account, file and draft actions return local selections for your application to handle; they are not connected services. The delivery chooser and inspector grid demonstrate actual local interface changes.
+The player stays small while you browse. A button calls `setActiveSnapPoint()` with a member of the configured array, and dragging works too.
 
 ## Account menu
 
 <Playground preset="account" showCode />
 
-Keep workspace choices and profile actions together. The application reports the selected action and closes its owned controller; connect these actions to your own router or account state.
+A media query calls `update({ direction })`: a side panel on wide screens and a bottom sheet on phones.
 
 ## File actions
 
 <Playground preset="actions" showCode />
 
-A touch-friendly contextual menu groups actions with descriptions. These are local demonstrations; no files are changed.
+One sheet serves every file. Star it, move it to the top, or delete it and undo.
 
 ## Explicit draft confirmation
 
 <Playground preset="confirm" showCode />
 
-`dismissible: false` keeps the panel open when Escape, the backdrop or a drag would normally dismiss it. `showHandle: false` and `closeButton: false` remove competing dismissal affordances. Each explicit choice still calls `setOpen(false)`; the application owns saving or discarding the draft.
+`dismissible: false` keeps the panel open when Escape, the backdrop or a drag would normally close it. Each answer still calls `setOpen(false)`.
 
 ## Guided configuration
 
 <Playground preset="wizard" showCode />
 
-Choose a canvas finish and optional initials, then review the selection. Back and Continue keep the same input DOM and values; confirmation reports a local result. Closing and reopening starts a fresh configuration. The playground checkbox controls its external result message, not field persistence. This uses one controller and application state, not a second navigation API.
+The steps are one form inside one drawer, so going back keeps what you chose.
 
 ## Independent drawers
 
 <Playground preset="independent" showCode />
 
-Open notes and activity at the same time. Both use `modal: false` and `overlay: false`, separate ids and no `parentId`. Closing notes leaves activity open, and vice versa. The page has separate triggers to reopen either one. On narrow screens the two panels occupy separate upper and lower regions. Each controller must be destroyed by its owner during cleanup; unlike the nested example, destroying one does not destroy the other. Notes are a local scratchpad, not saved storage.
+Two drawers with `modal: false` and no `parentId`. What you write in one appears in the other, and each closes on its own.
 
 ## A custom visual design
 
 <Playground preset="styled" showCode />
 
-The invitation uses a floating card, asymmetric corners, a constrained width and an accent gradient. `contentClassName` attaches application CSS; Drawer still owns focus, gestures and dismissal. Compare its CSS tab with the bottom-sheet example: this is the same package, not a separate dialog implementation or built-in theme. The sample action returns a local selection and does not join a real workspace.
+It is still a drawer: `contentClassName` and CSS turn it into a card in the middle of the screen. Focus, gestures and dismissal do not change.
+
+<span id="repeat-a-trial"></span>
 
 ## Cleanup
 
-Copied pages preserve listeners during a persisted `pagehide` and destroy on a real departure. In an SPA, call `drawer.destroy()` when the feature unmounts and unsubscribe any application listeners. Never call `destroyDrawers()` from one feature if unrelated features still own drawers.
+Each example's `setup` function returns its own cleanup. A page that loads once can ignore it. In an SPA, call it when the feature unmounts. Never call `destroyDrawers()` from one feature if unrelated features still own drawers.

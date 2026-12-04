@@ -142,7 +142,7 @@ export default {
     markupDescription:
       'Use a native button. Copy the panel stylesheet below; the package owns motion and dismissal.',
     examples: {
-      markup: code('index.html', source.markup.replace(' aria-expanded="false"', ''), 'html'),
+      markup: code('index.html', source.markup, 'html'),
       script: code('main.js', moduleCode, 'javascript'),
       complete: code(
         'main.js',

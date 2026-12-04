@@ -1,131 +1,50 @@
 ---
-import Icon from './Icon.astro'
 import type { HTMLAttributes } from 'astro/types'
-import DemoStyles from './DemoStyles.astro'
-import DemoStudio from './DemoStudio.astro'
-import DemoPanel from './DemoPanel.astro'
-import DemoFooter from './DemoFooter.astro'
 import Button from './Button.astro'
-import Disclosure from './Disclosure.astro'
 import DemoCode from './DemoCode.astro'
-import DemoContent from './DemoContent.astro'
-import t, {
-  presets,
-  flowPreviews,
-  flow,
-  resetBehavior,
-  menus,
-  scenes,
-  type MenuPreset,
-  type ScenePreset,
-  type DemoPreset,
-} from '../i18n/translations/en/demo'
+import DemoFooter from './DemoFooter.astro'
+import DemoPanel from './DemoPanel.astro'
+import DemoStudio from './DemoStudio.astro'
+import DemoStyles from './DemoStyles.astro'
+import TryBar from './TryBar.astro'
+import Disclosure from './Disclosure.astro'
+import { exampleMarkup, exampleStyles, type ExampleName } from '../lib/demo-source'
+import { tries } from '../lib/demo-tries'
+import t, { presets, starter } from '../i18n/translations/en/demo'
 interface Props extends HTMLAttributes<'div'> {
   showCode?: boolean
-  preset?: DemoPreset
+  preset?: ExampleName
   framed?: boolean
 }
 const {
-  id = `demo-${crypto.randomUUID()}`,
   showCode = false,
-  preset = 'bottom',
+  preset = 'starter',
   framed = true,
   class: className,
   ...attributes
 } = Astro.props
-const item = presets[preset]
-const preview = menus[preset as MenuPreset] ?? scenes[preset as ScenePreset] ?? flowPreviews[preset]
-const resetMode = resetBehavior[preset]
-const resetHint =
-  resetMode === 'none' ? undefined : t.resetHints[preset === 'nonmodal' ? 'nonmodal' : resetMode]
+const item = preset === 'starter' ? starter : presets[preset]
 const Frame = framed ? DemoStudio : 'div'
 ---
 
 <DemoStyles />
+<style is:inline set:html={exampleStyles(preset)}></style>
 <div {...attributes} data-ui class:list={['playground', className]}>
-  <package-site-demo data-preset={preset} role="group" aria-labelledby={`${id}-label`}>
+  <package-site-demo data-preset={preset} role="group" aria-label={item.title}>
     <Frame>
-      <DemoPanel label={item.title} tagline={t.previewTagline}>
-        <div class:list={['specimen']}>
-          <div>
-            <p id={`${id}-label`} class:list={['preview-eyebrow']}>
-              {preview?.eyebrow ?? t.previewEyebrow}
-            </p>
-            <p class:list={['preview-title']}>{preview?.heading ?? t.previewTitle}</p>
-            <p class:list={['preview-description']}>{item.description}</p>
-          </div>
-          <div class:list={['preview-diagram']} data-edge={item.direction} aria-hidden="true">
-            <span class:list={['diagram-line']}></span>
-            <span class:list={['diagram-line']}></span>
-            <div class:list={['diagram-panel']}>
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
-        </div>
+      <DemoPanel label={item.title} tagline={item.feature}>
+        <div class:list={['demo', 'stage']} data-stage inert set:html={exampleMarkup(preset)} />
       </DemoPanel>
-      <DemoFooter
-        note={
-          preset === 'confirm'
-            ? menus.confirm.hint
-            : preset === 'wizard'
-              ? flow.wizardHint
-              : preset === 'independent'
-                ? flow.independentHint
-                : preset === 'styled'
-                  ? flow.styledHint
-                  : preset === 'nonmodal'
-                    ? t.nonmodalHint
-                    : preset === 'handle'
-                      ? t.handleHint
-                      : t.description
-        }
-      >
-        <Button data-open disabled aria-haspopup="dialog" aria-expanded="false">
-          {t.increment}
-          <Icon name="arrow-up-right" size="1em" weight={2} />
-        </Button>
-        <output aria-live="polite">{t.stateClosed}</output>
-        {preset === 'nonmodal' && (
-          <Button variant="secondary" data-demo-page>
-            {t.backgroundAction}
-          </Button>
-        )}
-        {preset === 'independent' && (
-          <Button
-            variant="secondary"
-            data-open-companion
-            disabled
-            aria-haspopup="dialog"
-            aria-expanded="false"
-          >
-            {flow.openActivity}
-          </Button>
-        )}
-        <span data-demo-result role="status"></span>
-        {resetBehavior[preset] !== 'none' && (
-          <div class:list={['demo-reset']}>
-            <label>
-              <input
-                type="checkbox"
-                data-demo-reset
-                disabled
-                checked
-                aria-describedby={`${id}-reset-note`}
-              />
-              {t.resetLabel}
-            </label>
-            <p id={`${id}-reset-note`}>
-              {resetHint} {t.resetDisclaimer}
-            </p>
-          </div>
-        )}
+      <DemoFooter note={item.description}>
+        <TryBar>
+          {Object.keys(tries[preset] ?? {}).map(label => (
+            <Button variant="secondary" data-try={label} disabled>
+              {label}
+            </Button>
+          ))}
+        </TryBar>
       </DemoFooter>
     </Frame>
-    <template data-content>
-      <DemoContent preset={preset} />
-    </template>
     <noscript>
       <p>{t.noscript}</p>
     </noscript>
@@ -141,166 +60,51 @@ const Frame = framed ? DemoStudio : 'div'
 </div>
 
 <script>
-  import { demoOptions } from '../lib/demo-options'
-  import { connectWizard } from '../lib/demo-flow'
-  import { connectDemoActions } from '../lib/demo-actions'
   import { mountElements } from '../lib/mount-elements'
-  import { createDrawer, type VanillaDrawerController } from '@samline/drawer'
-  import t, { presets, resetBehavior, flow, type DemoPreset } from '../i18n/translations/en/demo'
+  import { tries } from '../lib/demo-tries'
+  import type { ExampleName } from '../lib/demo-source'
+
+  type Example = { setup: (root: HTMLElement) => () => void }
+  const examples = import.meta.glob<Example>('../examples/*/main.js')
 
   mountElements('package-site-demo', element => {
+    const stage = element.querySelector<HTMLElement>('[data-stage]')
+    const buttons = element.querySelectorAll<HTMLButtonElement>('[data-try], [data-reset]')
+    const actions = tries[element.dataset.preset as ExampleName]
+    const load = examples[`../examples/${element.dataset.preset}/main.js`]
+    if (!stage || !load) return
+    const markup = stage.innerHTML
     const lifecycle = new AbortController()
-    const { signal } = lifecycle
-    const output = element.querySelector('output')
-    const trigger = element.querySelector<HTMLButtonElement>('[data-open]')
-    const template = element.querySelector<HTMLTemplateElement>('template[data-content]')
-    if (!output || !trigger || !template) return
-    const preset = element.dataset.preset as DemoPreset
-    const item = presets[preset]
-    const id = `site-demo-${crypto.randomUUID()}`
-    let child: VanillaDrawerController | undefined
-    let companion: VanillaDrawerController | undefined
-    const companionTrigger = element.querySelector<HTMLButtonElement>('button[data-open-companion]')
-    const openCompanion = () => {
-      companion ??= createDrawer({
-        id: `${id}-activity`,
-        direction: 'right',
-        title: flow.activityTitle,
-        description: flow.activityDescription,
-        modal: false,
-        overlay: false,
-        autoFocus: false,
-        content: () =>
-          template.content
-            .querySelector<HTMLTemplateElement>('[data-companion-content]')!
-            .content.firstElementChild!.cloneNode(true) as HTMLElement,
-        contentClassName: 'site-demo-drawer demo-floating demo-independent-activity',
-        showHandle: false,
-        closeButton: { ariaLabel: flow.closeActivity },
-        onOpenChange: open => companionTrigger?.setAttribute('aria-expanded', String(open)),
-      })
-      companion.setOpen(true)
+    let cleanup: (() => void) | undefined
+    const stop = () => {
+      cleanup?.()
+      cleanup = undefined
+      stage.innerHTML = markup
     }
-    companionTrigger?.addEventListener('click', openCompanion, { signal })
-    const result = element.querySelector<HTMLElement>('[data-demo-result]')!
-    const report = (text: string) => {
-      result.textContent = text
-    }
-    element
-      .querySelector('[data-demo-page]')
-      ?.addEventListener('click', () => report(t.backgroundResult), { signal })
-    const setGrid = (enabled: boolean) => element.toggleAttribute('data-preview-grid', enabled)
-    const buildContent = () => {
-      const body = template.content.firstElementChild!.cloneNode(true) as HTMLElement
-      body.querySelector<HTMLButtonElement>('[data-child]')?.addEventListener(
-        'click',
-        () => {
-          const deliveryContent = () => {
-            const choices = body
-              .querySelector<HTMLTemplateElement>('[data-delivery-content]')!
-              .content.firstElementChild!.cloneNode(true) as HTMLElement
-            choices
-              .querySelectorAll<HTMLButtonElement>('button[data-demo-delivery]')
-              .forEach(button =>
-                button.addEventListener(
-                  'click',
-                  () => {
-                    body.querySelector('[data-delivery-summary]')!.textContent =
-                      button.dataset.demoDelivery!
-                    child!.setOpen(false)
-                  },
-                  { signal }
-                )
-              )
-            return choices
-          }
-          if (child) child.update({ content: deliveryContent })
-          child ??= createDrawer({
-            id: `${id}-child`,
-            parentId: id,
-            title: t.childTitle,
-            description: t.childDescription,
-            content: deliveryContent,
-            contentClassName: 'site-demo-drawer',
-            overlayClassName: 'site-demo-overlay',
-            autoFocus: true,
-            showHandle: true,
-            closeButton: { ariaLabel: t.closeChild },
-          })
-          child.setOpen(true)
-        },
-        { signal }
-      )
-      body
-        .querySelector('button[data-open-companion]')
-        ?.addEventListener('click', openCompanion, { signal })
-      if (preset === 'wizard')
-        connectWizard(
-          body,
-          text => {
-            report(text)
-            drawer.setOpen(false)
+
+    load().then(({ setup }) => {
+      if (lifecycle.signal.aborted) return
+      cleanup = setup(stage)
+      stage.inert = false
+      for (const button of buttons) {
+        button.disabled = false
+        button.addEventListener(
+          'click',
+          () => {
+            stop()
+            cleanup = setup(stage)
+            actions?.[button.dataset.try ?? '']?.(stage)
           },
-          signal
+          { signal: lifecycle.signal }
         )
-      const grid = body.querySelector<HTMLInputElement>('[data-demo-grid]')
-      if (grid) grid.checked = element.hasAttribute('data-preview-grid')
-      connectDemoActions(body, () => drawer, report, signal, setGrid)
-      return body
-    }
-    const reset = element.querySelector<HTMLInputElement>('[data-demo-reset]')
-    let wasClosed = false
-    trigger.addEventListener(
-      'click',
-      () => {
-        if (reset?.checked) {
-          report('')
-          setGrid(false)
-          if (wasClosed && resetBehavior[preset] === 'content') {
-            drawer.update({ title: item.panelTitle, content: buildContent })
-          }
-        }
-        wasClosed = false
-      },
-      { capture: true, signal }
-    )
-    const drawer = createDrawer({
-      id,
-      direction: item.direction,
-      title: item.panelTitle,
-      description: item.panelDescription,
-      triggerElement: trigger,
-      autoFocus: true,
-      content: buildContent,
-      contentClassName: `site-demo-drawer${preset === 'styled' ? ' demo-floating demo-invitation' : preset === 'independent' ? ' demo-floating demo-independent-notes' : ''}`,
-      overlayClassName: 'site-demo-overlay',
-      showHandle: true,
-      closeButton: { ariaLabel: t.close },
-      ...demoOptions(preset),
-      onOpenChange: open => {
-        if (!open) {
-          wasClosed = true
-          if (preset === 'nonmodal' && reset?.checked) {
-            report('')
-            setGrid(false)
-          }
-        }
-        output.value = open ? t.stateOpen : t.stateClosed
-        trigger.setAttribute('aria-expanded', String(open))
-      },
+      }
     })
-    if (reset) reset.disabled = false
-    trigger.disabled = false
-    if (companionTrigger) companionTrigger.disabled = false
+
     return () => {
       lifecycle.abort()
-      drawer.destroy()
-      companion?.destroy()
-      companionTrigger?.setAttribute('aria-expanded', 'false')
-      setGrid(false)
-      report('')
-      trigger.setAttribute('aria-expanded', 'false')
-      output.value = t.stateClosed
+      stop()
+      stage.inert = true
+      for (const button of buttons) button.disabled = true
     }
   })
 </script>
@@ -318,141 +122,11 @@ const Frame = framed ? DemoStudio : 'div'
   package-site-demo {
     display: block;
   }
-  package-site-demo[data-preview-grid] .specimen {
-    background-image:
-      linear-gradient(var(--color-border) 0.0625rem, transparent 0.0625rem),
-      linear-gradient(90deg, var(--color-border) 0.0625rem, transparent 0.0625rem);
-    background-size: 1.5rem 1.5rem;
-  }
-  .specimen {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
-    align-items: center;
-    gap: var(--space-xl);
-    min-height: 12rem;
-    padding-block: var(--space-md) var(--space-xl);
-  }
-  .preview-eyebrow {
-    font: var(--text-caption)/1.6 var(--font-mono);
-    color: var(--palette-specimen-label);
-    letter-spacing: 0.1em;
-  }
-  .preview-title {
-    margin-top: var(--space-md);
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: var(--heading-weight);
-    line-height: 1.12;
-    letter-spacing: var(--heading-tracking);
-  }
-  .preview-description {
-    margin-top: var(--space-md);
-    color: var(--palette-specimen-text);
-    font-size: var(--text-small);
-    line-height: 1.75;
-  }
-  .preview-diagram {
-    position: relative;
-    min-height: 10rem;
-    border: 0.0625rem solid var(--palette-studio-border);
-    border-radius: var(--radius-control);
-    background: var(--palette-studio-surface);
-    padding: var(--space-lg);
-    overflow: hidden;
-  }
-  .diagram-line {
-    display: block;
-    width: 45%;
-    height: 0.375rem;
-    margin-bottom: var(--space-sm);
-    border-radius: var(--radius-pill);
-    background: var(--color-accent-soft);
-  }
-  .diagram-line + .diagram-line {
-    width: 65%;
-  }
-  .diagram-panel {
-    position: absolute;
-    inset: 45% 0 0;
-    display: grid;
-    align-content: center;
-    gap: var(--space-xs);
-    padding: var(--space-lg);
-    border-top: 0.0625rem solid var(--color-accent);
-    background: var(--palette-tab-active);
-  }
-  .diagram-panel span {
-    height: 0.25rem;
-    width: 70%;
-    background: var(--color-accent);
-    border-radius: var(--radius-pill);
-    opacity: 0.5;
-  }
-  .diagram-panel span:last-child {
-    width: 40%;
-  }
-  [data-edge='right'] .diagram-panel {
-    inset: 0 0 0 40%;
-    border-top: 0;
-    border-left: 0.0625rem solid var(--color-accent);
-  }
-  [data-edge='left'] .diagram-panel {
-    inset: 0 40% 0 0;
-    border-top: 0;
-    border-right: 0.0625rem solid var(--color-accent);
-  }
-  [data-edge='top'] .diagram-panel {
-    inset: 0 0 45%;
-    border-top: 0;
-    border-bottom: 0.0625rem solid var(--color-accent);
-  }
-  output {
-    font: var(--text-caption)/1.6 var(--font-mono);
-    color: var(--palette-control-text);
-  }
-  .demo-reset {
-    flex-basis: 100%;
-    display: grid;
-    gap: 0.5rem;
-  }
-  .demo-reset label {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    color: var(--color-text);
-    font-size: var(--text-small);
-    cursor: pointer;
-  }
-  .demo-reset input {
-    width: 1.125rem;
-    height: 1.125rem;
-    accent-color: var(--color-accent);
-    flex-shrink: 0;
-  }
-  .demo-reset input:focus-visible {
-    outline: var(--focus-width) solid var(--color-accent);
-    outline-offset: var(--focus-offset);
-  }
-  .demo-reset p {
-    max-width: 65ch;
-    line-height: 1.6;
-    color: var(--color-text-muted);
+  .stage {
+    padding-block: var(--space-md) var(--space-lg);
   }
   .code-body {
     padding: var(--space-sm);
     min-width: 0;
-  }
-  @media (width < 37.5rem) {
-    package-site-demo[data-preview-grid] .specimen {
-      background-image:
-        linear-gradient(var(--color-border) 0.0625rem, transparent 0.0625rem),
-        linear-gradient(90deg, var(--color-border) 0.0625rem, transparent 0.0625rem);
-      background-size: 1.5rem 1.5rem;
-    }
-    .specimen {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .preview-diagram {
-      min-height: 8rem;
-    }
   }
 </style>

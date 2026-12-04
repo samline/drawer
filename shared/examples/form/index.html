@@ -1,0 +1,30 @@
+<div class="demo-stack">
+  <div class="demo-row">
+    <p class="demo-title"><span data-count>6</span> products</p>
+    <button type="button" class="demo-button" data-open aria-haspopup="dialog">Filter</button>
+  </div>
+  <ul class="products">
+    <li data-type="Books" data-price="12">Pocket atlas, $12</li>
+    <li data-type="Books" data-price="38">Type specimens, $38</li>
+    <li data-type="Paper" data-price="9">Grid notepad, $9</li>
+    <li data-type="Paper" data-price="18">Canvas notebook, $18</li>
+    <li data-type="Tools" data-price="24">Brass ruler, $24</li>
+    <li data-type="Tools" data-price="46">Drafting lamp, $46</li>
+  </ul>
+</div>
+
+<template>
+  <form class="demo-stack">
+    <fieldset class="types">
+      <legend>Type</legend>
+      <label><input type="checkbox" name="type" value="Books" checked /> Books</label>
+      <label><input type="checkbox" name="type" value="Paper" checked /> Paper</label>
+      <label><input type="checkbox" name="type" value="Tools" checked /> Tools</label>
+    </fieldset>
+    <label class="demo-field" data-drawer-no-drag>
+      <span>Up to $<output>50</output></span>
+      <input type="range" name="price" min="10" max="50" value="50" />
+    </label>
+    <button class="demo-button">Show 6 products</button>
+  </form>
+</template>

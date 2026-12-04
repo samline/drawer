@@ -1,0 +1,252 @@
+.demo,
+.demo-drawer {
+  color: var(--demo-text);
+  line-height: 1.5;
+}
+
+:where(.demo, .demo-drawer),
+:where(.demo, .demo-drawer) :where(*) {
+  box-sizing: border-box;
+}
+
+:where(.demo, .demo-drawer) :where(h3, h4, p, ul, ol, li, dl, dd, figure, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+:where(.demo, .demo-drawer) :where(h3, h4, legend, .demo-title) {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+:where(.demo, .demo-drawer) :where(legend) {
+  margin-bottom: 0.75rem;
+}
+
+:where(.demo, .demo-drawer) :where([hidden]) {
+  display: none !important;
+}
+
+.demo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 201;
+  background: rgb(0 0 0 / 45%);
+}
+
+/* The panel: the package moves it, this stylesheet places it. */
+.demo-drawer {
+  --demo-space: 2rem;
+  position: fixed;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  background: var(--demo-bg);
+  border: 0.0625rem solid var(--demo-border);
+  outline: none;
+}
+
+.demo-drawer[data-drawer-direction='bottom'],
+.demo-drawer[data-drawer-direction='top'] {
+  left: 0;
+  right: 0;
+  width: min(100%, 38rem);
+  max-height: 90dvh;
+  margin-inline: auto;
+}
+
+.demo-drawer[data-drawer-direction='bottom'] {
+  bottom: 0;
+  border-bottom: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.demo-drawer[data-drawer-direction='top'] {
+  top: 0;
+  border-top: 0;
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+.demo-drawer[data-drawer-direction='left'],
+.demo-drawer[data-drawer-direction='right'] {
+  top: 0;
+  bottom: 0;
+  width: min(28rem, 90vw);
+}
+
+.demo-drawer[data-drawer-direction='left'] {
+  left: 0;
+}
+
+.demo-drawer[data-drawer-direction='right'] {
+  right: 0;
+}
+
+/* The handle goes on the edge you drag. The package places it for side drawers. */
+.demo-drawer[data-drawer-direction='bottom'] > [data-drawer-handle] {
+  flex: none;
+  order: -2;
+  margin-block: 0.75rem 0;
+}
+
+.demo-drawer[data-drawer-direction='top'] > [data-drawer-handle] {
+  flex: none;
+  order: 1;
+  margin-block: 0 0.75rem;
+}
+
+/* Close has its own row above the part that scrolls, so it never moves or covers the title. */
+.demo-drawer > [data-drawer-close] {
+  display: grid;
+  flex: none;
+  order: -1;
+  place-items: center;
+  align-self: flex-end;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 1.25rem var(--demo-space) 0 0;
+  padding: 0;
+  color: inherit;
+  background: var(--demo-button);
+  border: 0.0625rem solid var(--demo-button-border);
+  border-radius: 0.875rem;
+  cursor: pointer;
+}
+
+.demo-drawer > [data-drawer-body] {
+  min-height: 0;
+  padding: 0 var(--demo-space) var(--demo-space);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Keep the content and its scrollbar clear of the handle. */
+.demo-drawer[data-drawer-direction='left'] > [data-drawer-body] {
+  margin-right: 1.25rem;
+  padding-right: calc(var(--demo-space) - 1.25rem);
+}
+
+.demo-drawer[data-drawer-direction='right'] > [data-drawer-body] {
+  margin-left: 1.25rem;
+  padding-left: calc(var(--demo-space) - 1.25rem);
+}
+
+/* A card away from the edges. The package extends the panel's background past the screen
+   edge, so the card paints its own layer and travels far enough to leave the screen. */
+.demo-drawer.demo-floating {
+  --initial-transform: 100dvw;
+  --demo-space: 1.5rem;
+  background: transparent;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%);
+}
+
+.demo-drawer.demo-floating::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: var(--demo-bg);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.demo-drawer [data-drawer-title] {
+  padding-block: 1rem 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.demo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.125rem;
+  padding: 0.5rem 1.4rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--demo-on-accent);
+  background: var(--demo-accent);
+  border: 0.0625rem solid transparent;
+  border-radius: 0.875rem;
+  cursor: pointer;
+}
+
+.demo-button-quiet {
+  color: var(--demo-text);
+  background: var(--demo-button);
+  border-color: var(--demo-button-border);
+}
+
+@media (hover: hover) {
+  .demo-button:enabled:hover {
+    background: var(--demo-accent-hover);
+  }
+
+  .demo-button-quiet:enabled:hover,
+  .demo-drawer > [data-drawer-close]:hover {
+    background: var(--demo-button-hover);
+  }
+}
+
+.demo-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.demo-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.demo-card {
+  padding: 1rem;
+  background: var(--demo-bg);
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 0.875rem;
+}
+
+.demo-muted {
+  font-size: 0.875rem;
+  color: var(--demo-muted);
+}
+
+.demo-field {
+  display: grid;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.demo-field :is(input:not([type='range']), select, textarea) {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--demo-text);
+  background: var(--demo-bg);
+  border: 0.0625rem solid var(--demo-muted);
+  border-radius: 0.625rem;
+}
+
+:is(.demo, .demo-drawer) :is(input, progress) {
+  accent-color: var(--demo-accent);
+}
+
+:is(.demo, .demo-drawer) :focus-visible {
+  outline: 0.125rem solid var(--demo-accent);
+  outline-offset: 0.125rem;
+}

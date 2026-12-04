@@ -1,0 +1,24 @@
+.shop {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+}
+
+.bag li {
+  padding-block: 0.75rem;
+  border-bottom: 0.0625rem solid var(--demo-border);
+}
+
+.bag input {
+  width: 4rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--demo-bg);
+  border: 0.0625rem solid var(--demo-muted);
+  border-radius: 0.625rem;
+}
+
+.bag-total {
+  font-size: 1.125rem;
+}

@@ -1,0 +1,22 @@
+:root {
+  --demo-bg: #ffffff;
+  --demo-soft: #f5eef3;
+  --demo-border: #d9cbd5;
+  --demo-text: #24212b;
+  --demo-muted: #625361;
+  --demo-accent: #a32379;
+  --demo-accent-hover: #861b63;
+  --demo-on-accent: #ffffff;
+  --demo-button: #f7eef5;
+  --demo-button-border: #c9aec1;
+  --demo-button-hover: #eedbe8;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+  color: var(--demo-text);
+}

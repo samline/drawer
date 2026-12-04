@@ -1,0 +1,5 @@
+.order-total {
+  padding-top: 1rem;
+  font-size: 1.125rem;
+  border-top: 0.0625rem solid var(--demo-border);
+}

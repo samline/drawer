@@ -1,0 +1,19 @@
+.rules {
+  display: grid;
+  gap: 1rem;
+}
+
+.rules progress {
+  width: 100%;
+}
+
+.rules-text {
+  height: max(12rem, 100dvh - 19rem);
+  padding-right: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rules-text p {
+  margin-block: 0.25rem 1.25rem;
+}
