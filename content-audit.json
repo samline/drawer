@@ -1,10 +1,10 @@
 {
   "status": "verified",
-  "packageVersion": "6.1.0",
+  "packageVersion": "6.1.1",
   "sources": [
     {
       "source": "CHANGELOG.md",
-      "sha256": "7e16af82533d1f70d6ae8444004f5cfd1d55c6176138d2362fedff5ce082aa97",
+      "sha256": "8f1bc1d3566112eaf195b4bc943960d134b865d650e00454627169e55cc1a743",
       "destination": "CHANGELOG.md",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
@@ -12,7 +12,7 @@
     },
     {
       "source": "README.md",
-      "sha256": "20d31aa3bfdb71e12fb2c41ebd5da222e535944412352c7c84fffb4b3e7668e2",
+      "sha256": "a5e937ab58c0f325ee595056db0afbf926c73065abbf9c461ea73f26eb66fc59",
       "destination": "docs/src/content/docs/index.mdx",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
@@ -271,7 +271,7 @@
     },
     {
       "source": "package.json",
-      "sha256": "cb82c31c7fda2516069ef559fbeae288ea909d57847f34ee22112f604dcf0118",
+      "sha256": "1e341a8de63f97a3e299180c739caf5e522e724b0d30a3cefb05e27309552ddb",
       "destination": "docs/src/content/docs/reference/entrypoints.md",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
@@ -423,7 +423,7 @@
     },
     {
       "source": "src/style.css",
-      "sha256": "9e4e76da754ef0a6498239f2517d130a25d44c1a9b88c7c59ff09c8537fd0a65",
+      "sha256": "3d9b71e93794e23d5c608d329792d956daafb30943cd71b2689291cd2d91490a",
       "destination": "docs/src/content/docs/reference/css-styling.md",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
@@ -431,7 +431,7 @@
     },
     {
       "source": "src/vanilla/dialog.ts",
-      "sha256": "390ba5c3064f0532d32895a07fe223abf37b7f856b2b6e9533c1b3bae7744024",
+      "sha256": "0ff23618a84388cb486db5ba4bf5a238a7b5c1a30f83f6d85a494a83a1d6ac2b",
       "destination": "docs/src/content/docs/guides/gestures-and-snap-points.md",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",

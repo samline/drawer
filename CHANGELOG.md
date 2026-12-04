@@ -2,6 +2,14 @@
 
 All notable changes to `@samline/drawer` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.1.1] - 2026-12-03
+
+### Fixed
+
+- The handle of a `left` or `right` drawer sits beside the panel's inner edge, centered vertically, and no longer takes part in the panel's layout. In a column panel it used to appear at the left with a large blank space above the content.
+- A drawer now opens above the drawers that are already open. A drawer with a built-in trigger (`triggerText`) keeps its place. Before, the one created last stayed on top, so an open non-modal drawer could cover a newer modal drawer and ignore every click, its close button included.
+- Changing an option such as `showHandle` or `direction` while a drawer is open keeps the keyboard focus on the control the visitor is using inside `content`, when `content` is an element.
+
 ## [6.1.0] - 2026-11-27
 
 ### Changed
