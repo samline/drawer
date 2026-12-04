@@ -70,11 +70,11 @@
     "Original installation requirements, browser registry separation and callback distinctions were restored or linked explicitly."
   ],
   "starlight": {
-    "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+    "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
     "articles": [
       {
         "source": "example/src/content/docs/getting-started.mdx",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "2664f4186c782a0cda9eeaf5d6bab913994b90290900c0852ccc911ce922c3bb",
         "legacyRoute": "getting-started",
         "destination": "getting-started/",
@@ -138,7 +138,7 @@
       },
       {
         "source": "example/src/content/docs/index.mdx",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "16854fa10884c34bcc398113be69f63c5ed489c03d5528f3181ca236a10ae12f",
         "legacyRoute": "",
         "destination": "/",
@@ -160,7 +160,7 @@
       },
       {
         "source": "example/src/content/docs/reference/api.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "76b7caccd9b755320a8b04246e431df2accd9fc2621e0e2dc594226b7e6280cf",
         "legacyRoute": "reference/api",
         "destination": "reference/api/",
@@ -374,7 +374,7 @@
       },
       {
         "source": "example/src/content/docs/reference/browser.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "2f369b048068709f7d8de286da14e3f2400e75b3a8a6e3a3904b9cd70cfc37b7",
         "legacyRoute": "reference/browser",
         "destination": "reference/browser/",
@@ -450,7 +450,7 @@
       },
       {
         "source": "example/src/content/docs/reference/configuration.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "e9f7daf0ea952ce671377d1796011804dc97010e9b3dea0dc0f0ff80acea1512",
         "legacyRoute": "reference/configuration",
         "destination": "reference/configuration/",
@@ -502,7 +502,7 @@
       },
       {
         "source": "example/src/content/docs/reference/controller.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "c621ba9a7fc589f772ad25b42675030a2de349a28b7ef45b15cf1f2176e15f8f",
         "legacyRoute": "reference/controller",
         "destination": "reference/controller/",
@@ -548,7 +548,7 @@
       },
       {
         "source": "example/src/content/docs/reference/css-styling.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "c64ff942cc9bf1ee81b904c132eea06187d3e06a5783bdde53380b9f218945c5",
         "legacyRoute": "reference/css-styling",
         "destination": "reference/css-styling/",
@@ -654,7 +654,7 @@
       },
       {
         "source": "example/src/content/docs/reference/entrypoints.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "0e08f0ffb6d42a99497890dcdcee2a0481073cf45177157529c98b457fa20e14",
         "legacyRoute": "reference/entrypoints",
         "destination": "reference/entrypoints/",
@@ -700,7 +700,7 @@
       },
       {
         "source": "example/src/content/docs/reference/examples.mdx",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "80df0dcc5805114a76bfaaa2beb38eda0ec5b62a82b4e73fbcd65ef5e953206b",
         "legacyRoute": "reference/examples",
         "destination": "guides/recipes/",
@@ -902,7 +902,7 @@
       },
       {
         "source": "example/src/content/docs/reference/index.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "e6608b9062bc6da8581e8090df012a4d8296a8007c85f31ffe27e8d2450478e6",
         "legacyRoute": "reference",
         "destination": "reference/api/",
@@ -918,7 +918,7 @@
       },
       {
         "source": "example/src/content/docs/reference/typescript.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "a70f5e6df4c48b9dee5a5d056fb8feaa0f90ec29277b8c659ccfd71c1ef3e8d2",
         "legacyRoute": "reference/typescript",
         "destination": "reference/typescript/",
@@ -1018,7 +1018,7 @@
       },
       {
         "source": "example/src/content/docs/guides/accessibility-and-focus.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "b51e73544b08a14e8aa475e6dfd00d30c13b6ea0e81316740f5265ea2fd146ff",
         "legacyRoute": "guides/accessibility-and-focus",
         "destination": "guides/accessibility-and-focus/",
@@ -1064,7 +1064,7 @@
       },
       {
         "source": "example/src/content/docs/guides/gestures-and-snap-points.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "18ee3b4cdcb6ba352744da8f866f826a045560722dde618eb8539f25ee9539e3",
         "legacyRoute": "guides/gestures-and-snap-points",
         "destination": "guides/gestures-and-snap-points/",
@@ -1110,7 +1110,7 @@
       },
       {
         "source": "example/src/content/docs/guides/lifecycle-and-state.md",
-        "revision": "172fedaf1910c9b6c63f4e9b2d93bb7c03a5fee0",
+        "revision": "a0d2eaf8c28f6c8171b84cc30a6811b1fc41d27b",
         "sha256": "0c1d6f51f34e473e5d9aca6bf425f845f41172ef14d5b34f0dc5972053e32702",
         "legacyRoute": "guides/lifecycle-and-state",
         "destination": "guides/lifecycle-and-state/",

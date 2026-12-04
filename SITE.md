@@ -102,7 +102,7 @@ The maintainer explicitly rejected blocking publication on the complete browser 
 
 ## Browser audit timeout — 2026-10-23
 
-For main commit c427b06, GitHub Pages run 39662338778 published successfully; independent CI run 39662338718 passed package quality and 45 of 46 browser tests. The open-state audit exhausted its shared 180-second timeout while closing the confirmation example after auditing earlier examples. The unchanged test passed locally in 2.3 minutes, including that confirmation action, so this evidence points to accumulated audit time rather than a broken choice button.
+For main commit e03969c, GitHub Pages run 39662338778 published successfully; independent CI run 39662338718 passed package quality and 45 of 46 browser tests. The open-state audit exhausted its shared 180-second timeout while closing the confirmation example after auditing earlier examples. The unchanged test passed locally in 2.3 minutes, including that confirmation action, so this evidence points to accumulated audit time rather than a broken choice button.
 
 The audit now defines one test per preset, retaining both themes, full-document axe checks, the 320px overflow assertion and all fourteen presets. Each uses the existing 60-second test timeout. It pins the opened drawer id and waits for DOM removal before reopening in the other theme; the top example also uses its actual top-panel fragment. All fourteen cases passed locally, taking 8.8–13.4 seconds each. This changes test isolation only; runtime behavior, accessibility rules and the independent Pages/CI workflows are unchanged.
 

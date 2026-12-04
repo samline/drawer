@@ -343,7 +343,7 @@ The third beta of the v3.0.0 line. This release focuses on completing the drag p
 
 ### Versioning note
 
-`3.0.0-beta.3` is a **pre-release** of the v3.0.0 line. The previous `3.0.0-beta.0` (React→vanilla baseline, `af932e3`), `3.0.0-beta.1` (version bump on the pre-Phase-A vanilla build, `e1b91fa`), and `3.0.0-beta.2` (memory-leak / CSS / a11y fixes, `6e2dc55`) are all retroactive tags that were not published to npm. `3.0.0-beta.4` later superseded the planned direct jump from beta.3 to stable.
+`3.0.0-beta.3` is a **pre-release** of the v3.0.0 line. The previous `3.0.0-beta.0` (React→vanilla baseline, `ec1100f`), `3.0.0-beta.1` (version bump on the pre-Phase-A vanilla build, `5802c94`), and `3.0.0-beta.2` (memory-leak / CSS / a11y fixes, `3d59103`) are all retroactive tags that were not published to npm. `3.0.0-beta.4` later superseded the planned direct jump from beta.3 to stable.
 
 ## [3.0.0-beta.2] - 2026-07-15
 

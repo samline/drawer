@@ -18,7 +18,7 @@ import { createDrawer, destroyDrawers } from '../src'
  *
  * Part 1 of the fix removes the redundant `renderVanillaDrawer`
  * call in the `onOpenChange` callback. Part 2 (already in place
- * via `6c4ec4c`) makes `teardownMount` remove the content
+ * via `fa93e7c`) makes `teardownMount` remove the content
  * element. Together they guarantee that repeated `mouseup`
  * events on a closed overlay never accumulate wrappers.
  *
@@ -99,7 +99,7 @@ describe('overlay mouseup listener does not accumulate [data-drawer] wrappers', 
     // that callback is what actually re-renders the dialog DOM
     // (the `runtime.controller.setOpen(open)` it wraps is a
     // low-level state change and does NOT re-render by itself).
-    // Removing that trailing render — as `efad4c0` proposed for
+    // Removing that trailing render — as `4834d0f` proposed for
     // the controller's `setOpen` — would leave the `data-state`
     // attribute stuck on `"open"` after the user dismissed the
     // drawer, and body-scroll / focus / aria would never recover.
