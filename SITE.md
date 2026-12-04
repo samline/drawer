@@ -28,7 +28,7 @@ The combined Pages artifact is `landing/dist/`, including Pagefind search, asset
 - `project.config.json` owns site identity, public URL, namespace, accent palette, CDN assets and package version. Keep it aligned with `package.json`. CDN paths are pinned to 6.1.1 and correspond to the package’s real distribution outputs.
 - `landing/src/i18n/translations/en/` owns landing copy. Article prose lives in `docs/src/content/docs/`. Shared UI copy lives in `shared/i18n/`.
 - `shared/components/Playground.astro` supplies Home, Examples and Docs previews. `shared/i18n/translations/en/demo.ts` owns editable scenario copy, while `shared/lib/demo-source.ts` and `demo-files.ts` generate/format complete and split files for both loading modes. Previews import public APIs, resolved by each app’s Vite aliases to this checkout; never duplicate runtime gestures, focus, animation or locks.
-- Examples cover nineteen scenarios, described below. Copied browser files require network access for jsDelivr. Browser tests intercept those exact URLs with the locally built distribution to test reproducibly; they do not establish CDN availability or npm publication.
+- Examples cover twenty-one scenarios, described below. Copied browser files require network access for jsDelivr. Browser tests intercept those exact URLs with the locally built distribution to test reproducibly; they do not establish CDN availability or npm publication.
 - `content-audit.json` maps the source documentation, public exports, every option/default/callback, controller members and browser additions to reviewed destinations. `site-tools/doc-migration.json` records corrections and route mappings. Keep both current when APIs change.
 - `CHANGELOG.md` remains the single release history, loaded through the docs collection. Preserve breaking-change labels and historical publication distinctions.
 - `skills/drawer/SKILL.md` is the single package-integration skill source. Its generated download is linked from the Examples closing resources, the shared Landing footer and the package README. Keep these package-specific labels and base-aware download links distinct from the template's website-adaptation skill.
@@ -72,7 +72,7 @@ For full framework coverage set DRAWER_FRAMEWORK_NODE_MODULES to an external ins
 
 ## Examples
 
-The gallery has nineteen presets plus `starter`, the minimal one used by Get started. Each is three files in `shared/examples/<key>/`. `Playground.astro` mounts `setup(root)`; Reset and unmounting run its cleanup and restore the authored markup. Keep `data-open` on the first control that opens the drawer, and add the example's real interaction to `site-e2e/example-steps.ts`.
+The gallery has twenty-one presets plus `starter`, the minimal one used by Get started. Each is three files in `shared/examples/<key>/`. `Playground.astro` mounts `setup(root)`; Reset and unmounting run its cleanup and restore the authored markup. Keep `data-open` on the first control that opens the drawer, and add the example's real interaction to `site-e2e/example-steps.ts`.
 
 Floating cards paint their own `::before` layer over a transparent panel, so the runtime's `::after` extension stays transparent. Non-snap floating geometry sets `--initial-transform` so the exit leaves the viewport; never apply it to snap examples.
 

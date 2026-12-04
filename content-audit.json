@@ -4,7 +4,7 @@
   "sources": [
     {
       "source": "CHANGELOG.md",
-      "sha256": "8f1bc1d3566112eaf195b4bc943960d134b865d650e00454627169e55cc1a743",
+      "sha256": "dc8c75520543b7e2596bfd618592c0e814af5e79518524d55926d921841da661",
       "destination": "CHANGELOG.md",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
@@ -12,7 +12,7 @@
     },
     {
       "source": "README.md",
-      "sha256": "a5e937ab58c0f325ee595056db0afbf926c73065abbf9c461ea73f26eb66fc59",
+      "sha256": "30f506d371066d0fa7d9d8ac137f7da1ba835cd3dc3ec8cb2cf861c6dab64112",
       "destination": "docs/src/content/docs/index.mdx",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
@@ -431,7 +431,7 @@
     },
     {
       "source": "src/vanilla/dialog.ts",
-      "sha256": "0ff23618a84388cb486db5ba4bf5a238a7b5c1a30f83f6d85a494a83a1d6ac2b",
+      "sha256": "8d25c4f8496055b99ecda31c8967f2cf1692a84165bcd267c3a6326a4391a510",
       "destination": "docs/src/content/docs/guides/gestures-and-snap-points.md",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",

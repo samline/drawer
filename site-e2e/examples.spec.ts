@@ -19,7 +19,8 @@ for (const open of ['nonmodal', 'controlled', 'independent'] as const) {
       if (preset === 'confirm') await stage(preset).getByLabel('Launch note').fill('A new date')
       await stage(preset).locator('[data-open]').press('Enter')
       await expect(page.locator('[data-drawer]'), preset).toHaveCount(2)
-      const top = page.locator('[data-drawer]').last()
+      // A drawer inside a part of the page comes earlier in the document.
+      const top = page.locator(preset === 'finder' ? '.finder' : '[data-drawer]').last()
       const exit =
         preset === 'confirm'
           ? top.getByRole('button', { name: 'Discard' })

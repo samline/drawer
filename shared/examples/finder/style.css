@@ -1,0 +1,70 @@
+/* The drawer is placed against this box, which hides it until it enters. */
+.map {
+  position: relative;
+  height: 24rem;
+  padding: 1rem;
+  overflow: clip;
+  background:
+    linear-gradient(var(--demo-border) 0.125rem, transparent 0.125rem) 0 2rem / 100% 5rem,
+    linear-gradient(90deg, var(--demo-border) 0.125rem, transparent 0.125rem) 3rem 0 / 6rem 100%,
+    var(--demo-soft);
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 0.875rem;
+}
+
+.pin {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 2rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--demo-text);
+  background: var(--demo-bg);
+  border: 0.0625rem solid var(--demo-muted);
+  border-radius: 1rem 1rem 1rem 0;
+  cursor: pointer;
+}
+
+.pin[data-store='Old Town'] {
+  right: 30%;
+  bottom: 45%;
+}
+
+.pin[data-store='Station'] {
+  right: 8%;
+  bottom: 75%;
+}
+
+.pin[aria-pressed='true'] {
+  color: var(--demo-on-accent);
+  background: var(--demo-accent);
+}
+
+.demo-drawer.finder {
+  --demo-space: 1.25rem;
+  position: absolute;
+  width: min(17rem, 85%);
+}
+
+.stores {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stores button {
+  display: grid;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--demo-soft);
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.stores button[aria-pressed='true'] {
+  border-color: var(--demo-accent);
+}

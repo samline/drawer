@@ -57,7 +57,7 @@ Runtime-driven snap changes call `onActiveSnapPointChange` after updating state.
 
 Without snap points, a release dismisses when velocity or dragged distance passes the policy. `closeThreshold` is the low-velocity distance fraction of the rendered drawer dimension.
 
-With snap points, release chooses a snap or closes from the first point when `dismissible` is enabled. `snapToSequentialPoint: true` limits short, high-velocity releases to an adjacent point. Releases traveling 40% or more of the drawer dimension still settle at the closest point and can skip points. Without this option, a very fast gesture can jump to an endpoint.
+With snap points, a slow release settles on the closest point. A quick one moves to the next point, and closes the drawer from the first point when `dismissible` is enabled. A very fast one toward the edge closes it from any point. `snapToSequentialPoint: true` limits short, high-velocity releases to an adjacent point. Releases traveling 40% or more of the drawer dimension still settle at the closest point and can skip points. Without this option, a very fast gesture can jump to an endpoint.
 
 The handle cycles through snap points when clicked. `preventCycle: true` keeps handle dragging but disables click-to-cycle.
 

@@ -1,0 +1,21 @@
+.chat {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.chat p {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  overflow-wrap: anywhere;
+  background: var(--demo-soft);
+  border: 0.0625rem solid var(--demo-border);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+}
+
+.chat [data-mine] {
+  justify-self: end;
+  color: var(--demo-on-accent);
+  background: var(--demo-accent);
+  border-radius: 1rem 1rem 0.25rem;
+}

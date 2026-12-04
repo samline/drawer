@@ -134,9 +134,9 @@
 }
 
 /* A card away from the edges. The package extends the panel's background past the screen
-   edge, so the card paints its own layer and travels far enough to leave the screen. */
+   edge, so the card paints its own layer and travels its own size plus the gap. */
 .demo-drawer.demo-floating {
-  --initial-transform: 100dvw;
+  --initial-transform: calc(100% + 4rem);
   --demo-space: 1.5rem;
   background: transparent;
   border-radius: 1rem;

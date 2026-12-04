@@ -9,6 +9,9 @@ All notable changes to `@samline/drawer` are documented in this file. The format
 - The handle of a `left` or `right` drawer sits beside the panel's inner edge, centered vertically, and no longer takes part in the panel's layout. In a column panel it used to appear at the left with a large blank space above the content.
 - A drawer now opens above the drawers that are already open. A drawer with a built-in trigger (`triggerText`) keeps its place. Before, the one created last stayed on top, so an open non-modal drawer could cover a newer modal drawer and ignore every click, its close button included.
 - Changing an option such as `showHandle` or `direction` while a drawer is open keeps the keyboard focus on the control the visitor is using inside `content`, when `content` is an element.
+- Updating a drawer that is already open no longer plays its entrance again. It stays where it is, or finishes the entrance it had started. Changing `direction` still enters from the new side.
+- A drawer created with `open: true` or `defaultOpen: true` appears in place, as documented, instead of playing its entrance.
+- A snap drawer that receives another size at the moment it opens, with `setActiveSnapPoint()` or `update()`, enters from its own side and stops at that size. Before, it could appear at the top of the screen and then move to its first size.
 
 ## [6.1.0] - 2026-11-27
 

@@ -28,6 +28,20 @@ export const presets = {
     description:
       'Three products share one drawer. It is filled with the product you choose, and the color you pick stays on the page.',
   },
+  finder: {
+    title: 'Inside a part of the page',
+    direction: 'left',
+    feature: 'container',
+    description:
+      'The list slides in from the left of the map and never leaves it. Choose a store in the list or on the map.',
+  },
+  chat: {
+    title: 'Support chat',
+    direction: 'right',
+    feature: 'autoFocus',
+    description:
+      'The cursor is already in the message field. Close the panel after you write: the button tells you when the answer arrives.',
+  },
   snaps: {
     title: 'A sheet with three sizes',
     direction: 'bottom',

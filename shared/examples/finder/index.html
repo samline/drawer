@@ -1,0 +1,26 @@
+<div class="map">
+  <button type="button" class="demo-button" data-open aria-haspopup="dialog">Stores</button>
+  <button type="button" class="pin" data-store="Harbor">Harbor</button>
+  <button type="button" class="pin" data-store="Old Town">Old Town</button>
+  <button type="button" class="pin" data-store="Station">Station</button>
+</div>
+
+<template>
+  <ul class="stores">
+    <li>
+      <button type="button" data-store="Harbor">
+        Harbor <span class="demo-muted">Open until 8 pm</span>
+      </button>
+    </li>
+    <li>
+      <button type="button" data-store="Old Town">
+        Old Town <span class="demo-muted">Open until 6 pm</span>
+      </button>
+    </li>
+    <li>
+      <button type="button" data-store="Station">
+        Station <span class="demo-muted">Open all night</span>
+      </button>
+    </li>
+  </ul>
+</template>

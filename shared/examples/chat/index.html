@@ -1,0 +1,24 @@
+<div class="demo-card demo-row">
+  <div>
+    <p class="demo-title">Order 1043</p>
+    <p class="demo-muted">Two notebooks, on their way</p>
+  </div>
+  <button type="button" class="demo-button" data-open aria-haspopup="dialog">
+    <span data-label>Ask about it</span>
+  </button>
+</div>
+
+<template>
+  <div class="demo-stack">
+    <div class="chat" role="log" aria-label="Conversation">
+      <p>Hello, this is Maya. What would you like to know?</p>
+    </div>
+    <form class="demo-stack">
+      <label class="demo-field">
+        Message
+        <input name="message" placeholder="When does it arrive?" autocomplete="off" required />
+      </label>
+      <button class="demo-button">Send</button>
+    </form>
+  </div>
+</template>

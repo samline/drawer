@@ -208,7 +208,7 @@ V5 removes redundant factories and id-based mutators, unifies updates, makes cre
 
 <a id="agent-integration"></a>
 
-The [Drawer skill](https://samline.github.io/drawer/skills/drawer/SKILL.md) describes v5 integration, lifecycle, content and host ownership. Pass it to an agent or install it using a skills-compatible tool. Verify the installed package version before applying its guidance.
+The [Drawer skill](https://samline.github.io/drawer/skills/drawer/SKILL.md) describes 6.x integration, lifecycle, content and host ownership. Pass it to an agent or install it using a skills-compatible tool. Verify the installed package version before applying its guidance.
 
 The maintained [repository source](skills/drawer/SKILL.md) and website download are the same file.
 

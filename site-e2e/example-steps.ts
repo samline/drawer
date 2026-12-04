@@ -47,6 +47,25 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
     await expect(page.getByRole('dialog', { name: 'Mug' }).getByLabel('Clay')).toBeChecked()
     await page.keyboard.press('Escape')
   },
+  finder: async (page, root) => {
+    await openExample('finder', root)
+    const list = root.getByRole('dialog', { name: 'Stores' })
+    await button(list, /^Old Town/).click()
+    await expect(root.locator('.pin[aria-pressed="true"]')).toHaveText('Old Town')
+    await button(list, 'Close').click()
+  },
+  chat: async (page, root) => {
+    await openExample('chat', root)
+    const field = page.getByLabel('Message')
+    await expect(field).toBeFocused()
+    await field.fill('When does it arrive?')
+    await field.press('Enter')
+    await page.keyboard.press('Escape')
+    await button(root, 'Read the answer').click()
+    await expect(page.getByRole('log')).toContainText('It arrives on Friday')
+    await page.keyboard.press('Escape')
+    await expect(button(root, 'Ask about it')).toBeVisible()
+  },
   snaps: async (page, root) => {
     await openExample('snaps', root)
     const current = root.locator('[aria-current]')

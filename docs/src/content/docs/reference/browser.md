@@ -73,7 +73,7 @@ Use `getDrawers()` rather than the removed `available` alias. Queries never crea
 
 ## Notes
 
-The optional module `@samline/drawer/browser` exports `Drawer` and a default namespace plus the same individual functions. It does not install a global. Prefer ordinary root imports when you do not need a namespace. ESM/CommonJS are module formats; CDN/self-hosted are delivery choices, not additional APIs or ownership modes.
+The optional module `@samline/drawer/browser` exports the `Drawer` namespace and the same seven functions by name. It does not install a global. Prefer ordinary root imports when you do not need a namespace. ESM/CommonJS are module formats; CDN/self-hosted are delivery choices, not additional APIs or ownership modes.
 
 ## Compatibility
 

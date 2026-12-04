@@ -7,7 +7,7 @@ sidebar:
   order: 7
 ---
 
-`@samline/drawer` ships motion and interaction CSS, not a finished panel theme. Its public styling surface combines data attributes, consumer classes, two runtime-written CSS custom properties, the `--drawer-handle-color` theme token, and narrowly scoped inline styles from live runtime math.
+`@samline/drawer` ships motion and interaction CSS, not a finished panel theme. Its public styling surface combines data attributes, consumer classes, one runtime-written custom property (`--initial-transform`), the `--drawer-handle-color` theme token, and narrowly scoped inline styles from live runtime math.
 
 <span id="importing-the-stylesheet"></span>
 
@@ -17,7 +17,7 @@ With a bundler:
 
 ```ts
 import '@samline/drawer/style.css'
-// Equivalent alias: import '@samline/drawer/style.css'
+// Equivalent alias: import '@samline/drawer/styles.css'
 ```
 
 With the 6.1.1 browser bundle, CSS and JavaScript are separate assets:
@@ -219,7 +219,7 @@ The package provides direction-aware transforms but intentionally does not posit
   box-sizing: border-box;
   outline: none;
   position: fixed;
-  z-index: 101;
+  z-index: 100;
 }
 
 [data-drawer-direction='bottom'] {
@@ -250,6 +250,8 @@ The package provides direction-aware transforms but intentionally does not posit
   width: min(24rem, 90vw);
 }
 ```
+
+Use the same `z-index` for the overlay and the panel. The drawer opened last comes later in the document, so it covers the ones already open, backdrop included.
 
 The shared keyframes use the Y axis for `top`/`bottom` and X axis for `left`/`right`. Close-direction drag follows the same four sides.
 
@@ -321,7 +323,7 @@ The body scroll lock, HTML scroll behavior, and optional history restoration are
 
 The [custom-design example](../../guides/examples/#a-custom-visual-design) keeps the native controller and animations but uses a constrained floating card instead of an edge-to-edge sheet. `contentClassName` scopes its corners, width and gradient. An application `::before` layer paints the card on a transparent panel, so the `::after` background extension of the package stays transparent too.
 
-For these **non-snap** inset examples, the CSS declaration `--initial-transform: 100dvh` (vertical) or `100dvw` (horizontal) gives the native entrance/exit animation enough travel to leave the viewport. This overrides the stylesheet's panel-size fallback; it is not a custom animation. Do not apply this preset to snap drawers: their runtime computes and owns snap offsets. Never replace the panel's `transform` with centering transforms; use CSS insets and auto margins, as the example does.
+For these **non-snap** inset examples, set `--initial-transform` to the panel's own size plus its distance to the edge, such as `calc(100% + 4rem)`, so the entrance and exit leave the viewport. A card in the middle of the screen needs `calc(50dvh + 50% + 4rem)`. This overrides the stylesheet's panel-size fallback; it is not a custom animation. Do not apply this preset to snap drawers: their runtime computes and owns snap offsets. Never replace the panel's `transform` with centering transforms; use CSS insets and auto margins, as the example does.
 
 ## Theming
 
@@ -353,14 +355,6 @@ Override any of the data-attribute selectors in your own stylesheet. The runtime
 }
 ```
 
-### Disable the close animation
-
-```css
-[data-drawer-animate='false'] {
-  animation: none !important;
-}
-```
-
 ### Scale the page shell behind the drawer
 
 When `shouldScaleBackground: true`, the page shell — the element with `data-drawer-wrapper` — receives an inline scale/translate transform while open and follows drag progress. Pair it with a transition for a smooth feel:
@@ -383,9 +377,11 @@ With snap points, the stylesheet handles the overlay's opacity transition around
 }
 ```
 
-## Lateral control rail
+<span id="lateral-control-rail"></span>
 
-For a lateral panel, keep controls outside the scrolling content body. The built-in grip follows the panel axis. Give the drawer a row layout, reserve a narrow control rail with your application CSS, and let `[data-drawer-body]` shrink and scroll (`min-width: 0; min-height: 0; overflow: auto; scrollbar-gutter: stable`). Keep the close button reachable independently of the scrolling body.
+## Side panel layout
+
+Keep the close button outside the part that scrolls. Give the panel a column layout and let `[data-drawer-body]` shrink and scroll (`min-height: 0; overflow: auto`). The handle sits on the inner edge by itself; leave some space there so it does not touch the content or its scrollbar.
 
 Use `title` together with `titleVisuallyHidden: true` when the design supplies its own visible heading; the runtime title still names the dialog. Do not remove its accessible name to hide visual chrome. `handleOnly: true` always renders the grip, including when `showHandle: false` is supplied. For a panel without a grip, set both options to false and retain a visible close control.
 
@@ -410,33 +406,27 @@ panel.setOpen(true)
 
 The template must exist before opening. Supply your translated title, close and
 handle labels in the host project. A matching consumer layout can reserve the
-native grip and close control while scrolling only the body:
+space for the handle and the close button while scrolling only the body:
 
 ```css
 .filters-panel {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  grid-template-rows: 2.75rem minmax(0, 1fr);
-  width: min(28rem, 100vw);
-  height: 100dvh;
-}
-.filters-panel > [data-drawer-handle] {
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: center;
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: min(28rem, 90vw);
+  background: white;
 }
 .filters-panel > [data-drawer-close] {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
+  order: -1;
+  align-self: flex-end;
+  margin: 1rem;
 }
 .filters-panel > [data-drawer-body] {
-  grid-column: 2;
-  grid-row: 2;
-  min-width: 0;
   min-height: 0;
+  padding: 0 2rem 2rem;
   overflow: auto;
-  scrollbar-gutter: stable;
 }
 ```
 

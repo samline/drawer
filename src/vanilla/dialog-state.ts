@@ -111,6 +111,8 @@ export interface DialogMountState extends BackgroundScaleState {
   openOrder: number
   hasMounted: boolean
   closeRemovalTimer: number | null
+  /** Where a snap drawer goes when its entrance starts, on the next frame. */
+  snapEntrance: { transform: string | null; opacity: string | null } | null
   suppressHandleClick: boolean
   lastTimeDragPrevented: number | null
   /**

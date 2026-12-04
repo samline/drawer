@@ -24,7 +24,7 @@ For 6.1.1 the documented assets are:
 
 Verify that the selected release/assets exist before using remote URLs. A repository version or tag does not prove npm/CDN publication. Use the local build when integrating an unpublished release; do not silently load an older version with newer APIs.
 
-The optional `@samline/drawer/browser` module exports the same seven functions and a named/default `Drawer` namespace without installing a global. The root already supports ordinary DOM integration. Load one JavaScript setup and retain one controller per owned panel; do not initialize the same feature through imported and standalone copies.
+The optional `@samline/drawer/browser` module exports the same seven functions and a `Drawer` namespace without installing a global. The root already supports ordinary DOM integration. Load one JavaScript setup and retain one controller per owned panel; do not initialize the same feature through imported and standalone copies.
 
 ## Minimal owned integration
 
@@ -76,7 +76,7 @@ const cleanupFilters = trigger ? setupFilters(trigger) : () => {}
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 101;
+  z-index: 100;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -106,7 +106,7 @@ For HTML / CDN, keep the markup, application CSS and setup code, replace the imp
 
 - `createDrawer(options)` always creates. Omitted ids are independently generated; explicit ids must be non-empty and unique. Duplicate ids throw. Keep the controller instead of creating another on every click.
 - `drawer.setOpen(true)` / `setOpen(false)` opens/closes that instance. Closing preserves it for reopening; dialog content and overlay are removed after the exit transition.
-- `drawer.update(options)` shallow-merges state and DOM settings without changing identity. Only open/snap/callback changes can reconcile without rebuilding an open dialog. Other changes may recreate content and move focus.
+- `drawer.update(options)` shallow-merges state and DOM settings without changing identity. Only open/snap/callback changes can reconcile without rebuilding an open dialog. Other changes may recreate content and move focus; the panel stays where it is, and a new `direction` enters from its own side.
 - `setOpen`, `update` and `setActiveSnapPoint` return snapshots, not a fluent controller. `getSnapshot()` reads options/state; treat snapshots and `options` as read-only.
 - `subscribe(listener)` fires immediately and on publications and returns an unsubscribe function. Consumer callbacks can synchronously destroy their owner; application code must not keep issuing commands after its own teardown.
 - `destroy()` releases owned DOM, listeners, subscriptions, timers and effects and unregisters the instance. It is terminal and idempotent. Other methods, snapshot reads and options access on destroyed handles throw. Stale handles cannot operate on a replacement reusing that id.
@@ -174,8 +174,9 @@ Verify contracts against the installed release instead of borrowing APIs from Ti
 
 `handleOnly: true` requires and renders the built-in handle even with explicit
 `showHandle: false`. Disable both to omit it. Since 5.0.3 the shipped grip is
-vertical for left/right and horizontal for top/bottom. Keep a separate reachable
-control rail and scroll only a min-size-zero body when composing a side panel;
+vertical for left/right and horizontal for top/bottom. Side handles sit on the
+panel's inner edge and take no space. Keep the close button in its own row and
+scroll only a min-size-zero body when composing a side panel;
 `scrollbar-gutter: stable` can reserve native scrollbar space. Use an explicit
 translated title with `titleVisuallyHidden: true` when your design supplies its
 visible heading. Preserve the dialog's accessible name and native close control.

@@ -196,6 +196,7 @@ The runtime never takes ownership of `document.body.style.pointerEvents`. `noBod
 
 ## Multiple drawers and ownership
 
+- The drawer opened last covers the ones already open. A drawer with a built-in trigger (`triggerText`) keeps its place in the document.
 - Open order is assigned when a drawer changes from closed to open. Updating or re-rendering an already-open drawer does not promote it.
 - Escape targets only the most recently opened drawer. If that drawer is not dismissible, an older drawer is not closed instead.
 - Opening a nested child opens its ancestors first, so the child becomes the active top drawer. Closing a parent closes its descendants; closing a child leaves its parent open.

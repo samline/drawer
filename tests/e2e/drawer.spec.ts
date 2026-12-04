@@ -191,3 +191,88 @@ for (const modal of [true, false]) {
     await expect(toggle).toBeFocused()
   })
 }
+
+test('an update keeps an open drawer still, and a new size wins over the opening one', async ({
+  load,
+}) => {
+  const page = await load(markup, bundle)
+  await page.addStyleTag({ path: styles })
+  const top = () =>
+    page.locator('[data-drawer]').evaluate(panel => panel.getBoundingClientRect().top)
+  await page.evaluate(() => {
+    ;(window as any).drawer = (window as any).Drawer.createDrawer({
+      title: 'Cart',
+      content: 'Empty',
+      contentClassName: 'drawer-panel',
+    })
+    ;(window as any).drawer.setOpen(true)
+  })
+  await page.waitForTimeout(700)
+  const rest = await top()
+  const moved = await page.evaluate(async () => {
+    ;(window as any).drawer.update({ title: 'Your cart' })
+    const tops = new Set<number>()
+    for (let frame = 0; frame < 10; frame++) {
+      await new Promise(requestAnimationFrame)
+      tops.add(document.querySelector('[data-drawer]')!.getBoundingClientRect().top)
+    }
+    return [...tops]
+  })
+  expect(moved).toEqual([rest])
+
+  // Open a snap drawer and ask for its full size before the first frame.
+  const first = await page.evaluate(async () => {
+    ;(window as any).drawer.destroy()
+    const player = (window as any).Drawer.createDrawer({
+      title: 'Player',
+      snapPoints: ['200px', 1],
+      activeSnapPoint: '200px',
+      contentClassName: 'drawer-panel',
+    })
+    player.setOpen(true)
+    player.setActiveSnapPoint(1)
+    await new Promise(requestAnimationFrame)
+    const panel = document.querySelector('[data-drawer]')!
+    return innerHeight - panel.getBoundingClientRect().top
+  })
+  expect(first).toBeLessThan(60)
+  await expect
+    .poll(() =>
+      page
+        .locator('[data-drawer]')
+        .evaluate(panel => new DOMMatrix(getComputedStyle(panel).transform).f)
+    )
+    .toBe(0)
+})
+
+test('a drawer created open appears in place, and a new direction enters from its side', async ({
+  load,
+}) => {
+  const page = await load(
+    `${markup}<style>
+      [data-drawer-direction='right'] { inset: 0 0 0 auto; width: 20rem; }
+    </style>`,
+    bundle
+  )
+  await page.addStyleTag({ path: styles })
+  const offsets = await page.evaluate(async () => {
+    const drawer = (window as any).Drawer.createDrawer({
+      title: 'Cart',
+      content: 'Empty',
+      contentClassName: 'drawer-panel',
+      defaultOpen: true,
+    })
+    const offset = (axis: 'm41' | 'm42') =>
+      new DOMMatrix(getComputedStyle(document.querySelector('[data-drawer]')!).transform)[axis]
+    const created: number[] = []
+    for (let frame = 0; frame < 5; frame++) {
+      await new Promise(requestAnimationFrame)
+      created.push(offset('m42'))
+    }
+    drawer.update({ direction: 'right' })
+    await new Promise(requestAnimationFrame)
+    return { created, turned: offset('m41') }
+  })
+  expect(new Set(offsets.created)).toEqual(new Set([0]))
+  expect(offsets.turned).toBeGreaterThan(100)
+})

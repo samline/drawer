@@ -17,7 +17,7 @@
 
 /* A card in the middle of the screen. --initial-transform is where it enters from. */
 .demo-drawer.invitation {
-  --initial-transform: 100dvh;
+  --initial-transform: calc(50dvh + 50% + 4rem);
   inset: 0;
   width: min(24rem, 100vw - 2rem);
   height: fit-content;

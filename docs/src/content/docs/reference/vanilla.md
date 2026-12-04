@@ -23,8 +23,6 @@ Use the [installation tabs and complete files](../../getting-started/) for npm, 
 import '@samline/drawer/style.css'
 import { createDrawer } from '@samline/drawer'
 
-document.querySelector('#app-shell')?.setAttribute('data-drawer-wrapper', '')
-
 const drawer = createDrawer({
   id: 'filters',
   triggerText: 'Open drawer',
@@ -64,16 +62,16 @@ The full per-method reference is under [API reference](../api/).
 
 ### Identity and lifecycle
 
-- Pass `id` when you need more than the default runtime instance.
+- Pass `id` when you need to find the drawer later with `getDrawer(id)`, or to name it as a `parentId`.
 - Pass `parentId` when this drawer should follow another drawer's lifecycle.
 - Pass `triggerText` to render a built-in button inside the mounted host.
-- Pass `triggerElement` when you want an external button and the same custom shell used in the styled example below.
+- Pass `triggerElement` when you want to open the drawer from a button of your own.
 - Pass `showHandle` to render the built-in handle in the mounted host.
 - `showHandle` is optional when `handleOnly` is enabled. `handleOnly` already renders the built-in handle and also restricts dragging to that handle.
 - Pass `closeButton: true` to render an in-drawer close control. Pass an object to override class / icon / aria-label.
 - Pass `container` when the host should live inside a specific DOM subtree instead of being appended to `document.body`. The target is `container ?? document.body`.
 - Pass `overlayClassName`, `contentClassName`, and `handleClassName` when you want a visible shell instead of only the shared runtime styles.
-- If you enable `handleOnly`, the built-in handle is rendered automatically so the drawer keeps a visible drag affordance. This takes precedence even over explicit `showHandle: false`; disable `handleOnly` to hide the built-in handle. Left/right handles use a vertical grip, while top/bottom handles use a horizontal grip. Consumer CSS owns the surrounding control rail.
+- If you enable `handleOnly`, the built-in handle is rendered automatically so the drawer keeps a visible drag affordance. This takes precedence even over explicit `showHandle: false`; disable `handleOnly` to hide the built-in handle. Left/right handles use a vertical grip, while top/bottom handles use a horizontal grip. Side handles sit on the panel's inner edge and take no space in your layout.
 - If `shouldScaleBackground` is enabled, add `data-drawer-wrapper` to the app shell element that should scale behind the drawer.
 - If a child node inside your rendered content should not start a drag gesture, add `data-drawer-no-drag` to that element.
 - Use `title` and `description` when a simple heading block above the body content is enough. If your drawer body defines its own card, panel, or header layout, render that heading block inside `content` so it stays inside the same visual shell.

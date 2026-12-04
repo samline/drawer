@@ -207,7 +207,7 @@ interface VanillaDrawerOptions extends CommonDrawerOptions {
 
 ## Updating and clearing options
 
-Options are shallow-merged through one method: `drawer.update()` accepts state and DOM settings and returns the resulting snapshot. While open, only `open`, `activeSnapPoint`, and callback changes can reconcile without rebuilding the dialog. Other changes tear down and rebuild the open subtree, which can re-run content thunks, detach supplied elements, and move focus.
+Options are shallow-merged through one method: `drawer.update()` accepts state and DOM settings and returns the resulting snapshot. While open, only `open`, `activeSnapPoint`, and callback changes can reconcile without rebuilding the dialog. Other changes tear down and rebuild the open subtree, which can re-run content thunks, detach supplied elements, and move focus. The panel does not enter again: it stays where it is, and only a new `direction` enters from its own side.
 
 Optional fields do not share one universal reset value, especially with TypeScript's `exactOptionalPropertyTypes`. Supported explicit clears include:
 

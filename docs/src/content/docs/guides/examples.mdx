@@ -1,7 +1,7 @@
 ---
 locale: en
 title: Working examples
-description: Nineteen runnable Drawer integrations, with complete and separately copyable HTML, CSS and JavaScript.
+description: Twenty-one runnable Drawer integrations, with complete and separately copyable HTML, CSS and JavaScript.
 sidebar:
   group: guides
   order: 1
@@ -37,11 +37,23 @@ Search, move with the arrow keys and press Enter to change the document behind t
 
 Choose a section and the app shows it. The panel closes with `setOpen(false)`.
 
+## Inside a part of the page
+
+<Playground preset="finder" showCode />
+
+`container` places the drawer inside the map. The container has `position: relative` and `overflow: clip`, and the panel uses `position: absolute`.
+
+## Support chat
+
+<Playground preset="chat" showCode />
+
+`autoFocus: true` puts the cursor in the message field. The conversation is one element, so it stays between visits.
+
 ## Snap points
 
 <Playground preset="snaps" showCode />
 
-The points are ordered visible sizes. Numeric `1` means zero offset; fractional stops track the viewport. Pixel strings are also supported and use integer pixel counts. The handle cycles through the points. Learn about [gestures and snap points](../gestures-and-snap-points/).
+The points are ordered visible sizes. Numeric `1` means zero offset; fractional stops track the viewport. Pixel strings are also supported and use integer pixel counts. The handle moves to the next point and closes the drawer from the last one. Learn about [gestures and snap points](../gestures-and-snap-points/).
 
 ## Nested flow
 

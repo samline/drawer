@@ -19,6 +19,13 @@ const fill = (scope: ParentNode, selector: string, value: string) => {
   field.dispatchEvent(new Event('input', { bubbles: true }))
 }
 
+/** Use the panel once the visitor has seen it, if it is still there. */
+const later = (panel: HTMLElement, selector: string) => {
+  setTimeout(() => {
+    if (panel.isConnected) press(panel, selector)
+  }, 900)
+}
+
 export const tries: Partial<Record<ExampleName, Record<string, Try>>> = {
   bottom: {
     'Full bag': stage => {
@@ -30,9 +37,19 @@ export const tries: Partial<Record<ExampleName, Record<string, Try>>> = {
     'Search “text”': stage => fill(open(stage), 'input', 'text'),
     'No results': stage => fill(open(stage), 'input', 'print'),
   },
-  left: { 'Open projects': stage => press(open(stage), '[data-go="Projects"]') },
+  left: { 'Open projects': stage => later(open(stage), '[data-go="Projects"]') },
   right: {
     'Moss vase': stage => press(open(stage, '[data-product="Vase"]'), 'input[value="#3f7058"]'),
+  },
+  finder: {
+    'Old Town': stage => press(open(stage), '[data-store="Old Town"]'),
+  },
+  chat: {
+    'Ask when it arrives': stage => {
+      const panel = open(stage)
+      fill(panel, 'input', 'When does it arrive?')
+      press(panel, 'form button')
+    },
   },
   snaps: {
     'Whole day': stage => press(open(stage), '[data-drawer-handle]'),
@@ -55,7 +72,7 @@ export const tries: Partial<Record<ExampleName, Record<string, Try>>> = {
   controlled: { 'Full size': stage => press(open(stage), '[data-size]') },
   account: { 'Long name': stage => fill(open(stage), 'input', 'Maximiliana Featherstonehaugh') },
   actions: {
-    'Delete a file': stage => press(open(stage), '[data-action="delete"]'),
+    'Delete a file': stage => later(open(stage), '[data-action="delete"]'),
   },
   confirm: {
     'Unsaved changes': stage => {

@@ -22,7 +22,7 @@ End-to-end patterns for the common flows. These are focused TypeScript patterns.
 - [Built-in trigger button (no external element)](#built-in-trigger-button-no-external-element)
 - [Triggered by an external button](#triggered-by-an-external-button)
 - [Programmatic open / close with a controller](#programmatic-open--close-with-a-controller)
-- [Imperative helpers (no controller)](#imperative-helpers-no-controller)
+- [Find an existing drawer](#imperative-helpers-no-controller)
 - [Custom container](#custom-container)
 - [Multiple independent drawers](#multiple-independent-drawers)
 - [Subscribe to state changes from a higher-level component](#subscribe-to-state-changes-from-a-higher-level-component)
@@ -152,7 +152,7 @@ form.addEventListener('submit', event => {
   event.preventDefault()
   const data = new FormData(form)
   console.log('submitted', Object.fromEntries(data))
-  getDrawer('feedback')?.destroy()
+  getDrawer('feedback')?.setOpen(false)
 })
 
 createDrawer({
@@ -168,7 +168,7 @@ createDrawer({
 
 ## Update content after creation
 
-Use `drawer.update(options)` to merge new options into a live drawer. The runtime rebuilds the dialog subtree when the renderable slots change, which re-invokes thunks and re-mounts elements.
+Use `drawer.update(options)` to merge new options into a live drawer. The runtime rebuilds the dialog subtree when the renderable slots change, which re-invokes thunks and re-mounts elements. An open drawer stays where it is; only a new `direction` enters again, from its own side.
 
 ```ts
 import { createDrawer, getDrawer } from '@samline/drawer'
@@ -318,7 +318,7 @@ drawer.setActiveSnapPoint('420px') // jump to the middle snap
 
 ## Scale background
 
-When `shouldScaleBackground: true`, the page shell (the element with `data-drawer-wrapper`) scales and shifts while the drag is in progress. The runtime uses `runtime/transforms.ts#getBackgroundDragState` and `getBackgroundResetState` to drive the inline `transform`.
+When `shouldScaleBackground: true`, the page shell (the element with `data-drawer-wrapper`) scales back as soon as the drawer opens and follows the drag. The runtime uses `runtime/transforms.ts#getBackgroundDragState` and `getBackgroundResetState` to drive the inline `transform`.
 
 ```html
 <div data-drawer-wrapper id="app-shell">
@@ -623,7 +623,7 @@ const drawer = createDrawer({
 queueMicrotask(() => drawer.setOpen(true))
 ```
 
-`defaultOpen: true` is the equivalent when you want to skip the animation entirely (e.g. a flash message that should be visible on every page load).
+`defaultOpen: true` shows the drawer at once, without the entrance animation (e.g. a message that should be visible on every page load).
 
 ---
 
@@ -647,7 +647,10 @@ createDrawer({
 
 ```css
 [data-drawer-direction='right'] {
+  position: fixed;
+  z-index: 100;
   width: min(24rem, 90vw);
+  background: white;
   right: 0;
   top: 0;
   bottom: 0;

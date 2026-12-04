@@ -41,6 +41,19 @@ const {
     text-transform: uppercase;
     margin-right: 0.25rem;
   }
+  /* Home puts the whole demo inside the panel: the bar is still its own strip. */
+  :global(.studio-panel) .try-bar {
+    justify-self: stretch;
+    margin: 0.5rem -1.5rem -1rem;
+    padding: 1rem 1.5rem;
+    background: var(--palette-studio-surface);
+  }
+  @media (width < 48rem) {
+    :global(.studio-panel) .try-bar {
+      margin: 0.5rem -1.125rem -0.875rem;
+      padding: 1rem 1.125rem;
+    }
+  }
   @media (width < 30rem) {
     .label {
       flex-basis: 100%;

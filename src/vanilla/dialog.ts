@@ -88,6 +88,7 @@ const getHostState = (host: HTMLElement): DialogMountState => {
       openOrder: 0,
       hasMounted: false,
       closeRemovalTimer: null,
+      snapEntrance: null,
       suppressHandleClick: false,
       lastTimeDragPrevented: null,
       unlockBodyScroll: null,
@@ -407,6 +408,24 @@ const applyOpenState = (state: DialogMountState, options: VanillaDrawerOptions, 
   }
 }
 
+/** The elapsed time of each CSS animation that is still running. */
+const getAnimationTimes = (element: HTMLElement | null) =>
+  new Map(
+    ((element?.getAnimations?.() ?? []) as CSSAnimation[]).map(animation => [
+      animation.animationName,
+      animation.currentTime ?? 0,
+    ])
+  )
+
+/** Continue the animations of a rebuilt element; the ones that had ended stay ended. */
+const resumeAnimations = (element: HTMLElement | null, times: Map<string, CSSNumberish>) => {
+  for (const animation of (element?.getAnimations?.() ?? []) as CSSAnimation[]) {
+    const time = times.get(animation.animationName)
+    if (time !== undefined) animation.currentTime = time
+    else if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish()
+  }
+}
+
 const updateOpenSnapState = (state: DialogMountState, options: VanillaDrawerOptions) => {
   if (!state.content) return
   const snapPoints = getSnapPoints(options)
@@ -420,6 +439,18 @@ const updateOpenSnapState = (state: DialogMountState, options: VanillaDrawerOpti
     containerSize: getContainerSize(options.container ?? null),
   })
   state.content.style.setProperty('--initial-transform', `${offset}px`)
+  // The entrance has not started: send it to the new size instead.
+  if (state.snapEntrance) {
+    state.snapEntrance.transform = getAxisAwareTranslate(getDirection(options), offset)
+    state.snapEntrance.opacity = shouldShowSnapOverlay(
+      snapPoints,
+      getFadeFromIndex(options),
+      activeSnapPoint
+    )
+      ? '1'
+      : '0'
+    return
+  }
   set(state.content, {
     transform: getAxisAwareTranslate(getDirection(options), offset),
     transition: `transform ${TRANSITIONS.DURATION}s cubic-bezier(${TRANSITIONS.EASE.join(',')})`,
@@ -595,6 +626,21 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
       ? (document.activeElement as HTMLElement)
       : null
 
+  // A rebuild on the same side continues from what the visitor sees. It never
+  // plays the entrance again.
+  const rebuilt =
+    hadOpenMount &&
+    open &&
+    state.content?.dataset.drawerDirection === getDirection(options) &&
+    state.content.dataset.drawerAnimate === 'true'
+      ? {
+          transform: getComputedStyle(state.content).transform,
+          opacity: state.overlay ? getComputedStyle(state.overlay).opacity : '0',
+          content: getAnimationTimes(state.content),
+          overlay: getAnimationTimes(state.overlay),
+        }
+      : null
+
   // Tear down any prior mount before building the new one. The
   // built-in trigger persists across renders so it keeps focus and can
   // receive it back when the drawer closes.
@@ -638,7 +684,7 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
   const snapPoints = getSnapPoints(options)
   const activeSnapPoint = getActiveSnapPoint(options)
   const hasSnapPoints = Boolean(snapPoints?.length)
-  const shouldAnimateEntrance = state.hasMounted && !hadOpenMount
+  const shouldAnimateEntrance = state.hasMounted
   const shouldRenderHandle = Boolean(options.handleOnly || options.showHandle)
   const shouldRenderVanillaContent = true
   const shouldRenderOverlay = options.overlay ?? options.modal !== false
@@ -660,7 +706,7 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
       'data-drawer-animate': shouldAnimateEntrance ? 'true' : 'false',
     })
     if (hasSnapPoints && shouldAnimateEntrance) {
-      overlay.style.opacity = '0'
+      overlay.style.opacity = rebuilt?.opacity ?? '0'
       overlay.style.transition = 'none'
       snapEntranceOverlayOpacity = overlayShouldShow ? '1' : '0'
     }
@@ -741,7 +787,11 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
       content.style.setProperty('--initial-transform', `${initialOffset}px`)
       const restingTransform = getAxisAwareTranslate(direction, initialOffset)
       if (shouldAnimateEntrance) {
-        content.style.transform = getClosedTransform(direction)
+        content.style.transform = !rebuilt
+          ? getClosedTransform(direction)
+          : rebuilt.transform === 'none'
+            ? getAxisAwareTranslate(direction, 0)
+            : rebuilt.transform
         content.style.transition = 'none'
         snapEntranceTransform = restingTransform
       } else {
@@ -1099,26 +1149,35 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
 
   const mountedContent = state.content
   const mountedOverlay = state.overlay
+  if (rebuilt) {
+    resumeAnimations(mountedContent, rebuilt.content)
+    resumeAnimations(mountedOverlay, rebuilt.overlay)
+  }
+  state.snapEntrance = null
   if (snapEntranceTransform !== null || snapEntranceOverlayOpacity !== null) {
+    const entrance = { transform: snapEntranceTransform, opacity: snapEntranceOverlayOpacity }
+    state.snapEntrance = entrance
     window.requestAnimationFrame(() => {
+      if (state.snapEntrance !== entrance) return
+      state.snapEntrance = null
       if (
-        snapEntranceTransform !== null &&
+        entrance.transform !== null &&
         mountedContent?.isConnected &&
         state.content === mountedContent &&
         mountedContent.dataset.state === 'open'
       ) {
         void mountedContent.offsetHeight
         mountedContent.style.transition = `transform ${TRANSITIONS.DURATION}s cubic-bezier(${TRANSITIONS.EASE.join(',')})`
-        mountedContent.style.transform = snapEntranceTransform
+        mountedContent.style.transform = entrance.transform
       }
       if (
-        snapEntranceOverlayOpacity !== null &&
+        entrance.opacity !== null &&
         mountedOverlay?.isConnected &&
         state.overlay === mountedOverlay &&
         mountedOverlay.dataset.state === 'open'
       ) {
         mountedOverlay.style.transition = `opacity ${TRANSITIONS.DURATION}s cubic-bezier(${TRANSITIONS.EASE.join(',')})`
-        mountedOverlay.style.opacity = snapEntranceOverlayOpacity
+        mountedOverlay.style.opacity = entrance.opacity
       }
     })
   }
@@ -1129,6 +1188,11 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
     window.requestAnimationFrame(() => {
       if (mountedContent?.isConnected) mountedContent.dataset.drawerAnimate = 'true'
       if (mountedOverlay?.isConnected) mountedOverlay.dataset.drawerAnimate = 'true'
+      // Created open: allow the exit animation without playing the entrance.
+      if (mountedContent?.dataset.state === 'open') {
+        resumeAnimations(mountedContent, new Map())
+        resumeAnimations(mountedOverlay, new Map())
+      }
     })
   }
   state.hasMounted = true
