@@ -89,6 +89,53 @@ createDrawer({
 })
 ```
 
+### Content that starts over on every open
+
+A date picker forgets the chosen date, or a form comes back empty, when `content` is a function: the drawer removes its content after closing and calls the function again on the next open. Choose the fix by where the value lives.
+
+**The value is in your page** (a form field, a store). Read it inside the function. The content then always matches the page, even when the form was reset while the drawer was closed:
+
+```html
+<form>
+  <input name="date" readonly aria-label="Date" />
+  <button type="button" id="choose-date">Choose a date</button>
+</form>
+```
+
+```js
+import 'cally'
+import { createDrawer } from '@samline/drawer'
+
+const field = document.querySelector('[name="date"]')
+
+const drawer = createDrawer({
+  title: 'Choose a date',
+  content: () => {
+    const calendar = document.createElement('calendar-date')
+    calendar.innerHTML = '<calendar-month></calendar-month>'
+    calendar.setAttribute('value', field.value)
+    calendar.addEventListener('change', () => {
+      field.value = calendar.value
+      drawer.setOpen(false)
+    })
+    return calendar
+  },
+})
+
+document.querySelector('#choose-date').addEventListener('click', () => drawer.setOpen(true))
+```
+
+Set values and listeners here, not in `onOpenChange`: that callback runs before the content is in the page.
+
+**The value is only in the drawer** (a draft, an open section). Pass the element itself instead of a function. The drawer puts the same element back on every open, with its fields, listeners and component state:
+
+```js
+const draft = document.createElement('textarea')
+draft.setAttribute('aria-label', 'Draft')
+
+createDrawer({ title: 'New message', content: draft })
+```
+
 ### Mixed slots
 
 The same rules apply to `title` and `description`. Mix and match per slot.

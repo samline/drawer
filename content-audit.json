@@ -12,7 +12,7 @@
     },
     {
       "source": "README.md",
-      "sha256": "30f506d371066d0fa7d9d8ac137f7da1ba835cd3dc3ec8cb2cf861c6dab64112",
+      "sha256": "29fc56e6e3f2131a8f7ee3542bed4af82bd203e4d1d096ed745c8136d06e074b",
       "destination": "docs/src/content/docs/index.mdx",
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",

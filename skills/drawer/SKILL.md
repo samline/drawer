@@ -119,7 +119,7 @@ Removed in v5: `configureDrawer`, `openDrawer`, `closeDrawer`, `toggleDrawer`, `
 
 ## Content and accessible interaction
 
-Strings are text. For markup, pass an `HTMLElement` or a zero-argument factory returning one, such as a native template clone. Elements are moved into the dialog. Factories run per dialog build, including structural updates; reopening recreates factory-produced fields. Do not pass HTML strings, JSX, VNodes or Svelte snippets as content. Store persistent application data outside disposable panel DOM.
+Strings are text. For markup, pass an `HTMLElement` or a zero-argument factory returning one, such as a native template clone. Elements are moved into the dialog. Factories run per dialog build, including structural updates; reopening recreates factory-produced fields, while an element passed directly comes back with its state. When the value lives in a form or store, read it and attach listeners inside the factory, never in `onOpenChange`, which runs before the content is in the page. Do not pass HTML strings, JSX, VNodes or Svelte snippets as content. Data that must survive `destroy()` belongs in application state.
 
 Keep form submission, search, wizard steps and useful result messages in the application. Read inputs with ordinary DOM/FormData APIs and use the retained controller to close or update. Namespace application hooks such as `data-filters-apply`; package `data-drawer-*` attributes describe runtime behavior and styling. When binding content listeners, make their lifetime match that content build and clean up external listeners/timers/subscriptions at owner teardown.
 

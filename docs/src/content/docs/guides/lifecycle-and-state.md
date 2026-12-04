@@ -66,7 +66,7 @@ close request → onClose() → state update → onOpenChange(false)
              → render/exit → onAnimationEnd(false) after 500 ms
 ```
 
-`onClose` only runs for an open-to-closed transition. `onOpenChange` sees the new state. `onAnimationEnd` is timer-based, and a newer transition cancels the earlier pending notification. Destroying cancels pending timers.
+`onClose` only runs for an open-to-closed transition. `onOpenChange` sees the new state, but on opening it runs before the content is in the page. Prepare content [inside the `content` function](../recipes/#content-that-starts-over-on-every-open). `onAnimationEnd` is timer-based, and a newer transition cancels the earlier pending notification. Destroying cancels pending timers.
 
 Drag releases also call `onReleaseChange(open)`. Runtime-driven snap changes call `onActiveSnapPointChange(value)` after the controller updates; a direct `setActiveSnapPoint()` call does not echo that callback.
 

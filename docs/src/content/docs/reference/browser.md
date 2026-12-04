@@ -41,7 +41,7 @@ drawer.setOpen(true)
 
 ## Custom HTML content
 
-Pass an HTMLElement or a factory that clones a template; strings are plain text. Keep application state outside disposable dialog DOM when edits must survive a close.
+Pass an HTMLElement or a factory that clones a template; strings are plain text. An element keeps what the visitor wrote between opens; a factory starts again each time.
 
 ```js
 const template = document.getElementById('account-content')

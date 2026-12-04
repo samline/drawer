@@ -109,8 +109,8 @@ createDrawer({ id: 'e' })
 
 Notes:
 
-- **Move semantics**: when you pass an `HTMLElement`, the runtime adopts it. Closing or destroying removes its ancestor subtree, so the element becomes detached from the document but remains available through your JavaScript reference. Reappend it yourself before reuse. Do not pass one connected instance to two drawers.
-- **Lazy presence**: the dialog subtree is unmounted on close, so a thunk re-runs every time the user reopens. Use this to refresh dynamic content, or capture expensive work outside the thunk.
+- **Move semantics**: when you pass an `HTMLElement`, the runtime adopts it. Closing takes it out of the document, and the next open puts the same element back with its field values, listeners and component state. Its scroll position starts again, an `<iframe>` reloads, and a custom element runs `connectedCallback` again. Do not pass one connected instance to two drawers.
+- **Lazy presence**: the dialog subtree is unmounted on close, so a thunk re-runs every time the user reopens. Use this to refresh dynamic content, or capture expensive work outside the thunk. If a field or calendar loses its value, see [content that starts over on every open](../../guides/recipes/#content-that-starts-over-on-every-open).
 - **Factory return**: a thunk must return an `HTMLElement`. A different return value does not throw; it renders no content.
 - **`data-drawer-body`**: `content` is mounted directly into `[data-drawer-body]`. The body wrapper is always created while the dialog is mounted; title and description slots are conditional children of it.
 - **Drag opt-out**: any descendant inside the content can opt out of starting a drawer drag with `data-drawer-no-drag`.

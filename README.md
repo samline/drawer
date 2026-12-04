@@ -131,7 +131,7 @@ Pin the version in production, or self-host the same matching files. ESM/CommonJ
 
 ### Content and accessibility
 
-Strings are plain text. Pass an HTMLElement or a factory returning one for custom UI; native templates are useful when fresh DOM is needed on each open. Keep persistent form data in application state. Supply an accessible title or label, label your inputs and provide a usable close action. Reading-only scroll regions need a named keyboard focus target. See [content, styling and accessibility](https://samline.github.io/drawer/docs/reference/configuration/).
+Strings are plain text. Pass an HTMLElement or a factory returning one for custom UI; an element is the same one on every open, so it keeps its fields, listeners and components. A factory builds fresh content each time, so [set saved values inside it](https://samline.github.io/drawer/docs/guides/recipes/#content-that-starts-over-on-every-open). Supply an accessible title or label, label your inputs and provide a usable close action. Reading-only scroll regions need a named keyboard focus target. See [content, styling and accessibility](https://samline.github.io/drawer/docs/reference/configuration/).
 
 ## API at a glance
 

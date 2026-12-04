@@ -276,3 +276,60 @@ test('a drawer created open appears in place, and a new direction enters from it
   expect(new Set(offsets.created)).toEqual(new Set([0]))
   expect(offsets.turned).toBeGreaterThan(100)
 })
+
+test('content passed as an element keeps its state between opens', async ({ load }) => {
+  const page = await load(markup, bundle)
+  await page.addStyleTag({ path: styles })
+  await page.evaluate(() => {
+    const content = document.createElement('label')
+    content.innerHTML = 'Date <input />'
+    ;(window as any).drawer = (window as any).Drawer.createDrawer({
+      title: 'Choose a date',
+      content,
+      contentClassName: 'drawer-panel',
+    })
+    ;(window as any).drawer.setOpen(true)
+  })
+  await page.getByLabel('Date', { exact: true }).fill('24 December')
+  await page.evaluate(() => (window as any).drawer.setOpen(false))
+  await expect(page.locator('[data-drawer]')).toHaveCount(0)
+  await page.evaluate(() => (window as any).drawer.setOpen(true))
+  await expect(page.getByLabel('Date', { exact: true })).toHaveValue('24 December')
+})
+
+test('a content function restores the value of a page field on every open', async ({ load }) => {
+  const page = await load(markup, bundle)
+  await page.addStyleTag({ path: styles })
+  await page.evaluate(() => {
+    const field = document.createElement('input')
+    field.id = 'saved'
+    document.body.append(field)
+    const drawer = ((window as any).drawer = (window as any).Drawer.createDrawer({
+      title: 'Choose a date',
+      contentClassName: 'drawer-panel',
+      content: () => {
+        const input = document.createElement('input')
+        input.setAttribute('aria-label', 'Date')
+        input.value = field.value
+        input.addEventListener('change', () => {
+          field.value = input.value
+          drawer.setOpen(false)
+        })
+        return input
+      },
+    }))
+  })
+  const input = page.getByLabel('Date', { exact: true })
+  const open = () => page.evaluate(() => (window as any).drawer.setOpen(true))
+  await open()
+  await input.fill('24 December')
+  await input.press('Enter')
+  await expect(page.locator('[data-drawer]')).toHaveCount(0)
+  await open()
+  await expect(input).toHaveValue('24 December')
+  await page.evaluate(() => (window as any).drawer.setOpen(false))
+  await expect(page.locator('[data-drawer]')).toHaveCount(0)
+  await page.evaluate(() => ((document.querySelector('#saved') as HTMLInputElement).value = ''))
+  await open()
+  await expect(input).toHaveValue('')
+})
