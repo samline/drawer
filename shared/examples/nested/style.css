@@ -3,3 +3,7 @@
   font-size: 1.125rem;
   border-top: 0.0625rem solid var(--demo-border);
 }
+
+[data-done] {
+  margin-top: 1rem;
+}

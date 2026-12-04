@@ -1,8 +1,8 @@
 .episodes button {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
   width: 100%;
   padding: 0.875rem 0.5rem;
   font: inherit;
@@ -14,6 +14,17 @@
   cursor: pointer;
 }
 
+.episodes svg {
+  width: 1rem;
+  color: var(--demo-accent);
+  fill: currentColor;
+}
+
+.episodes span {
+  margin-left: auto;
+}
+
+.episodes button:hover,
 .episodes button[aria-current] {
   font-weight: 600;
   color: var(--demo-accent);

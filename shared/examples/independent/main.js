@@ -20,6 +20,10 @@ export const setup = root => {
     modal: false,
     closeButton: true,
     contentClassName: 'demo-drawer demo-floating floating',
+    // On a phone, keep both buttons visible beside the panel.
+    onOpenChange: open => {
+      if (open) root.querySelector('.two-panels').scrollIntoView({ block: 'nearest' })
+    },
   }
   const notes = createDrawer({
     ...look,

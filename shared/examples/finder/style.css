@@ -1,7 +1,7 @@
 /* The drawer is placed against this box, which hides it until it enters. */
 .map {
   position: relative;
-  height: 24rem;
+  height: 27rem;
   padding: 1rem;
   overflow: clip;
   background:
@@ -16,6 +16,7 @@
   position: absolute;
   right: 1.5rem;
   bottom: 2rem;
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
   font: inherit;
   font-size: 0.875rem;
@@ -36,15 +37,19 @@
   bottom: 75%;
 }
 
+.pin:hover,
+.stores button:hover {
+  border-color: var(--demo-accent);
+}
+
 .pin[aria-pressed='true'] {
   color: var(--demo-on-accent);
   background: var(--demo-accent);
 }
 
 .demo-drawer.finder {
-  --demo-space: 1.25rem;
   position: absolute;
-  width: min(17rem, 85%);
+  width: min(18rem, 90%);
 }
 
 .stores {

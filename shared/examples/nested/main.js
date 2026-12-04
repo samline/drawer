@@ -20,7 +20,7 @@ export const setup = root => {
   })
 
   // parentId makes this drawer open on top of the checkout and close before it.
-  createDrawer({
+  const delivery = createDrawer({
     ...look,
     parentId: checkout.id,
     triggerElement: order.querySelector('[data-change]'),
@@ -34,6 +34,8 @@ export const setup = root => {
       event.target.parentElement.textContent.trim()
     order.querySelector('[data-total]').textContent = `$${total}`
   })
+
+  options.querySelector('[data-done]').addEventListener('click', () => delivery.setOpen(false))
 
   order.querySelector('[data-place]').addEventListener('click', () => {
     const total = order.querySelector('[data-total]').textContent

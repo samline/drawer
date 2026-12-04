@@ -4,6 +4,7 @@ export const setup = root => {
   const panel = root.querySelector('template').content.firstElementChild.cloneNode(true)
   const pad = panel.querySelector('.pad')
   const line = pad.querySelector('path')
+  const save = panel.querySelector('[data-save]')
   let drawing = ''
 
   const draw = (event, command) => {
@@ -12,6 +13,7 @@ export const setup = root => {
     const y = ((event.clientY - box.top) / box.height) * 160
     drawing += `${command}${x.toFixed(1)} ${y.toFixed(1)}`
     line.setAttribute('d', drawing)
+    save.disabled = false
   }
 
   pad.addEventListener('pointerdown', event => {
@@ -25,12 +27,11 @@ export const setup = root => {
   panel.querySelector('[data-clear]').addEventListener('click', () => {
     drawing = ''
     line.setAttribute('d', '')
+    save.disabled = true
   })
-  panel.querySelector('[data-save]').addEventListener('click', () => {
+  save.addEventListener('click', () => {
     root.querySelector('[data-signed]').setAttribute('d', drawing)
-    root.querySelector('[data-status]').textContent = drawing
-      ? 'Signed just now'
-      : 'Waiting for a signature'
+    root.querySelector('[data-status]').textContent = 'Signed just now'
     drawer.setOpen(false)
   })
 

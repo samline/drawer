@@ -36,3 +36,19 @@
   bottom: 1rem;
   width: 19rem;
 }
+
+/* On a phone the panel is short and the selected shape stays above it. */
+@media (width < 42rem) {
+  .canvas button {
+    scroll-margin-block: 6rem 22rem;
+  }
+
+  .demo-drawer.inspector {
+    left: 1rem;
+    width: auto;
+  }
+
+  .inspector .demo-stack {
+    grid-template-columns: 1fr 1fr;
+  }
+}

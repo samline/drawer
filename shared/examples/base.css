@@ -29,6 +29,14 @@
   display: none !important;
 }
 
+:where(.demo, .demo-drawer) :where(label:has(> :is([type='checkbox'], [type='radio']))) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
 .demo-overlay {
   position: fixed;
   inset: 0;
@@ -137,7 +145,6 @@
    edge, so the card paints its own layer and travels its own size plus the gap. */
 .demo-drawer.demo-floating {
   --initial-transform: calc(100% + 4rem);
-  --demo-space: 1.5rem;
   background: transparent;
   border-radius: 1rem;
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 25%);
@@ -195,6 +202,10 @@
   }
 }
 
+.demo-button:enabled:active {
+  scale: 0.97;
+}
+
 .demo-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -211,6 +222,10 @@
 .demo-stack {
   display: grid;
   gap: 1rem;
+}
+
+fieldset.demo-stack {
+  gap: 0;
 }
 
 .demo-card {

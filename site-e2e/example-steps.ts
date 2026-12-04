@@ -83,7 +83,7 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
     await openExample('nested', root)
     await button(page, 'Change delivery').click()
     await page.getByLabel('Express delivery, $8').check()
-    await page.keyboard.press('Escape')
+    await button(page, 'Back to checkout').click()
     await expect(page.locator('[data-drawer]')).toHaveCount(1)
     await expect(page.locator('[data-drawer] [data-total]')).toHaveText('$58')
     await button(page, 'Place order').click()
@@ -99,7 +99,7 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
   scroll: async (page, root) => {
     await expect(button(root, 'Book the studio')).toBeDisabled()
     await openExample('scroll', root)
-    await expect(button(page, 'Accept the rules')).toBeDisabled()
+    await expect(button(page, 'Scroll to the end to accept')).toBeDisabled()
     await page.getByRole('region', { name: 'House rules' }).focus()
     await page.keyboard.press('End')
     await button(page, 'Accept the rules').click()
@@ -135,6 +135,7 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
     await openExample('handle', root)
     const dialog = page.getByRole('dialog')
     await dialog.evaluate(panel => Promise.all(panel.getAnimations().map(item => item.finished)))
+    await expect(button(page, 'Use signature')).toBeDisabled()
     const pad = (await dialog.locator('.pad').boundingBox())!
     const before = await dialog.boundingBox()
     await page.mouse.move(pad.x + 30, pad.y + 10)

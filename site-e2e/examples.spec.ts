@@ -96,7 +96,16 @@ for (const preset of names) {
         const edge = panel.getBoundingClientRect()
         const grip = handle.getBoundingClientRect()
         const vertical = ['top', 'bottom'].includes((panel as HTMLElement).dataset.drawerDirection!)
+        const body = panel.querySelector('[data-drawer-body]')!
+        const content = body.getBoundingClientRect()
+        const { paddingLeft, paddingRight } = getComputedStyle(body)
         return {
+          content: vertical
+            ? Infinity
+            : Math.max(
+                grip.left - content.right + parseFloat(paddingRight),
+                content.left + parseFloat(paddingLeft) - grip.right
+              ),
           edge: {
             top: edge.bottom - grip.bottom,
             bottom: grip.top - edge.top,
@@ -111,6 +120,7 @@ for (const preset of names) {
       if (gaps) {
         expect(gaps.edge).toBeGreaterThanOrEqual(0)
         expect(gaps.edge).toBeLessThanOrEqual(20)
+        expect(gaps.content, 'space between the handle and the content').toBeGreaterThanOrEqual(12)
         expect(Math.abs(gaps.center)).toBeLessThanOrEqual(1)
       }
       // Anything that scrolls must be content, not the space under it.
@@ -133,3 +143,17 @@ for (const preset of names) {
     }
   })
 }
+
+test('on a phone the shape you edit stays above its panel', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 })
+  await page.goto('examples/')
+  const stage = page.locator('[data-preset="nonmodal"] [data-stage]')
+  for (const name of ['Square', 'Diamond', 'Circle']) {
+    await stage.getByRole('button', { name }).click()
+    const panel = page.getByRole('dialog', { name })
+    await panel.evaluate(node => Promise.all(node.getAnimations().map(item => item.finished)))
+    const top = (await panel.boundingBox())!.y
+    const shape = (await stage.getByRole('button', { name }).boundingBox())!
+    expect(shape.y + shape.height).toBeLessThan(top)
+  }
+})

@@ -1,52 +1,55 @@
-<ul class="catalog">
-  <li>
-    <button
-      type="button"
-      class="demo-card"
-      data-open
-      data-product="Mug"
-      data-price="$14"
-      data-about="Stoneware, 350 ml. Dishwasher safe."
-      aria-haspopup="dialog"
-    >
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M14 18h30v26a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z" />
-        <path d="M44 24h3a7 7 0 0 1 0 14h-3" fill="none" stroke="currentColor" stroke-width="4" />
-      </svg>
-      Mug
-    </button>
-  </li>
-  <li>
-    <button
-      type="button"
-      class="demo-card"
-      data-product="Lamp"
-      data-price="$68"
-      data-about="Steel shade and base, 42 cm tall. Bulb included."
-      aria-haspopup="dialog"
-    >
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M24 10h16l10 24H14ZM30 34h4v16h-4ZM20 50h24v5H20Z" />
-      </svg>
-      Lamp
-    </button>
-  </li>
-  <li>
-    <button
-      type="button"
-      class="demo-card"
-      data-product="Vase"
-      data-price="$26"
-      data-about="Hand-blown glass, 24 cm tall."
-      aria-haspopup="dialog"
-    >
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M25 9h14l-3 13c8 4 12 10 12 17 0 9-6 16-16 16s-16-7-16-16c0-7 4-13 12-17Z" />
-      </svg>
-      Vase
-    </button>
-  </li>
-</ul>
+<div class="demo-stack">
+  <p class="demo-muted">Choose a product to see its details.</p>
+  <ul class="catalog">
+    <li>
+      <button
+        type="button"
+        class="demo-card"
+        data-open
+        data-product="Mug"
+        data-price="$14"
+        data-about="Stoneware, 350 ml. Dishwasher safe."
+        aria-haspopup="dialog"
+      >
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M14 18h30v26a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z" />
+          <path d="M44 24h3a7 7 0 0 1 0 14h-3" fill="none" stroke="currentColor" stroke-width="4" />
+        </svg>
+        Mug
+      </button>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="demo-card"
+        data-product="Lamp"
+        data-price="$68"
+        data-about="Steel shade and base, 42 cm tall. Bulb included."
+        aria-haspopup="dialog"
+      >
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M24 10h16l10 24H14ZM30 34h4v16h-4ZM20 50h24v5H20Z" />
+        </svg>
+        Lamp
+      </button>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="demo-card"
+        data-product="Vase"
+        data-price="$26"
+        data-about="Hand-blown glass, 24 cm tall."
+        aria-haspopup="dialog"
+      >
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M25 9h14l-3 13c8 4 12 10 12 17 0 9-6 16-16 16s-16-7-16-16c0-7 4-13 12-17Z" />
+        </svg>
+        Vase
+      </button>
+    </li>
+  </ul>
+</div>
 
 <template>
   <div class="demo-stack product">

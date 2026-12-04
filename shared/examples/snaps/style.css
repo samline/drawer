@@ -12,16 +12,16 @@
 
 .stops li {
   flex: 1 1 7rem;
-  padding: 0.75rem;
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
   color: var(--demo-muted);
-  text-align: center;
-  border: 0.0625rem solid var(--demo-border);
-  border-radius: 0.625rem;
+  border-top: 0.25rem solid var(--demo-border);
 }
 
 .stops li[aria-current] {
-  color: var(--demo-on-accent);
-  background: var(--demo-accent);
+  font-weight: 600;
+  color: var(--demo-accent);
+  border-color: currentColor;
 }
 
 .route {

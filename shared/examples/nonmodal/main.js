@@ -28,6 +28,7 @@ export const setup = root => {
     })
     drawer.update({ title: shape.dataset.shape })
     drawer.setOpen(true)
+    shape.scrollIntoView({ block: 'nearest' })
   }
 
   shapes.forEach(shape => shape.addEventListener('click', () => select(shape)))

@@ -10,7 +10,10 @@ export const setup = root => {
     const distance = text.scrollHeight - text.clientHeight
     const progress = distance > 1 ? text.scrollTop / distance : 1
     panel.querySelector('progress').value = progress
-    if (text.clientHeight && progress > 0.98) accept.disabled = false
+    if (text.clientHeight && progress > 0.98) {
+      accept.disabled = false
+      accept.textContent = 'Accept the rules'
+    }
   }
   text.addEventListener('scroll', read)
   const resize = new ResizeObserver(read)

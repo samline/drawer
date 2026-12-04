@@ -10,3 +10,7 @@
 .question .demo-row > button {
   flex: 1 1 8rem;
 }
+
+.note-actions {
+  justify-content: flex-start;
+}

@@ -19,6 +19,10 @@
 
 /* On a phone there is no room side by side: the activity goes to the top. */
 @media (width < 42rem) {
+  .two-panels {
+    scroll-margin-block: 14rem 48dvh;
+  }
+
   .demo-drawer.floating {
     width: auto;
     left: 1rem;
