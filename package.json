@@ -89,7 +89,7 @@
     "url": "https://github.com/samline/drawer/issues"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "1.65.2",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.1.12",
     "axe-core": "^4.14.0",
