@@ -20,11 +20,11 @@ import '@samline/drawer/style.css'
 // Equivalent alias: import '@samline/drawer/styles.css'
 ```
 
-With the 6.1.1 browser bundle, CSS and JavaScript are separate assets:
+With the 6.1.2 browser bundle, CSS and JavaScript are separate assets:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@samline/drawer@6.1.1/dist/style.css" />
-<script src="https://cdn.jsdelivr.net/npm/@samline/drawer@6.1.1/dist/browser/drawer.global.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@samline/drawer@6.1.2/dist/style.css" />
+<script src="https://cdn.jsdelivr.net/npm/@samline/drawer@6.1.2/dist/browser/drawer.global.js"></script>
 ```
 
 The IIFE does not inline CSS and never injects `<style data-drawer-runtime-styles>`.
@@ -138,7 +138,7 @@ The dialog surface has no HTML `id`. Select one instance with `[data-drawer-id="
 | `data-state`                      | `'open' \| 'closed'`                     | Open/exit state.                                                                                                   |
 | `data-drawer-direction`           | `'top' \| 'bottom' \| 'left' \| 'right'` | Motion, drag, and snap direction.                                                                                  |
 | `data-drawer-snap-points`         | `'true' \| 'false'`                      | Whether snap-point transforms are active.                                                                          |
-| `data-drawer-delayed-snap-points` | `'false'`                                | 6.1.1 computes the initial snap immediately; the shipped `'true'` CSS selectors are not enabled by the runtime.    |
+| `data-drawer-delayed-snap-points` | `'false'`                                | 6.1.2 computes the initial snap immediately; the shipped `'true'` CSS selectors are not enabled by the runtime.    |
 | `data-drawer-custom-container`    | `'true' \| 'false'`                      | `true` when a non-null `container` is used. The default-only `::after` extension is omitted for custom containers. |
 | `data-drawer-animate`             | `'true' \| 'false'`                      | Shared CSS animation gate.                                                                                         |
 | `role`                            | `'dialog'`                               | Always present while the dialog is mounted.                                                                        |
@@ -177,7 +177,7 @@ The default grip uses `background: var(--drawer-handle-color, #8e8e93)`, which k
 
 - `[data-drawer-body]` is always created. Its children are the optional title, optional description, and resolved consumer content, in that order.
 - `[data-drawer-title]` exists only when `title !== undefined`; `[data-drawer-description]` exists only when `description !== undefined`. Passing `null` creates an empty slot, while omission does not.
-- The old `[data-drawer-vanilla-node]` and `[data-drawer-vanilla-body]` wrappers do not exist in 6.1.1. Target `[data-drawer-body]` instead. See [Configuration → Renderable content](../configuration/#renderable-content).
+- The old `[data-drawer-vanilla-node]` and `[data-drawer-vanilla-body]` wrappers do not exist in 6.1.2. Target `[data-drawer-body]` instead. See [Configuration → Renderable content](../configuration/#renderable-content).
 - `[data-drawer-close]` is the optional built-in close button; `[data-drawer-close-icon]` wraps its string or element icon and is `aria-hidden`.
 
 `titleVisuallyHidden` and `descriptionVisuallyHidden` apply inline visually-hidden styles rather than the HTML `hidden` attribute. `ariaLabel` does not create a proxy title slot.
@@ -285,7 +285,7 @@ Add your panel positioning, padding and colors as usual. Leave panel overflow vi
 
 ## Inline writes
 
-Not every live effect can be expressed by static CSS. 6.1.1 writes and later restores these values:
+Not every live effect can be expressed by static CSS. 6.1.2 writes and later restores these values:
 
 | Target                     | Runtime writes                                                                                                                  |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -314,7 +314,7 @@ The body scroll lock, HTML scroll behavior, and optional history restoration are
 - Under `prefers-reduced-motion: reduce`, the stylesheet sets `animation: none !important` and `transition: none !important` on `[data-drawer]` and `[data-drawer-wrapper]`, and shortens the overlay to a 150 ms opacity fade. Drawers still open, close, snap and scale, but without movement; the `!important` flags also cover the runtime's inline snap, overlay and wrapper transitions. Runtime timers do not depend on the CSS, so they still fire after the fade.
 - Its global keyframe names are `drawer-overlay-fade-in`, `drawer-overlay-fade-out`, `slideFromBottom`, `slideToBottom`, `slideFromTop`, `slideToTop`, `slideFromLeft`, `slideToLeft`, `slideFromRight`, and `slideToRight`. Avoid redefining those names globally.
 - Direction selectors set `touch-action` for gesture arbitration; fine pointers also disable text selection on draggable surfaces. Preserve those rules if you replace the package stylesheet.
-- `--initial-transform` is written by the runtime for snap offsets and removed before exit; close seeding uses an inline `transform`. `--snap-point-height` exists only as a fallback in the disabled delayed-snap CSS selectors; the 6.1.1 JavaScript does not write it.
+- `--initial-transform` is written by the runtime for snap offsets and removed before exit; close seeding uses an inline `transform`. `--snap-point-height` exists only as a fallback in the disabled delayed-snap CSS selectors; the 6.1.2 JavaScript does not write it.
 - Custom classes (`overlayClassName`, `contentClassName`, `handleClassName`, and `closeButton.className`) are the safest instance-specific styling hooks.
 - Do not remove the closed-overlay `pointer-events: none` behavior when overriding selectors.
 - The runtime adds the exported `drawer-dragging` class to `[data-drawer]` while a drag is in progress. Target it from your stylesheet to disable selection or change the cursor.
