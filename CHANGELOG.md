@@ -2,6 +2,12 @@
 
 All notable changes to `@samline/drawer` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- In Safari, closing a modal drawer that was opened with a click returns the keyboard focus to the button or link that opened it. Safari does not focus a clicked button, so focus used to go back to the top of the page.
+
 ## [6.1.1] - 2026-12-03
 
 ### Fixed

@@ -42,6 +42,52 @@ test('the CDN bundle exposes window.Drawer and opens from its trigger', async ({
   await expect(page.locator('#open')).toBeFocused()
 })
 
+// Safari and WebKit leave focus on <body> when a button is clicked; closing
+// must still return focus to the control that opened the drawer.
+test('closing a drawer opened with a click returns focus to the clicked control', async ({
+  load,
+}) => {
+  const page = await load(
+    `${markup}<button id="app" type="button">Open from the app</button>`,
+    bundle
+  )
+  await page.addStyleTag({ path: styles })
+  await page.evaluate(() => {
+    const { createDrawer } = (window as any).Drawer
+    ;(window as any).filters = createDrawer({
+      triggerElement: document.getElementById('open'),
+      title: 'Filters',
+      content: 'Choose what you want to see.',
+      contentClassName: 'drawer-panel',
+      overlayClassName: 'drawer-overlay',
+      closeButton: { icon: '×', ariaLabel: 'Close filters' },
+    })
+    const app = createDrawer({
+      title: 'Settings',
+      content: 'Change your settings.',
+      contentClassName: 'drawer-panel',
+      overlayClassName: 'drawer-overlay',
+      closeButton: { icon: '×', ariaLabel: 'Close settings' },
+    })
+    document.getElementById('app')!.addEventListener('click', () => app.setOpen(true))
+  })
+
+  for (const [opener, name, close] of [
+    ['#open', 'Filters', 'Close filters'],
+    ['#app', 'Settings', 'Close settings'],
+  ]) {
+    for (const closeWith of ['button', 'Escape']) {
+      await page.click(opener)
+      const dialog = page.getByRole('dialog', { name })
+      await expect(dialog).toBeVisible()
+      if (closeWith === 'Escape') await page.keyboard.press('Escape')
+      else await page.getByRole('button', { name: close }).click()
+      await expect(dialog).toBeHidden()
+      await expect(page.locator(opener), `${opener} after ${closeWith}`).toBeFocused()
+    }
+  }
+})
+
 test('the controller opens, updates, closes and destroys idempotently', async ({ load }) => {
   const page = await load(markup, bundle)
   await page.addStyleTag({ path: styles })

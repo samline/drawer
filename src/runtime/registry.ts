@@ -9,6 +9,7 @@ import { set } from '../helpers'
 import { getParentNestedVisualState } from './nested'
 import type { VanillaDrawerOptions, VanillaRenderable } from '../vanilla/render'
 import { destroyVanillaHost, renderVanillaHost, type VanillaHostState } from '../vanilla/host'
+import { trackPressedControls } from '../vanilla/dialog-focus'
 
 let nextDrawerId = 0
 
@@ -67,6 +68,8 @@ interface DrawerRuntimeInstance {
    */
   pendingAnimationEndTimer: ReturnType<typeof setTimeout> | null
   pendingSnapResetTimer: ReturnType<typeof setTimeout> | null
+  /** Stops remembering clicked controls for focus return (Safari). */
+  releasePressTracking: (() => void) | null
 }
 
 const drawerInstances = new Map<CommonDrawerId, DrawerRuntimeInstance>()
@@ -484,6 +487,7 @@ export const createDrawer = (options: VanillaDrawerOptions = {}): VanillaDrawerC
     hasBeenOpened: false,
     pendingAnimationEndTimer: null,
     pendingSnapResetTimer: null,
+    releasePressTracking: typeof document === 'undefined' ? null : trackPressedControls(),
   }
   drawerInstances.set(id, runtime)
   const controller = buildVanillaController(runtime)
@@ -564,6 +568,8 @@ const destroyDrawerTree = (drawerId: CommonDrawerId, visited: Set<CommonDrawerId
   runtime.root = nextHost.root
   runtime.element = nextHost.element
   runtime.ownsElement = nextHost.ownsElement
+  runtime.releasePressTracking?.()
+  runtime.releasePressTracking = null
   runtime.controller.destroy()
   drawerInstances.delete(drawerId)
 

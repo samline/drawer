@@ -89,6 +89,42 @@ export const registerOpenDialog = (state: OpenDialog, openOrder?: number | null)
 const FOCUSABLE_SELECTOR =
   'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), iframe, summary, audio[controls], video[controls], [contenteditable]:not([contenteditable="false"]), [tabindex]'
 
+// Safari does not move focus to a button or link when it is clicked, so a
+// click that opens a drawer leaves document.activeElement on <body>. While
+// any drawer exists, a capture listener remembers the control the current
+// click pressed so the drawer can return focus to it on close.
+let pressedControl: HTMLElement | null = null
+let pressTrackers = 0
+
+const rememberPressedControl = (event: Event) => {
+  // composedPath reaches a control inside a shadow root; target is its host.
+  const target = event.composedPath()[0] ?? event.target
+  const pressed = target instanceof Element ? target.closest<HTMLElement>(FOCUSABLE_SELECTOR) : null
+  pressedControl = pressed
+  // Only the handlers of this click may use it.
+  setTimeout(() => {
+    if (pressedControl === pressed) pressedControl = null
+  })
+}
+
+export const trackPressedControls = () => {
+  if (pressTrackers++ === 0) document.addEventListener('click', rememberPressedControl, true)
+  let released = false
+  return () => {
+    if (released) return
+    released = true
+    if (--pressTrackers > 0) return
+    document.removeEventListener('click', rememberPressedControl, true)
+    pressedControl = null
+  }
+}
+
+export const getFocusReturnTarget = (): HTMLElement | null => {
+  const active = document.activeElement
+  if (active && active !== document.body) return active as HTMLElement
+  return pressedControl?.isConnected ? pressedControl : null
+}
+
 // Only sequentially focusable elements participate in the trap. Tag
 // selectors also match controls removed from the tab order with a
 // negative tabindex, disabled fieldset descendants and hidden subtrees;

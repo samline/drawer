@@ -32,6 +32,7 @@ import {
   getTopOpenContent,
   focusFirstElement,
   resolveOpenDialogOrder,
+  getFocusReturnTarget,
 } from './dialog-focus'
 
 // Vanilla dialog primitives. Direct DOM manipulation — no framework
@@ -1087,8 +1088,7 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
   }
 
   if (open && options.modal !== false) {
-    state.previouslyFocused =
-      carriedFocusReturn ?? (document.activeElement as HTMLElement | null) ?? null
+    state.previouslyFocused = carriedFocusReturn ?? getFocusReturnTarget()
     // F6: iOS Safari body-scroll prevention (1:1 with vaul upstream).
     // - `preventBodyScroll` returns a restore function that handles
     //   both the desktop `overflow: hidden` baseline AND the
