@@ -2,6 +2,12 @@
 
 All notable changes to `@samline/drawer` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Opening a modal drawer no longer narrows the page by the scrollbar width when `<html>` has `scrollbar-gutter: stable`. That gutter stays reserved while the page is locked, so the extra `padding-right` on `<body>` moved the content.
+
 ## [6.1.2] - 2026-12-06
 
 ### Fixed
