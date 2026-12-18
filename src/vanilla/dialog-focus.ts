@@ -121,6 +121,7 @@ export const trackPressedControls = () => {
 
 export const getFocusReturnTarget = (): HTMLElement | null => {
   const active = document.activeElement
+  if (pressedControl?.isConnected && active?.contains(pressedControl)) return pressedControl
   if (active && active !== document.body) return active as HTMLElement
   return pressedControl?.isConnected ? pressedControl : null
 }

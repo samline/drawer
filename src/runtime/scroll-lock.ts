@@ -80,7 +80,6 @@ let savedScrollX = 0
 let savedScrollY = 0
 let fixedPositionCount = 0
 let fixedPositionTimer: number | null = null
-let fixedPositionRestoreFrame: number | null = null
 let scrollBehaviorCount = 0
 let previousScrollBehavior: InlineStyleSnapshot = { value: '', priority: '' }
 let scrollRestorationCount = 0
@@ -445,10 +444,8 @@ export const setPositionFixed = (options: {
     for (const property of ['position', 'top', 'left', 'right', 'height'] as const) {
       restoreInlineStyle(document.body, property, previous[property])
     }
-    fixedPositionRestoreFrame = window.requestAnimationFrame(() => {
-      fixedPositionRestoreFrame = null
-      window.scrollTo(savedScrollX, savedScrollY)
-    })
+    // A later frame would undo native fragment navigation from the closing click.
+    window.scrollTo(savedScrollX, savedScrollY)
   }
 
   if (!options.isOpen) {
@@ -457,10 +454,6 @@ export const setPositionFixed = (options: {
 
   fixedPositionCount++
   if (fixedPositionCount === 1) {
-    if (fixedPositionRestoreFrame !== null) {
-      cancelAnimationFrame(fixedPositionRestoreFrame)
-      fixedPositionRestoreFrame = null
-    }
     savedScrollX = window.pageXOffset ?? window.scrollX
     savedScrollY = window.pageYOffset ?? window.scrollY
     previousBodyPosition = {

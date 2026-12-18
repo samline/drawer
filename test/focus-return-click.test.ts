@@ -31,6 +31,18 @@ describe('focus return after a click', () => {
     expect(document.activeElement).toBe(opener)
   })
 
+  it('prefers the clicked button over its still-focused main region', () => {
+    document.body.innerHTML = '<main tabindex="-1"><button>Open</button></main>'
+    const opener = document.querySelector('button')!
+    const drawer = createDrawer({ title: 'Filters', content: 'Body' })
+    opener.addEventListener('click', () => drawer.setOpen(true))
+    document.querySelector('main')!.focus()
+    opener.click()
+    drawer.setOpen(false)
+    vi.runAllTimers()
+    expect(document.activeElement).toBe(opener)
+  })
+
   it('forgets the clicked control after the click', () => {
     const opener = document.getElementById('opener')!
     const release = trackPressedControls()

@@ -14,9 +14,8 @@ describe('package metadata', () => {
     expect(packageJson.exports).toMatchObject({
       '.': expect.any(Object),
       './browser': {
-        types: './dist/browser/index.d.ts',
-        import: './dist/browser/index.js',
-        require: './dist/browser/index.cjs',
+        import: { types: './dist/browser/index.d.ts', default: './dist/browser/index.js' },
+        require: { types: './dist/browser/index.d.cts', default: './dist/browser/index.cjs' },
       },
       './browser/global': './dist/browser/drawer.global.js',
       './style.css': './dist/style.css',

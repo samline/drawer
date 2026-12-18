@@ -32,11 +32,13 @@ describe('scroll-lock (F6)', () => {
   let originalBodyPaddingRight: string
 
   beforeEach(() => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     originalBodyOverflow = document.body.style.overflow
     originalBodyPaddingRight = document.body.style.paddingRight
   })
 
   afterEach(() => {
+    vi.restoreAllMocks()
     document.body.style.overflow = originalBodyOverflow
     document.body.style.paddingRight = originalBodyPaddingRight
   })
@@ -91,6 +93,25 @@ describe('scroll-lock (F6)', () => {
     expect(document.body.style.position).toBe(beforePosition)
     setPositionFixed({ isOpen: false, modal: true, noBodyStyles: false })
     expect(document.body.style.position).toBe(beforePosition)
+  })
+
+  it('restores before a fragment link scrolls and never overwrites its destination', async () => {
+    const browser = await import('../src/runtime/browser')
+    const safari = vi.spyOn(browser, 'isSafari').mockReturnValue(true)
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    vi.useFakeTimers()
+    try {
+      const release = setPositionFixed({ isOpen: true, modal: true, noBodyStyles: false })
+      release()
+      expect(scroll).toHaveBeenCalledWith(window.pageXOffset, window.pageYOffset)
+      window.scrollTo(0, 5800)
+      vi.runAllTimers()
+      expect(scroll).toHaveBeenLastCalledWith(0, 5800)
+    } finally {
+      vi.useRealTimers()
+      scroll.mockRestore()
+      safari.mockRestore()
+    }
   })
 
   it('setPositionFixed toggles body position when isSafari() returns true', async () => {
