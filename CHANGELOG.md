@@ -2,6 +2,12 @@
 
 All notable changes to `@samline/drawer` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Let top drawers without fixed sizing or snap points follow their content when the keyboard resizes both viewports together.
+
 ## [6.1.2] - 2026-12-06
 
 ### Fixed

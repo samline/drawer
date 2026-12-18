@@ -122,6 +122,42 @@ describe('drag pipeline integration (Phase E — viewport / mobile-keyboard)', (
     uninstallVisualViewportPolyfill()
   })
 
+  it.each([false, true])(
+    'restores top geometry when heights agree, previous offset %s',
+    previous => {
+      const input = createKeyboardInput()
+      const drawer = createDrawer({
+        id: 'top-resize',
+        direction: 'top',
+        repositionInputs: true,
+        title: 'Results',
+        content: input,
+      })
+      drawer.setOpen(true)
+      const panel = getContent()
+      const original = window.innerHeight
+      panel.style.height = 'auto'
+      panel.style.bottom = '2px'
+      mockContentSize(panel, 226)
+      input.focus()
+      try {
+        if (previous) fireVisualViewportResize(visualViewport, 411)
+        Object.defineProperty(window, 'innerHeight', { configurable: true, value: 411 })
+        fireVisualViewportResize(visualViewport, 410.6)
+        expect(panel.style.height).toBe('auto')
+        expect(panel.style.bottom).toBe('2px')
+        mockContentSize(panel, 395)
+        input.blur()
+        Object.defineProperty(window, 'innerHeight', { configurable: true, value: original })
+        fireVisualViewportResize(visualViewport, original)
+        expect(panel.style.height).toBe('auto')
+        expect(panel.style.bottom).toBe('2px')
+      } finally {
+        Object.defineProperty(window, 'innerHeight', { configurable: true, value: original })
+      }
+    }
+  )
+
   it('writes the keyboard offset to the content style.bottom when repositionInputs: true', () => {
     const input = createKeyboardInput()
     const drawer = createDrawer({

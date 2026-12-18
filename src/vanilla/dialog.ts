@@ -986,9 +986,30 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
     // the consumer (or stylesheet) owned instead of leaving stale px.
     let authoredLayout: { height: string; bottom: string } | null = null
 
+    const restoreLayout = (contentEl: HTMLElement) => {
+      if (authoredLayout) {
+        contentEl.style.height = authoredLayout.height
+        contentEl.style.bottom = authoredLayout.bottom
+        authoredLayout = null
+      }
+      state.initialDrawerHeight = 0
+    }
     const onVisualViewportResize = () => {
       const contentEl = state.content
       if (!contentEl) return
+      // No keyboard gap remains when both viewports shrink together. Keep
+      // dynamic top panels sized by CSS, including when their results change.
+      if (
+        listenerDirection === 'top' &&
+        !state.options.fixed &&
+        !getSnapPoints(state.options)?.length &&
+        Math.abs(window.innerHeight - visualViewport.height) <= 1
+      ) {
+        restoreLayout(contentEl)
+        state.keyboardIsOpen = false
+        state.previousDiffFromInitial = 0
+        return
+      }
       const focusedElement = document.activeElement
       if (
         !state.keyboardIsOpen &&
@@ -1053,12 +1074,7 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
 
       if (wasKeyboardOpen && !layout.nextKeyboardIsOpen) {
         // Keyboard dismissed: hand geometry back to the authored CSS.
-        if (authoredLayout) {
-          contentEl.style.height = authoredLayout.height
-          contentEl.style.bottom = authoredLayout.bottom
-          authoredLayout = null
-        }
-        state.initialDrawerHeight = 0
+        restoreLayout(contentEl)
         return
       }
       if (!authoredLayout) {
