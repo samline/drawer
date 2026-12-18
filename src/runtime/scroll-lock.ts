@@ -155,7 +155,11 @@ const lockBodyScrollDesktop = (): (() => void) => {
   desktopScrollCount++
   if (desktopScrollCount === 1) {
     const body = document.body
-    const scrollbar = window.innerWidth - document.documentElement.clientWidth
+    const html = document.documentElement
+    // `scrollbar-gutter: stable` on <html> keeps the scrollbar's space
+    // while overflow is hidden, so padding would shift the page instead.
+    const keepsGutter = /stable/.test(getComputedStyle(html).getPropertyValue('scrollbar-gutter'))
+    const scrollbar = keepsGutter ? 0 : window.innerWidth - html.clientWidth
     const overflowBackup = readInlineStyle(body, 'overflow')
     const paddingRightBackup = readInlineStyle(body, 'padding-right')
 

@@ -82,6 +82,26 @@ describe('scroll-lock (F6)', () => {
     expect(document.body.style.paddingRight).toBe(originalBodyPaddingRight)
   })
 
+  it('desktop path adds no padding when <html> keeps a stable scrollbar gutter', () => {
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1200 })
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      value: 1185,
+    })
+    document.documentElement.style.setProperty('scrollbar-gutter', 'stable')
+
+    try {
+      const restore = preventBodyScroll()
+      // The gutter stays reserved under overflow: hidden, so extra
+      // padding would narrow the page by the scrollbar width.
+      expect(document.body.style.overflow).toBe('hidden')
+      expect(document.body.style.paddingRight).toBe(originalBodyPaddingRight)
+      restore()
+    } finally {
+      document.documentElement.style.removeProperty('scrollbar-gutter')
+    }
+  })
+
   it('setPositionFixed is a no-op off Safari', () => {
     // In jsdom, isSafari() returns undefined (no navigator.userAgent
     // or it does not contain 'safari'). setPositionFixed should
