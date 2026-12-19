@@ -53,7 +53,7 @@ describe('style.css — animation / transition contract', () => {
         new RegExp(`@keyframes\\s+slideTo${direction}\\s*\\{\\s*to\\s*\\{`)
       )
       expect(CSS_WITHOUT_COMMENTS).not.toMatch(
-        new RegExp(`@keyframes\\s+slideTo${direction}\\s*\\{\\s*(?:from|0%)\\s*\{`)
+        new RegExp(`@keyframes\\s+slideTo${direction}\\s*\\{\\s*(?:from|0%)\\s*\\{`)
       )
     }
   })
