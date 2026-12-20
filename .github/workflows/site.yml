@@ -17,6 +17,10 @@ concurrency:
 
 jobs:
   website:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,19 +53,19 @@ jobs:
         run: bun run site:build
       - name: Check release documentation evidence
         run: bun run site:check:release
-      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - name: Install isolated framework test dependencies
         # A flat node_modules outside the repository, as the framework fixtures expect.
         run: mkdir -p "$RUNNER_TEMP/drawer-frameworks" && pnpm add --dir "$RUNNER_TEMP/drawer-frameworks" --config.node-linker=hoisted react@19.3.1 react-dom@19.3.1 vue@3.5.44 svelte@5.57.2 liquidjs@10.30.0
       - name: Run full browser and copied example regressions
         env:
           DRAWER_FRAMEWORK_NODE_MODULES: ${{ runner.temp }}/drawer-frameworks/node_modules
-        run: bun run site:test:browser --workers=3
+        run: bun run site:test:browser --workers=3 --project=${{ matrix.browser }}
       - name: Save failure diagnostics
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: website-test-results
+          name: website-test-results-${{ matrix.browser }}
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
