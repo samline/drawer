@@ -14,10 +14,15 @@ export default defineConfig({
   timeout: 60000,
   use: {
     baseURL: origin + project.base,
-    browserName: 'chromium',
     actionTimeout: 10000,
     screenshot: 'only-on-failure',
   },
+  // The family's three engines, all from the pinned @playwright/test.
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'firefox', use: { browserName: 'firefox' } },
+    { name: 'webkit', use: { browserName: 'webkit' } },
+  ],
   webServer: {
     command: `npm run preview --workspace landing -- --host 127.0.0.1 --port ${port} --ignore-lock`,
     url: origin + project.base,

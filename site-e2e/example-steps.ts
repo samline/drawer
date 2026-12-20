@@ -91,18 +91,41 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
   },
   form: async (page, root) => {
     await openExample('form', root)
-    await page.getByLabel('Books').uncheck()
-    await slide(page.getByRole('slider'), 20)
-    await button(page, 'Show 2 products').click()
+    const panel = page.locator('[data-drawer]:visible')
+    await panel.getByLabel('Books').uncheck()
+    await slide(panel.getByRole('slider'), 20)
+    await button(panel, 'Show 2 products').click()
     await expect(root.locator('[data-type]:visible')).toHaveCount(2)
   },
   scroll: async (page, root) => {
     await expect(button(root, 'Book the studio')).toBeDisabled()
     await openExample('scroll', root)
     await expect(button(page, 'Scroll to the end to accept')).toBeDisabled()
-    await page.getByRole('region', { name: 'House rules' }).focus()
+    const panel = page.locator('.rules:visible')
+    const rules = panel.getByRole('region', { name: 'House rules', exact: true })
+    await expect(rules).toBeVisible()
+    await rules.evaluate(async el => {
+      await document.fonts.ready
+      const dialog = el.closest('[role=dialog], dialog') ?? el
+      await Promise.all(
+        dialog
+          .getAnimations({ subtree: true })
+          .filter(a => a.effect?.getTiming().iterations !== Infinity)
+          .map(a => a.finished.catch(() => {}))
+      )
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    })
+    const gap = () => rules.evaluate(el => el.scrollHeight - el.clientHeight - el.scrollTop)
+    await expect.poll(gap).toBeGreaterThan(1)
+    await rules.focus()
+    await expect(rules).toBeFocused()
     await page.keyboard.press('End')
-    await button(page, 'Accept the rules').click()
+    await expect.poll(gap).toBeLessThanOrEqual(1)
+    await expect
+      .poll(() => panel.locator('progress').evaluate(el => (el as HTMLProgressElement).value))
+      .toBeGreaterThan(0.98)
+    await expect(button(panel, 'Accept the rules')).toBeEnabled()
+    await button(panel, 'Accept the rules').click()
     await button(root, 'Book the studio').click()
     await expect(root.getByRole('status')).toHaveText('Studio booked for Friday at ten.')
   },

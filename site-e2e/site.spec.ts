@@ -1,6 +1,7 @@
 import { presets as demoPresets } from '../shared/i18n/translations/en/demo'
 import { exampleSteps } from './example-steps'
 import { test, expect } from '@playwright/test'
+import { lastCopied, recordClipboard } from './clipboard'
 import { readFile, readdir, mkdtemp, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -121,142 +122,150 @@ test('Home, Examples and Docs share the title font pairing and actual preview', 
     await expect(page.getByRole('dialog')).not.toBeVisible()
   }
 })
-test('file tabs copy exact highlighted source and feedback resets independently', async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  for (const path of ['examples/', 'docs/guides/examples/']) {
-    await page.goto(path || './')
-    await page.getByText('Explore the code', { exact: true }).first().click()
-    const viewer = page.locator('[data-code-files]').first()
-    for (const label of ['HTML', 'CSS', 'JavaScript', 'Complete file']) {
-      await viewer.getByRole('tab', { name: label, exact: true }).click()
-      const panel = viewer.getByRole('tabpanel', { name: label, exact: true })
-      const text = await panel.locator('code').textContent()
-      expect(await panel.locator('code span[style]').count()).toBeGreaterThan(2)
-      const copy = panel.getByRole('button')
-      await copy.click()
-      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text)
-      await expect(copy).toContainText('Copied!')
-      await expect(copy).toContainText('Copy', { timeout: 4000 })
-    }
-  }
-})
-test('all rendered recipes execute in both modes as separate and complete files', async ({
-  page,
-  context,
-}) => {
-  test.setTimeout(360000)
-  await page.goto('examples/')
-  const bundle = await readFile(
-    new URL('../dist/browser/drawer.global.js', import.meta.url),
-    'utf8'
-  )
-  const runtimeCss = await readFile(new URL('../dist/style.css', import.meta.url), 'utf8')
-  const require = createRequire(import.meta.url)
-  const { build } = await import(
-    pathToFileURL(
-      require.resolve('vite', { paths: [fileURLToPath(new URL('../landing', import.meta.url))] })
-    ).href
-  )
-  const allPresets = Object.keys(demoPresets) as Array<keyof typeof demoPresets>
-  const requested =
-    process.env.DRAWER_RECIPE_PRESETS?.split(',').map(preset => preset.trim()) ?? allPresets
-  for (const preset of requested) expect(allPresets, 'Unknown requested recipe').toContain(preset)
-  const presets = allPresets.filter(preset => requested.includes(preset))
-  await expect(page.locator('.recipe')).toHaveCount(allPresets.length)
-  for (const preset of presets) {
-    const scope = page.locator('.recipe').nth(allPresets.indexOf(preset))
-    await scope.getByText('Explore the code', { exact: true }).click()
-    for (const mode of ['HTML / CDN', 'Package / ESM']) {
-      await scope.getByRole('tab', { name: mode, exact: true }).click()
-      const viewer = scope.locator('[data-code-files]:visible')
-      const files: Record<string, string> = {}
+for (const path of ['examples/', 'docs/guides/examples/'])
+  test(
+    path + ' file tabs copy exact highlighted source and feedback resets independently',
+    async ({ page }) => {
+      await recordClipboard(page)
+      await page.goto(path)
+      await page.clock.install()
+      const viewer = await openCode(page)
       for (const label of ['HTML', 'CSS', 'JavaScript', 'Complete file']) {
         await viewer.getByRole('tab', { name: label, exact: true }).click()
-        files[label] = (await viewer
-          .getByRole('tabpanel', { name: label, exact: true })
-          .locator('code')
-          .textContent())!
+        const panel = viewer.getByRole('tabpanel', { name: label, exact: true })
+        const text = await panel.locator('code').textContent()
+        expect(await panel.locator('code span[style]').count()).toBeGreaterThan(2)
+        const copy = panel.getByRole('button')
+        const feedback = copy.locator('[data-copy-label]')
+        const initial = await feedback.textContent()
+        await copy.click()
+        expect(await lastCopied(page)).toBe(text)
+        await expect(copy).toContainText('Copied!')
+        await page.clock.fastForward(2001)
+        await expect(feedback).toHaveText(initial!)
       }
-      if (mode === 'Package / ESM') {
-        expect(files.JavaScript).toContain("from '@samline/drawer'")
-        expect(files.JavaScript).not.toContain('window.Drawer')
-        expect(files.HTML).toContain('type="module"')
-      }
-      for (const complete of [false, true]) {
-        const directory = await mkdtemp(join(tmpdir(), 'drawer-copied-'))
-        const example = await context.newPage()
-        const errors: string[] = []
-        example.on('pageerror', error => errors.push(error.message))
-        try {
-          await Promise.all([
-            writeFile(
-              join(directory, 'index.html'),
-              complete ? files['Complete file'] : files.HTML
-            ),
-            writeFile(join(directory, 'style.css'), files.CSS),
-            writeFile(join(directory, 'main.js'), files.JavaScript),
-          ])
-          let output = directory
-          if (mode === 'Package / ESM') {
-            await build({
-              root: directory,
-              configFile: false,
-              logLevel: 'silent',
-              resolve: {
-                alias: [
-                  {
-                    find: /^@samline\/drawer\/styles?\.css$/,
-                    replacement: fileURLToPath(new URL('../dist/style.css', import.meta.url)),
-                  },
-                  {
-                    find: /^@samline\/drawer$/,
-                    replacement: fileURLToPath(new URL('../dist/index.js', import.meta.url)),
-                  },
-                ],
-              },
-              build: { outDir: 'out' },
-            })
-            output = join(directory, 'out')
+    }
+  )
+for (const selected of Object.keys(demoPresets))
+  test(
+    selected + ' all rendered recipes execute in both modes as separate and complete files',
+    async ({ page, context }) => {
+      test.setTimeout(360000)
+      await page.goto('examples/')
+      const bundle = await readFile(
+        new URL('../dist/browser/drawer.global.js', import.meta.url),
+        'utf8'
+      )
+      const runtimeCss = await readFile(new URL('../dist/style.css', import.meta.url), 'utf8')
+      const require = createRequire(import.meta.url)
+      const { build } = await import(
+        pathToFileURL(
+          require.resolve('vite', {
+            paths: [fileURLToPath(new URL('../landing', import.meta.url))],
+          })
+        ).href
+      )
+      const allPresets = Object.keys(demoPresets) as Array<keyof typeof demoPresets>
+      const requested =
+        process.env.DRAWER_RECIPE_PRESETS?.split(',').map(preset => preset.trim()) ?? allPresets
+      for (const preset of requested)
+        expect(allPresets, 'Unknown requested recipe').toContain(preset)
+      const presets = allPresets.filter(preset => requested.includes(preset))
+      await expect(page.locator('.recipe')).toHaveCount(allPresets.length)
+      for (const preset of presets.filter(p => p === selected)) {
+        const scope = page.locator('.recipe').nth(allPresets.indexOf(preset))
+        await scope.getByText('Explore the code', { exact: true }).click()
+        for (const mode of ['HTML / CDN', 'Package / ESM']) {
+          await scope.getByRole('tab', { name: mode, exact: true }).click()
+          const viewer = scope.locator('[data-code-files]:visible')
+          const files: Record<string, string> = {}
+          for (const label of ['HTML', 'CSS', 'JavaScript', 'Complete file']) {
+            await viewer.getByRole('tab', { name: label, exact: true }).click()
+            files[label] = (await viewer
+              .getByRole('tabpanel', { name: label, exact: true })
+              .locator('code')
+              .textContent())!
           }
-          await example.route('**/*', async route => {
-            const url = new URL(route.request().url())
-            const css = url.pathname.endsWith('.css')
-            const javascript = url.pathname.endsWith('.js')
-            const body =
-              url.hostname === 'cdn.jsdelivr.net'
-                ? css
-                  ? runtimeCss
-                  : bundle
-                : await readFile(
-                    join(output, url.pathname === '/' ? 'index.html' : url.pathname.slice(1)),
-                    'utf8'
-                  )
-            await route.fulfill({
-              body,
-              contentType: css ? 'text/css' : javascript ? 'text/javascript' : 'text/html',
-            })
-          })
-          await example.emulateMedia({ reducedMotion: 'reduce' })
-          await example.goto('https://example.test/index.html')
-          await exampleSteps[preset](example, example.locator('main.demo'))
-          expect(errors, `${preset} ${mode} ${complete}`).toEqual([])
-        } catch (error) {
-          await test.info().attach(`copied-${preset}-${mode}-${complete ? 'complete' : 'split'}`, {
-            body: await example.content(),
-            contentType: 'text/html',
-          })
-          throw error
-        } finally {
-          await example.close()
-          await rm(directory, { recursive: true, force: true })
+          if (mode === 'Package / ESM') {
+            expect(files.JavaScript).toContain("from '@samline/drawer'")
+            expect(files.JavaScript).not.toContain('window.Drawer')
+            expect(files.HTML).toContain('type="module"')
+          }
+          for (const complete of [false, true]) {
+            const directory = await mkdtemp(join(tmpdir(), 'drawer-copied-'))
+            const example = await context.newPage()
+            const errors: string[] = []
+            example.on('pageerror', error => errors.push(error.message))
+            try {
+              await Promise.all([
+                writeFile(
+                  join(directory, 'index.html'),
+                  complete ? files['Complete file'] : files.HTML
+                ),
+                writeFile(join(directory, 'style.css'), files.CSS),
+                writeFile(join(directory, 'main.js'), files.JavaScript),
+              ])
+              let output = directory
+              if (mode === 'Package / ESM') {
+                await build({
+                  root: directory,
+                  configFile: false,
+                  logLevel: 'silent',
+                  resolve: {
+                    alias: [
+                      {
+                        find: /^@samline\/drawer\/styles?\.css$/,
+                        replacement: fileURLToPath(new URL('../dist/style.css', import.meta.url)),
+                      },
+                      {
+                        find: /^@samline\/drawer$/,
+                        replacement: fileURLToPath(new URL('../dist/index.js', import.meta.url)),
+                      },
+                    ],
+                  },
+                  build: { outDir: 'out' },
+                })
+                output = join(directory, 'out')
+              }
+              await example.route('**/*', async route => {
+                const url = new URL(route.request().url())
+                const css = url.pathname.endsWith('.css')
+                const javascript = url.pathname.endsWith('.js')
+                const body =
+                  url.hostname === 'cdn.jsdelivr.net'
+                    ? css
+                      ? runtimeCss
+                      : bundle
+                    : await readFile(
+                        join(output, url.pathname === '/' ? 'index.html' : url.pathname.slice(1)),
+                        'utf8'
+                      )
+                await route.fulfill({
+                  body,
+                  contentType: css ? 'text/css' : javascript ? 'text/javascript' : 'text/html',
+                })
+              })
+              await example.emulateMedia({ reducedMotion: 'reduce' })
+              await example.goto('https://example.test/index.html')
+              await exampleSteps[preset](example, example.locator('main.demo'))
+              expect(errors, `${preset} ${mode} ${complete}`).toEqual([])
+            } catch (error) {
+              await test
+                .info()
+                .attach(`copied-${preset}-${mode}-${complete ? 'complete' : 'split'}`, {
+                  body: await example.content(),
+                  contentType: 'text/html',
+                })
+              throw error
+            } finally {
+              await example.close()
+              await rm(directory, { recursive: true, force: true })
+            }
+          }
         }
       }
     }
-  }
-})
+  )
 test('production Pagefind search returns meaningful links in a compact top drawer', async ({
   page,
 }) => {
@@ -299,17 +308,18 @@ test('no JavaScript preserves content, code, alternative installs and mobile nav
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
   await context.close()
 })
-test('all pages pass automated accessibility checks in both themes', async ({ page }) => {
-  test.setTimeout(180000)
-  const axe = await readFile(
-    new URL('../node_modules/axe-core/axe.min.js', import.meta.url),
-    'utf8'
-  )
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const path of paths) {
-    await page.goto(path || './')
-    await page.addScriptTag({ content: axe })
-    for (const theme of ['dark', 'light']) {
+for (const path of paths)
+  for (const theme of ['dark', 'light'])
+    test(`all pages pass automated accessibility checks in ${theme} theme ${path || 'Home'}`, async ({
+      page,
+    }) => {
+      const axe = await readFile(
+        new URL('../node_modules/axe-core/axe.min.js', import.meta.url),
+        'utf8'
+      )
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(path || './')
+      await page.addScriptTag({ content: axe })
       await page.evaluate(async theme => {
         document.documentElement.dataset.theme = theme
         await document.fonts.ready
@@ -325,29 +335,31 @@ test('all pages pass automated accessibility checks in both themes', async ({ pa
         }))
       })
       expect(violations, `${path} ${theme}`).toEqual([])
-    }
-  }
-})
+    })
 
-test('highlighting has the same computed palette across all three routes', async ({ page }) => {
-  for (const theme of ['dark', 'light']) {
-    let reference: unknown
-    for (const path of ['', 'examples/', 'docs/guides/examples/']) {
-      await page.goto(path || './')
-      await page.evaluate(theme => {
-        document.documentElement.dataset.theme = theme
-      }, theme)
-      if (path) await page.getByText('Explore the code', { exact: true }).first().click()
-      const code = path
-        ? page.locator('[data-code-files] pre[data-language=html]:visible').first()
-        : page.locator('#how pre[data-language=html]:visible').first()
-      const colors = await code.evaluate(codeColors)
-      for (const token of Object.values(colors)) expect(token.actual).toBe(token.expected)
-      if (reference) expect(colors).toEqual(reference)
-      else reference = colors
+for (const theme of ['dark', 'light'])
+  test(
+    'highlighting has the same computed palette across all three routes ' + theme,
+    async ({ page }) => {
+      {
+        let reference: unknown
+        for (const path of ['', 'examples/', 'docs/guides/examples/']) {
+          await page.goto(path || './')
+          await page.evaluate(theme => {
+            document.documentElement.dataset.theme = theme
+          }, theme)
+          if (path) await openCode(page)
+          const code = path
+            ? page.locator('[data-code-files] pre[data-language=html]:visible').first()
+            : page.locator('#how pre[data-language=html]:visible').first()
+          const colors = await code.evaluate(codeColors)
+          for (const token of Object.values(colors)) expect(token.actual).toBe(token.expected)
+          if (reference) expect(colors).toEqual(reference)
+          else reference = colors
+        }
+      }
     }
-  }
-})
+  )
 test('ToC follows the clicked section and anchors retain the 2.5rem header gap', async ({
   page,
 }) => {
@@ -396,3 +408,14 @@ test('mobile menu resources link to GitHub and npm, not a duplicate Docs tab', a
     .evaluateAll(links => links.map(link => link.getAttribute('href')))
   expect(hrefs).toEqual([project.repository, `https://www.npmjs.com/package/${project.npmName}`])
 })
+
+async function openCode(page: import('@playwright/test').Page) {
+  const disclosure = page.locator(':light(package-site-demo + details.disclosure)').first()
+  const summary = disclosure.locator(':scope > summary')
+  await expect(summary).toHaveText('Explore the code')
+  await summary.click()
+  await expect(disclosure).toHaveJSProperty('open', true)
+  const viewer = disclosure.locator(':light([data-code-files])').first()
+  await expect(viewer).toBeVisible()
+  return viewer
+}
