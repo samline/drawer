@@ -205,6 +205,14 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
     )
     await page.getByLabel('Name', { exact: true }).fill('Maya Chen')
     await expect(root.locator('[data-name]')).toHaveText('Maya Chen')
+    const status = page.getByRole('combobox', { name: 'Status' })
+    await expect(status).toHaveCSS('appearance', 'none')
+    await expect(status).toHaveCSS('cursor', 'pointer')
+    await expect(status).toHaveCSS('background-image', /linear-gradient/)
+    await expect(status).toHaveCSS('padding-inline-end', '44px')
+    await expect(status).toHaveCSS('background-position', /100% - 16px/)
+    await status.selectOption({ label: 'In a meeting' })
+    await expect(root.locator('[data-status]')).toHaveText('In a meeting')
     await page.keyboard.press('Escape')
   },
   actions: async (page, root) => {

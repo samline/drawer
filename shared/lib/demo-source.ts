@@ -1,3 +1,4 @@
+import { exampleSelect } from './example-select'
 import type { DemoPreset } from '../i18n/translations/en/demo'
 
 export type ExampleName = DemoPreset | 'starter'
@@ -16,7 +17,8 @@ const read = (path: string) => {
 }
 
 /** What the page and the panel look like, without this site's theme. */
-export const baseStyles = `${read('tokens.css')}\n${read('base.css')}`
+export const fieldStyles = exampleSelect('.demo-field select:not([multiple])')
+export const baseStyles = `${read('tokens.css')}\n${read('base.css')}\n${fieldStyles}`
 
 export const exampleMarkup = (name: ExampleName) => read(`${name}/index.html`)
 export const exampleStyles = (name: ExampleName) => read(`${name}/style.css`)

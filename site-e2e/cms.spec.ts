@@ -112,6 +112,9 @@ echo json_encode(['html'=>$GLOBALS['markup'],'styles'=>$GLOBALS['styles'],'scrip
       } else {
         await first.getByRole('button', { name: 'Open filters', exact: true }).click()
         await expect(example.getByRole('dialog')).toBeVisible()
+        const category = example.getByRole('combobox', { name: 'Category' })
+        await expect(category).toHaveCSS('appearance', 'none')
+        await expect(category).toHaveCSS('background-image', /linear-gradient/)
         await expect(example.locator('[data-drawer-vanilla-root]')).toHaveCount(2)
       }
       if (host === 'shopify') {

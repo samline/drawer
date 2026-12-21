@@ -1,3 +1,4 @@
+import { exampleSelect } from '../../../lib/example-select'
 export default {
   shopify: [
     {
@@ -26,7 +27,7 @@ export default {
       label: 'CSS',
       filename: 'assets/integration.css',
       language: 'css',
-      code: ' .cms-overlay { position: fixed; inset: 0; z-index: 101; background: rgb(0 0 0 / 45%); }\n.cms-panel { display: flex; flex-direction: column; box-sizing: border-box; position: fixed; bottom: 0; left: 0; right: 0; z-index: 101; padding: 1.5rem; max-height: 85dvh; background: #faf9fc; color: #24212b; border-radius: 1.5rem 1.5rem 0 0; }\n.cms-panel [data-drawer-body] { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }\n.cms-panel [data-drawer-title], .cms-panel [data-drawer-handle], .cms-panel [data-drawer-close] { flex-shrink: 0; }\n.cms-panel [data-drawer-title] { font-size: 1.5rem; margin: 1rem 0; }\n.cms-panel [data-drawer-close] { display: block; margin: 1rem 0 0 auto; }\n.cms-panel label { display: grid; gap: 0.75rem; }\n.cms-panel select, .cms-panel button { font: inherit; padding: 0.75rem; }\n',
+      code: ' .cms-overlay { position: fixed; inset: 0; z-index: 101; background: rgb(0 0 0 / 45%); }\n.cms-panel { display: flex; flex-direction: column; box-sizing: border-box; position: fixed; bottom: 0; left: 0; right: 0; z-index: 101; padding: 1.5rem; max-height: 85dvh; background: #faf9fc; color: #24212b; border-radius: 1.5rem 1.5rem 0 0; }\n.cms-panel [data-drawer-body] { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }\n.cms-panel [data-drawer-title], .cms-panel [data-drawer-handle], .cms-panel [data-drawer-close] { flex-shrink: 0; }\n.cms-panel [data-drawer-title] { font-size: 1.5rem; margin: 1rem 0; }\n.cms-panel [data-drawer-close] { display: block; margin: 1rem 0 0 auto; }\n.cms-panel label { display: grid; gap: 0.75rem; }\n.cms-panel select, .cms-panel button { font: inherit; padding: 0.75rem; }\n' + exampleSelect('.cms-panel select'),
     },
   ],
   wordpress: [
@@ -49,7 +50,7 @@ export default {
       label: 'CSS',
       filename: 'assets/integration.css',
       language: 'css',
-      code: ' .cms-overlay { position: fixed; inset: 0; z-index: 101; background: rgb(0 0 0 / 45%); }\n.cms-panel { display: flex; flex-direction: column; box-sizing: border-box; position: fixed; bottom: 0; left: 0; right: 0; z-index: 101; padding: 1.5rem; max-height: 85dvh; background: #faf9fc; color: #24212b; border-radius: 1.5rem 1.5rem 0 0; }\n.cms-panel [data-drawer-body] { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }\n.cms-panel [data-drawer-title], .cms-panel [data-drawer-handle], .cms-panel [data-drawer-close] { flex-shrink: 0; }\n.cms-panel [data-drawer-title] { font-size: 1.5rem; margin: 1rem 0; }\n.cms-panel [data-drawer-close] { display: block; margin: 1rem 0 0 auto; }\n.cms-panel label { display: grid; gap: 0.75rem; }\n.cms-panel select, .cms-panel button { font: inherit; padding: 0.75rem; }\n',
+      code: ' .cms-overlay { position: fixed; inset: 0; z-index: 101; background: rgb(0 0 0 / 45%); }\n.cms-panel { display: flex; flex-direction: column; box-sizing: border-box; position: fixed; bottom: 0; left: 0; right: 0; z-index: 101; padding: 1.5rem; max-height: 85dvh; background: #faf9fc; color: #24212b; border-radius: 1.5rem 1.5rem 0 0; }\n.cms-panel [data-drawer-body] { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }\n.cms-panel [data-drawer-title], .cms-panel [data-drawer-handle], .cms-panel [data-drawer-close] { flex-shrink: 0; }\n.cms-panel [data-drawer-title] { font-size: 1.5rem; margin: 1rem 0; }\n.cms-panel [data-drawer-close] { display: block; margin: 1rem 0 0 auto; }\n.cms-panel label { display: grid; gap: 0.75rem; }\n.cms-panel select, .cms-panel button { font: inherit; padding: 0.75rem; }\n' + exampleSelect('.cms-panel select'),
     },
   ],
 } as const
