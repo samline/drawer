@@ -149,9 +149,16 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
     await page.keyboard.press('Escape')
     await expect(root.locator('[data-status]')).toHaveText('Handle: hidden')
     await button(root, 'Open from the side').click()
-    await page.getByLabel('Show the handle').check()
+    await expect(toggle).not.toBeChecked()
+    await toggle.check()
     await expect(handle).toBeVisible()
-    await page.getByLabel('Show the handle').uncheck()
+    await expect(root.locator('[data-status]')).toHaveText('Handle: shown')
+    // Restoring the handle changes the panel layout. Activate the same control
+    // from the keyboard and verify the result before dismissing the panel.
+    await toggle.press('Space')
+    await expect(toggle).not.toBeChecked()
+    await expect(handle).toHaveCount(0)
+    await expect(root.locator('[data-status]')).toHaveText('Handle: hidden')
     await page.keyboard.press('Escape')
   },
   handle: async (page, root) => {
