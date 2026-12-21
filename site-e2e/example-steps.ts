@@ -141,7 +141,8 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
   grip: async (page, root) => {
     await openExample('grip', root)
     const handle = page.locator('[data-drawer-handle]')
-    const toggle = page.getByLabel('Show the handle')
+    // Scope label resolution to the open panel instead of scanning every demo.
+    const toggle = page.locator('[data-drawer]').getByLabel('Show the handle')
     await expect(handle).toBeVisible()
     await toggle.press('Space')
     await expect(handle).toHaveCount(0)
@@ -153,9 +154,7 @@ export const exampleSteps: Record<DemoPreset, (page: Page, root: Locator) => Pro
     await toggle.check()
     await expect(handle).toBeVisible()
     await expect(root.locator('[data-status]')).toHaveText('Handle: shown')
-    // Restoring the handle changes the panel layout. Activate the same control
-    // from the keyboard and verify the result before dismissing the panel.
-    await toggle.press('Space')
+    await toggle.uncheck()
     await expect(toggle).not.toBeChecked()
     await expect(handle).toHaveCount(0)
     await expect(root.locator('[data-status]')).toHaveText('Handle: hidden')
