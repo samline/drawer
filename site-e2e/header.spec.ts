@@ -1,10 +1,13 @@
 import { test, expect } from '@playwright/test'
 
-test('headers stay on one row and keep their actions visible', async ({ page }) => {
-  // Sibling names are short (@samline/formatter is the longest published one).
-  // Between 64rem and 75rem GitHub is icon-only and the version badge hides.
-  for (const path of ['./', 'examples/', 'docs/'])
-    for (const width of [1024, 1100, 1200, 1280, 1440]) {
+// Give each navigation its own timeout and report the exact route and width.
+for (const path of ['./', 'examples/', 'docs/'])
+  for (const width of [1024, 1100, 1200, 1280, 1440])
+    test(`headers stay on one row and keep their actions visible on ${path} at ${width}px`, async ({
+      page,
+    }) => {
+      // Sibling names are short (@samline/formatter is the longest published one).
+      // Between 64rem and 75rem GitHub is icon-only and the version badge hides.
       await page.setViewportSize({ width, height: 800 })
       await page.goto(path)
       const header = page.locator('package-site-header, package-site-docs-header').first()
@@ -30,5 +33,4 @@ test('headers stay on one row and keep their actions visible', async ({ page }) 
           header.getByRole('navigation').getByRole('link', { name: 'Docs' })
         ).toBeVisible()
       }
-    }
-})
+    })
