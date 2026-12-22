@@ -2,8 +2,7 @@
 import { project } from '../lib/project.mjs'
 import { documentTitle } from '../lib/site-identity.mjs'
 import { serializeJsonLd } from '../lib/serialize'
-// Page backgrounds from shared/styles/theme.css (--theme-bg).
-const themeBackground = { light: '#faf9fc', dark: '#1d1c23' }
+import { accentTargets } from '../lib/contrast.mjs'
 interface Props {
   title: string
   description: string
@@ -73,16 +72,16 @@ const schema = serializeJsonLd({
 <meta
   name="theme-color"
   media="(prefers-color-scheme: light)"
-  content={themeBackground.light}
+  content={accentTargets.light.background}
   data-scheme="light"
-  data-color={themeBackground.light}
+  data-color={accentTargets.light.background}
 />
 <meta
   name="theme-color"
   media="(prefers-color-scheme: dark)"
-  content={themeBackground.dark}
+  content={accentTargets.dark.background}
   data-scheme="dark"
-  data-color={themeBackground.dark}
+  data-color={accentTargets.dark.background}
 />
 <meta name="color-scheme" content="light dark" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />

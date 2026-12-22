@@ -16,8 +16,14 @@ const mount = (root: ParentNode) => {
     for (const element of elements) {
       if (!element.isConnected || mounted.has(element)) continue
       mounted.set(element, undefined)
-      mounted.set(element, setup(element))
-      element.dataset.mounted = 'true'
+      // One failing setup must not stop later elements (every other preview,
+      // menu or tab group on the page) from mounting.
+      try {
+        mounted.set(element, setup(element))
+        element.dataset.mounted = 'true'
+      } catch (error) {
+        console.error(`mountElements(${selector}) setup failed`, element, error)
+      }
     }
   }
 }
@@ -29,7 +35,11 @@ const observer = new MutationObserver(records => {
       // A root can leave and reenter in the same DOM operation. It still needs
       // cleanup (for example an open Drawer must release its scroll lock).
       if (element.isConnected && !removed.some(node => node.contains(element))) continue
-      cleanup?.()
+      try {
+        cleanup?.()
+      } catch (error) {
+        console.error('mountElements cleanup failed', element, error)
+      }
       mounted.delete(element)
       delete element.dataset.mounted
     }
