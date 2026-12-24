@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { chain, set } from '../src/helpers'
+import { set } from '../src/helpers'
 
 /**
  * Internal style and cleanup helpers. Test-only vaul ports (`reset`,
@@ -34,60 +34,6 @@ describe('helpers', () => {
     it('ignores null / non-HTMLElement', () => {
       expect(() => set(null, { color: 'red' })).not.toThrow()
       expect(() => set(undefined, { color: 'red' })).not.toThrow()
-    })
-  })
-
-  describe('chain (F18 exception isolation)', () => {
-    it('runs every callback in order when none throw', () => {
-      const order: string[] = []
-      const cleanup = chain(
-        () => order.push('a'),
-        () => order.push('b'),
-        () => order.push('c')
-      )
-      cleanup()
-      expect(order).toEqual(['a', 'b', 'c'])
-    })
-
-    it('runs every callback even when one throws (F18)', () => {
-      vi.spyOn(console, 'warn').mockImplementation(() => {})
-      const order: string[] = []
-      const cleanup = chain(
-        () => order.push('a'),
-        () => {
-          throw new TypeError('simulated')
-        },
-        () => order.push('c')
-      )
-      expect(() => cleanup()).not.toThrow()
-      expect(order).toEqual(['a', 'c'])
-      vi.restoreAllMocks()
-    })
-
-    it('continues past a throw in the FIRST callback', () => {
-      vi.spyOn(console, 'warn').mockImplementation(() => {})
-      const order: string[] = []
-      const cleanup = chain(
-        () => {
-          throw new TypeError('first')
-        },
-        () => order.push('second')
-      )
-      expect(() => cleanup()).not.toThrow()
-      expect(order).toEqual(['second'])
-      vi.restoreAllMocks()
-    })
-
-    it('skips non-function entries (null / undefined)', () => {
-      const order: string[] = []
-      const cleanup = chain(
-        () => order.push('a'),
-        null,
-        undefined,
-        () => order.push('b')
-      )
-      cleanup()
-      expect(order).toEqual(['a', 'b'])
     })
   })
 })

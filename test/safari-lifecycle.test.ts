@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createDrawer, destroyDrawers } from '../src'
-import { browserModuleMocks } from './_test-helpers'
+import { fakePlatform, resetPlatform } from './_test-helpers'
 
 describe('Safari drawer lifecycle', () => {
   let scrollToSpy: ReturnType<typeof vi.spyOn>
@@ -10,9 +10,7 @@ describe('Safari drawer lifecycle', () => {
     vi.useFakeTimers()
     destroyDrawers()
     document.body.innerHTML = ''
-    browserModuleMocks.reset()
-    browserModuleMocks.isSafariSpy.mockReturnValue(true)
-    browserModuleMocks.isIOSSpy.mockReturnValue(true)
+    fakePlatform('iphone')
     scrollToSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
   })
 
@@ -21,7 +19,7 @@ describe('Safari drawer lifecycle', () => {
     vi.runAllTimers()
     vi.useRealTimers()
     scrollToSpy.mockRestore()
-    browserModuleMocks.reset()
+    resetPlatform()
     document.body.removeAttribute('style')
     document.body.innerHTML = ''
   })
@@ -41,8 +39,9 @@ describe('Safari drawer lifecycle', () => {
     const scrollX = vi.spyOn(window, 'scrollX', 'get').mockImplementation(() => currentX)
     const scrollY = vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => currentY)
     scrollToSpy.mockImplementation((x: number | ScrollToOptions, y?: number) => {
-      currentX = Number(x)
-      currentY = Number(y)
+      const at = typeof x === 'object' ? x : { left: x, top: y }
+      currentX = Number(at.left)
+      currentY = Number(at.top)
     })
     try {
       const drawer = createDrawer({ id: 'safari-initial-scroll', open: true, content: 'Body' })

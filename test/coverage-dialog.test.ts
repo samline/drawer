@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { createDrawer, destroyDrawers } from '../src'
-import { browserModuleMocks } from './_test-helpers'
+import { fakePlatform, resetPlatform } from './_test-helpers'
 
 afterEach(() => {
   destroyDrawers()
-  browserModuleMocks.reset()
+  resetPlatform()
   vi.unstubAllGlobals()
   document.body.innerHTML = ''
   document.body.removeAttribute('style')
@@ -108,7 +108,7 @@ describe('mobile keyboard', () => {
 
 describe('Safari position fixed on reopen', () => {
   it('is skipped for an installed web app', () => {
-    browserModuleMocks.isSafariSpy.mockReturnValue(true)
+    fakePlatform('safari')
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('standalone') }))
     const drawer = createDrawer({ id: 'standalone', title: 'App' })
     drawer.setOpen(true)

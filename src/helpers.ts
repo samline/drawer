@@ -22,46 +22,6 @@ export const set = (el: Element | HTMLElement | null | undefined, styles: Style)
   }
 }
 
-/**
- * Chain a list of optional cleanup callbacks into a single one.
- * Non-function entries are skipped (so callers can use
- * `chain(...maybeUndefined, another)` without a manual null
- * check). Each callback runs in order. Used by the F6 scroll-lock
- * pipeline (the 6-step Mobile Safari workaround) to combine the
- * `removeEventListener` cleanups and the style restore callbacks
- * into a single teardown function.
- *
- * F18 (memory hygiene): each callback runs inside its own
- * try-catch. The previous implementation aborted the chain on
- * the first throw, leaving subsequent cleanups un-run and
- * holding their captured state alive via closure. This is the
- * same pattern as the teardownMount cleanup loop (F18 commit
- * 2); the chain helper is the underlying primitive that
- * `teardownMount` and `removeEvents` both depend on, so the
- * isolation is applied at the source.
- *
- * Mirrors vaul upstream's `chain` helper in `src/helpers.ts`.
- */
-export const chain = (...callbacks: Array<(() => void) | undefined | null>): (() => void) => {
-  return () => {
-    for (const callback of callbacks) {
-      if (typeof callback === 'function') {
-        try {
-          callback()
-        } catch (error) {
-          // F18: log in dev for consumer-side diagnostics; the
-          // bug is usually an external DOM removal racing the
-          // cleanup. Production swallows to keep the rest of
-          // the chain running.
-          if (typeof console !== 'undefined') {
-            console.warn('[@samline/drawer] chain() callback threw:', error)
-          }
-        }
-      }
-    }
-  }
-}
-
 export const isVertical = (direction: CommonDrawerDirection): boolean => {
   return direction === 'top' || direction === 'bottom'
 }

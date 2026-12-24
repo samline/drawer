@@ -505,23 +505,6 @@ export const attachListeners = (
         const now = performance.now()
         const velocity = Math.abs(draggedDistance) / Math.max(now - drag.startedAt, 1)
 
-        // G11: high-velocity releases set `justReleased = true` for
-        // 200 ms. The `preventBodyScroll` gate (G3) reads this and
-        // releases the body-scroll lock so the next focus event on
-        // an input inside the drawer does not fight the lock.
-        // 1:1 with vaul upstream's `setJustReleased(true)` +
-        // 200ms `setTimeout(setJustReleased(false))` in `onRelease`.
-        if (velocity > 0.05) {
-          state.justReleased = true
-          if (state.justReleasedTimer !== null) {
-            clearTimeout(state.justReleasedTimer)
-          }
-          state.justReleasedTimer = setTimeout(() => {
-            state.justReleased = false
-            state.justReleasedTimer = null
-          }, 200)
-        }
-
         const hasSnapPoints =
           drag.snapPointsOffset.length > 0 && drag.activeSnapPointOffset !== null
 

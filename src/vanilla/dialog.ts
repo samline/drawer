@@ -60,12 +60,8 @@ import { isVertical, set } from '../helpers'
 import { getSnapPointOffset } from '../runtime/snap-points'
 import { getAxisAwareTranslate } from '../runtime/transforms'
 import { getViewportDrivenDrawerLayout } from '../runtime/viewport'
-import {
-  lockDocumentScrollBehavior,
-  lockScrollRestoration,
-  preventBodyScroll,
-  setPositionFixed,
-} from '../runtime/scroll-lock'
+import { lockDocumentScrollBehavior, lockScrollRestoration } from '../runtime/scroll-lock'
+import { lockPage } from '@samline/scroll-lock/page'
 import type { VanillaDrawerOptions } from './render'
 
 const hostState = new WeakMap<HTMLElement, DialogMountState>()
@@ -93,7 +89,6 @@ const getHostState = (host: HTMLElement): DialogMountState => {
       suppressHandleClick: false,
       lastTimeDragPrevented: null,
       unlockBodyScroll: null,
-      restoreBodyPosition: null,
       restoreScrollBehavior: null,
       openedAt: null,
       drag: null,
@@ -105,8 +100,6 @@ const getHostState = (host: HTMLElement): DialogMountState => {
       initialDrawerHeight: 0,
       activeSnapPointOffset: 0,
       restoreScrollRestoration: null,
-      justReleased: false,
-      justReleasedTimer: null,
       releaseModalIsolation: null,
     }
     hostState.set(host, state)
@@ -288,16 +281,11 @@ const teardownMount = (
     otherOpenDrawer.focus({ preventScroll: true })
   }
   state.previouslyFocused = null
-  // F6: invoke the body-scroll restore returned by
-  // `preventBodyScroll()`. Handles both the desktop `overflow: hidden`
-  // baseline AND the iOS-Safari 6-step workaround. Also flips
-  // `position: fixed` off on Safari.
+  // Releases this drawer's page lock; the page unlocks with its last owner.
   if (state.unlockBodyScroll) {
     state.unlockBodyScroll()
     state.unlockBodyScroll = null
   }
-  state.restoreBodyPosition?.()
-  state.restoreBodyPosition = null
   // G8: 1:1 with vaul upstream — the `scrollBehavior` reset
   // happens in the `useEffect` cleanup, which only runs when
   // `isOpen` transitions from `true` to `false` (and on
@@ -319,14 +307,6 @@ const teardownMount = (
   state.drag = null
   state.openedAt = null
   state.suppressHandleClick = false
-  // G11: clear the `justReleased` state on every teardown so a
-  // destroy → reopen sequence doesn't carry a stale flag from
-  // the destroyed drawer.
-  state.justReleased = false
-  if (state.justReleasedTimer !== null) {
-    clearTimeout(state.justReleasedTimer)
-    state.justReleasedTimer = null
-  }
 
   // Step 3 — remove the DOM on a full teardown. The close-only path
   // keeps it mounted for the exit animation.
@@ -1105,43 +1085,13 @@ export const mountVanillaDialog = (dialogOptions: VanillaDialogOptions): void =>
 
   if (open && options.modal !== false) {
     state.previouslyFocused = carriedFocusReturn ?? getFocusReturnTarget()
-    // F6: iOS Safari body-scroll prevention (1:1 with vaul upstream).
-    // - `preventBodyScroll` returns a restore function that handles
-    //   both the desktop `overflow: hidden` baseline AND the
-    //   6-step Mobile Safari workaround. The restore is stored on
-    //   state so `teardownMount` can call it on close.
-    // - `setPositionFixed` is the separate body-position trick
-    //   Safari needs to avoid several jank bugs (vaul#435, vaul#433).
-    //   It's a no-op off Safari.
-    // Fixed positioning must be acquired before the iOS lock scrolls
-    // the viewport to zero, otherwise it captures the wrong position.
-    // G12: 1:1 with vaul upstream — `setPositionFixed` only runs
-    // after the drawer has been opened at least once. On the very
-    // first open (typically with `defaultOpen: true`), the Safari
-    // toolbar is already shown, so forcing `position: fixed` is
-    // unnecessary and can cause a visible shift. Mirrors vaul's
-    // `nested || !hasBeenOpened` early-return in `usePositionFixed`.
-    if (hasBeenOpened && options.nested !== true) {
-      // Avoid for standalone mode (PWA) per vaul upstream.
-      const isStandalone =
-        typeof window !== 'undefined' &&
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(display-mode: standalone)').matches
-      if (!isStandalone) {
-        state.restoreBodyPosition = setPositionFixed({
-          isOpen: true,
-          // We're inside the `options.modal !== false` branch
-          // (line 2104), so this is always `true` here.
-          modal: true,
-          noBodyStyles: options.noBodyStyles === true,
-        })
-      }
+    // The body is pinned in Safari only after a first open: on an initially
+    // open drawer the toolbar already shows and pinning would shift the page
+    // (vaul#435, vaul#433). Nested drawers rely on their parent's pin.
+    if (options.disablePreventScroll !== true) {
+      const pin = hasBeenOpened && options.nested !== true && options.noBodyStyles !== true
+      state.unlockBodyScroll = lockPage({ positionFixed: pin ? 'safari' : 'never' })
     }
-    state.unlockBodyScroll = preventBodyScroll({
-      disablePreventScroll: options.disablePreventScroll === true,
-      modal: true,
-      isOpen: true,
-    })
     // G8: 1:1 with vaul upstream — while the drawer is open, set
     // `html { scroll-behavior: auto }` to override any consumer
     // `html { scroll-behavior: smooth }` (otherwise a hash-change

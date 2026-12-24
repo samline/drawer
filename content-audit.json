@@ -1,6 +1,6 @@
 {
   "status": "verified",
-  "packageVersion": "6.1.4",
+  "packageVersion": "6.2.0",
   "sources": [
     {
       "source": "CHANGELOG.md",
@@ -324,14 +324,6 @@
       "reviewed": true,
       "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
       "importSha256": "beb2a96529266bf92a90cbdaacf52cad91a488ee3d4df0d0fdeae36c5e4b3ae3"
-    },
-    {
-      "source": "src/runtime/browser.ts",
-      "sha256": "3ed3c6988cd70c48477e4d9d7147e113b49fc183d391a28b2781631ea7bdd18f",
-      "destination": "docs/src/content/docs/guides/gestures-and-snap-points.md",
-      "reviewed": true,
-      "reviewScope": "Reconciled with the v5 owned-controller API. Historical repository guides point to the maintained docs collection; removed helpers retain migration pages.",
-      "importSha256": "06b9b9abf5518c890c1658df0682b58558e072cf2d348ff3d8461c13df0e6511"
     },
     {
       "source": "src/runtime/drag-policy.ts",

@@ -127,7 +127,9 @@ echo json_encode(['html'=>$GLOBALS['markup'],'styles'=>$GLOBALS['styles'],'scrip
         } else {
           await expect(example.getByRole('dialog')).not.toBeVisible()
           await expect(example.locator('[data-drawer-vanilla-root]')).toHaveCount(1)
-          expect(await example.evaluate(() => document.body.style.overflow)).not.toBe('hidden')
+          expect(
+            await example.evaluate(() => document.documentElement.dataset.scrollLockState)
+          ).not.toBe('locked')
         }
         await first.evaluate(el =>
           el.dispatchEvent(new CustomEvent('shopify:section:load', { bubbles: true }))

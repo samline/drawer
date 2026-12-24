@@ -183,8 +183,8 @@ test('scopes reconnect once and an open drawer releases its lock on same-batch r
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   expect(await page.evaluate(() => getComputedStyle(document.body).position)).not.toBe('fixed')
   await expect
-    .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
-    .not.toBe('hidden')
+    .poll(() => page.evaluate(() => document.documentElement.dataset.scrollLockState))
+    .not.toBe('locked')
   expect(
     await page.locator('main').evaluate(el => !!el.closest('[inert], [aria-hidden="true"]'))
   ).toBe(false)
@@ -229,8 +229,8 @@ for (const control of ['menu', 'search']) {
     }, selector)
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect
-      .poll(() => page.evaluate(() => getComputedStyle(document.body).overflow))
-      .not.toBe('hidden')
+      .poll(() => page.evaluate(() => document.documentElement.dataset.scrollLockState))
+      .not.toBe('locked')
     expect(
       await page.locator('main').evaluate(el => !!el.closest('[inert], [aria-hidden="true"]'))
     ).toBe(false)

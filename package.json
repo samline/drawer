@@ -1,6 +1,6 @@
 {
   "name": "@samline/drawer",
-  "version": "6.1.4",
+  "version": "6.2.0",
   "description": "Framework-agnostic drawer runtime with a vanilla/browser API and an IIFE bundle for direct CDN use.",
   "type": "module",
   "license": "MIT",
@@ -100,6 +100,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
+    "@samline/scroll-lock": "^1.4.0",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.1.12",
     "axe-core": "^4.14.0",
@@ -118,9 +119,9 @@
   ],
   "packageManager": "pnpm@12.10.1",
   "size": {
-    "./dist/index.js": 16800,
-    "./dist/browser/index.js": 16700,
-    "./dist/browser/drawer.global.js": 16700
+    "./dist/index.js": 17500,
+    "./dist/browser/index.js": 17400,
+    "./dist/browser/drawer.global.js": 17400
   },
   "unpkg": "./dist/browser/drawer.global.js",
   "jsdelivr": "./dist/browser/drawer.global.js"

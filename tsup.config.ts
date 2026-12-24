@@ -60,6 +60,7 @@ export default defineConfig([
     target: 'es2020',
     outDir: 'dist',
     external: [],
+    noExternal: [/^@samline\//],
     onSuccess: copyStylesHook,
   },
   {
@@ -70,6 +71,7 @@ export default defineConfig([
     },
     format: ['iife'],
     dts: true,
+    noExternal: [/^@samline\//],
     sourcemap: true,
     clean: false,
     target: 'es2020',

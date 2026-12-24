@@ -2,6 +2,24 @@
 
 All notable changes to `@samline/drawer` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.2.0] - 2026-12-24
+
+### Added
+
+- While a modal drawer locks the page, `<html>` has `data-scroll-lock-state="locked"` and `--scroll-lock-gap`, the width of the scrollbar the lock removed, to keep fixed headers in place.
+- Drawers share the page scroll lock with `@samline/scroll-lock` 1.4.0 or later on the same page: neither unlocks it while the other still needs it.
+
+### Changed
+
+- The page scroll lock is now `@samline/scroll-lock`, bundled in the package. There is nothing else to install. Outside iOS it hides the overflow of `<html>`, or of `<body>` when `<body>` scrolls the page. Code that checked `document.body.style.overflow` should check `data-scroll-lock-state` on `<html>`.
+- `disablePreventScroll` also leaves `<body>` unpinned in Safari, so the page can scroll there as in other browsers.
+
+### Fixed
+
+- Opening a modal drawer keeps the page width when `<html>` uses `scrollbar-gutter: stable`, and in Safari when the scrollbar takes up space.
+- Opening a modal drawer locks the page and keeps sticky elements in place when `<html>` sets its own `overflow`.
+- `LICENSE.md` includes the notices of vaul and React Spectrum, the sources of the Safari scroll lock.
+
 ## [6.1.4] - 2026-12-18
 
 ### Fixed

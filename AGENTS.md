@@ -17,7 +17,8 @@ Drawer moved from Bun installs to pnpm with the family tooling (CI, Prettier, si
 - The family CI is managed and has no website job: `.github/workflows/site.yml` runs `pnpm audit`, test:package, the site checks and the full site browser suite.
 - `homepage` ends with a slash and CDN snippets use jsDelivr, as in the rest of the family.
 - 6.0.0: the browser bundle is `dist/browser/drawer.global.js`; `dist/browser/global.global.js` is still built from the same entry as an identical alias. The browser entries export named members only (no `default`); docs import `@samline/drawer/style.css` (`styles.css` stays an alias export).
-- Coverage meets the family 90/95/95/95. The `test/coverage-*.test.ts` files cover the iOS/Safari scroll paths, gesture edge cases, the focus trap and registry callbacks. Spying on `runtime/browser` goes through `test/_test-helpers.ts`; never call `vi.restoreAllMocks()` in a file that uses it, or the shared spies detach.
+- Coverage meets the family 90/95/95/95. The `test/coverage-*.test.ts` files cover gesture edge cases, the focus trap and registry callbacks. `test/_test-helpers.ts` fakes Safari and iPhone through `navigator`.
+- 6.2.0: the page scroll lock is `lockPage` from `@samline/scroll-lock/page`, bundled with `noExternal`. Drawer decides when to lock and when to pin (`positionFixed: 'safari'` only after a first open, never for nested drawers or `noBodyStyles`); every fix to the lock itself goes to that package first. `src/runtime/scroll-lock.ts` keeps only `scroll-behavior` and `history.scrollRestoration`. Tests check `overflowY`, because jsdom does not rebuild the `overflow` shorthand.
 - Removed the unreachable `container` result from `resolveRenderable` (it only returns `text` or `element`).
 
 ## Agent skills and memory location

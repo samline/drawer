@@ -115,17 +115,8 @@ export interface DialogMountState extends BackgroundScaleState {
   snapEntrance: { transform: string | null; opacity: string | null } | null
   suppressHandleClick: boolean
   lastTimeDragPrevented: number | null
-  /**
-   * Restore function returned by `preventBodyScroll()`. Called from
-   * `teardownMount` to undo the body-scroll lock. `null` when the
-   * drawer was not modal (no lock was applied) or the dialog was
-   * not opened yet. Replaces the older `bodyOverflowBackup` /
-   * `bodyPaddingRightBackup` pair which only handled desktop
-   * browsers. The current pipeline also handles iOS Safari and
-   * concurrent owners.
-   */
+  /** Releases this drawer's page lock; `null` while it holds none. */
   unlockBodyScroll: (() => void) | null
-  restoreBodyPosition: (() => void) | null
   restoreScrollBehavior: (() => void) | null
   openedAt: number | null
   drag: DragState | null
@@ -155,18 +146,6 @@ export interface DialogMountState extends BackgroundScaleState {
   // when the dialog never changed the value (e.g. it was already
   // `'manual'` at mount time, or `preventScrollRestoration` is off).
   restoreScrollRestoration: (() => void) | null
-  /**
-   * G11: `justReleased` ref + timer. Set to `true` in `onPointerUp`
-   * when `velocity > 0.05` (high-velocity release). Used by the
-   * `preventBodyScroll` gate (G3) to release the body-scroll lock
-   * for 200 ms after a fast drag-release, so the next focus event
-   * (on an input inside the drawer) does not fight the lock. Reset
-   * to `false` after `JUST_RELEASED_TIMEOUT` ms via the stored
-   * timer handle (cancelled on teardown to avoid touching a
-   * destroyed state).
-   */
-  justReleased: boolean
-  justReleasedTimer: ReturnType<typeof setTimeout> | null
   releaseModalIsolation: (() => void) | null
 }
 

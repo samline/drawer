@@ -1,14 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import {
-  isIOS,
-  isIPad,
-  isIPhone,
-  isMac,
-  isMobileFirefox,
-  isSafari,
-  testPlatform,
-} from '../src/runtime/browser'
 import { getNextHandleState } from '../src/runtime/handle'
 import {
   findSnapPointByOffset,
@@ -18,64 +9,9 @@ import {
 } from '../src/vanilla/dialog-layout'
 import { renderVanillaHost, type VanillaHostState } from '../src/vanilla/host'
 
-const stubNavigator = (userAgent: string, platform: string, maxTouchPoints = 0) => {
-  vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(userAgent)
-  vi.spyOn(window.navigator, 'platform', 'get').mockReturnValue(platform)
-  Object.defineProperty(window.navigator, 'maxTouchPoints', {
-    configurable: true,
-    get: () => maxTouchPoints,
-  })
-}
-
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
-})
-
-describe('platform detection', () => {
-  it('recognizes Android and iOS Firefox', () => {
-    stubNavigator('Mozilla/5.0 (Android 14; Mobile) Firefox/130.0', 'Linux armv8l')
-    expect(isMobileFirefox()).toBe(true)
-    stubNavigator('Mozilla/5.0 (iPhone) FxiOS/130.0 Mobile/15E148 Safari/605.1.15', 'iPhone')
-    expect(isMobileFirefox()).toBe(true)
-    stubNavigator('Mozilla/5.0 (Windows NT 10.0) Firefox/130.0', 'Win32')
-    expect(isMobileFirefox()).toBe(false)
-  })
-
-  it('tells Safari from Chrome', () => {
-    stubNavigator(
-      'Mozilla/5.0 (Macintosh) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15',
-      'MacIntel'
-    )
-    expect(isSafari()).toBe(true)
-    stubNavigator(
-      'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130.0 Safari/537.36',
-      'MacIntel'
-    )
-    expect(isSafari()).toBe(false)
-  })
-
-  it('treats a touch Mac as iPadOS and an iPhone as iOS', () => {
-    stubNavigator('Mozilla/5.0 (Macintosh) Safari/605.1.15', 'MacIntel', 5)
-    expect(isMac()).toBe(true)
-    expect(isIPad()).toBe(true)
-    expect(isIOS()).toBe(true)
-    stubNavigator('Mozilla/5.0 (Macintosh) Safari/605.1.15', 'MacIntel', 0)
-    expect(isIPad()).toBe(false)
-    expect(isIOS()).toBe(false)
-    stubNavigator('Mozilla/5.0 (iPhone) Safari/605.1.15', 'iPhone')
-    expect(isIPhone()).toBe(true)
-    expect(isIOS()).toBe(true)
-  })
-
-  it('returns undefined without a browser', () => {
-    vi.stubGlobal('navigator', undefined)
-    expect(isMobileFirefox()).toBeUndefined()
-    expect(isSafari()).toBeUndefined()
-    vi.unstubAllGlobals()
-    vi.spyOn(window, 'navigator', 'get').mockReturnValue(null as unknown as Navigator)
-    expect(testPlatform(/^Mac/)).toBeUndefined()
-  })
 })
 
 describe('handle cycling', () => {

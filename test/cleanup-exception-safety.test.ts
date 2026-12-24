@@ -86,10 +86,9 @@ describe('teardownMount isolates cleanup exceptions (F18)', () => {
     const content = document.querySelector('[data-drawer]') as HTMLElement
     expect(content).toBeTruthy()
 
-    // The body overflow should be `hidden` while the modal
-    // drawer is open. (lockBodyScrollDesktop on the desktop
-    // baseline.)
-    expect(document.body.style.overflow).toBe('hidden')
+    // The page overflow should be `hidden` while the modal
+    // drawer is open.
+    expect(document.documentElement.style.overflowY).toBe('hidden')
 
     const originalRemove = content.removeEventListener.bind(content)
     vi.spyOn(content, 'removeEventListener').mockImplementation(((
@@ -110,7 +109,7 @@ describe('teardownMount isolates cleanup exceptions (F18)', () => {
     // cleanup threw. If teardownMount had aborted before
     // reaching `state.unlockBodyScroll?.()`, overflow would
     // still be 'hidden'.
-    expect(document.body.style.overflow).not.toBe('hidden')
+    expect(document.documentElement.style.overflowY).not.toBe('hidden')
   })
 
   it('clears state.cleanups so a subsequent mount does not double-remove', () => {
