@@ -2,6 +2,12 @@
 
 All notable changes to `@samline/drawer` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.2.1] - 2026-12-25
+
+### Fixed
+
+- On iPhone and iPad, the page no longer jumps to the top when several drawers, or a drawer and another `@samline/scroll-lock` lock, close in a different order than they opened. When the page also loads its own `@samline/scroll-lock`, upgrade it to 1.4.1.
+
 ## [6.2.0] - 2026-12-24
 
 ### Added

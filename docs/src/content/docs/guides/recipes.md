@@ -1,7 +1,7 @@
 ---
 locale: en
 title: 'Recipes'
-description: 'Recipes: behavior, signatures and examples for @samline/drawer 6.2.0.'
+description: 'Recipes: behavior, signatures and examples for @samline/drawer 6.2.1.'
 sidebar:
   group: guides
   order: 2

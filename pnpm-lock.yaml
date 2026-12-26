@@ -176,8 +176,8 @@ importers:
         specifier: 1.65.2
         version: 1.65.2
       '@samline/scroll-lock':
-        specifier: ^1.4.0
-        version: 1.4.0
+        specifier: ^1.4.1
+        version: 1.4.1
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.2
@@ -1512,8 +1512,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@samline/scroll-lock@1.4.0':
-    resolution: {integrity: sha512-QfTVQnKgvsbmwNDCTYj1SOPSTJiK3PRyO5U8+N6g2/KT9PIKoy3trjfSGKPR5fyEBGZ9JJ/APPO+IN3YBIP2qQ==}
+  '@samline/scroll-lock@1.4.1':
+    resolution: {integrity: sha512-Qcqkjy4M+sv0bM9R6Tbt9o8RCeemxEIbOw0RQLVoAkShn1yYRNt2KqYpdd3OygT9NT4CJ6pjFGEUNdIM5Qt7rQ==}
     engines: {node: '>=20'}
 
   '@shikijs/core@4.6.0':
@@ -4535,7 +4535,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.68.3':
     optional: true
 
-  '@samline/scroll-lock@1.4.0': {}
+  '@samline/scroll-lock@1.4.1': {}
 
   '@shikijs/core@4.6.0':
     dependencies:
