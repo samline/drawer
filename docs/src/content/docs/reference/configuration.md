@@ -239,7 +239,7 @@ The button's `click` event `stopPropagation()`s so it does not bubble to the dra
 - Calling `createDrawer()` creates one registered host per id even when closed.
 - A closed drawer has no overlay or dialog content. Only the host and optional built-in trigger persist.
 - Closing flips mounted nodes to `data-state="closed"`, releases focus/scroll/viewport effects immediately, and removes overlay/content after the exit safety timeout. It does not unregister the id.
-- The page scroll lock is `@samline/scroll-lock`, bundled in the package. It is shared across drawers and with `@samline/scroll-lock` 1.4.0 or later on the same page: none of them unlocks it while another still needs it.
+- The page scroll lock is `@samline/scroll-lock`, bundled in the package. It is shared across drawers and with `@samline/scroll-lock` 1.4.0 or later on the same page: none of them unlocks it while another still needs it. To preserve the scroll position on iOS when locks close in any order, use Drawer 6.2.1 or later and upgrade any separate copies of `@samline/scroll-lock` to 1.4.1 or later.
 - The page scroll lock, document scroll behavior, history restoration, and scale-background effects are reference-counted or owner-stacked. One drawer closing cannot restore an effect still owned by another.
 - The runtime never reads or writes `document.body.style.pointerEvents`.
 - During the 600 ms closing window, updates reconcile the persistent trigger but do not fully rebuild the exiting dialog. Apply structural updates before closing or after reopening.

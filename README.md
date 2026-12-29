@@ -129,6 +129,8 @@ Pin the version in production, or self-host the same matching files. ESM/CommonJ
 
 [Working examples](https://samline.github.io/drawer/examples/) include forms, long content, nested panels and controlled snap sizes. [Framework integrations](https://samline.github.io/drawer/docs/guides/frameworks/) covers React, Vue, Svelte, Astro, Shopify and WordPress using this same API.
 
+Drawer bundles its own page lock. To preserve the scroll position on iOS when locks close in any order, use Drawer 6.2.1 or later and upgrade any separate copies of `@samline/scroll-lock` to 1.4.1 or later.
+
 ### Content and accessibility
 
 Strings are plain text. Pass an HTMLElement or a factory returning one for custom UI; an element is the same one on every open, so it keeps its fields, listeners and components. A factory builds fresh content each time, so [set saved values inside it](https://samline.github.io/drawer/docs/guides/recipes/#content-that-starts-over-on-every-open). Supply an accessible title or label, label your inputs and provide a usable close action. Reading-only scroll regions need a named keyboard focus target. See [content, styling and accessibility](https://samline.github.io/drawer/docs/reference/configuration/).
