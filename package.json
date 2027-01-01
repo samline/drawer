@@ -101,7 +101,7 @@
   "devDependencies": {
     "@playwright/test": "1.65.2",
     "@samline/scroll-lock": "^1.4.1",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.12",
     "axe-core": "^4.14.0",
     "esbuild": "^0.28.2",
